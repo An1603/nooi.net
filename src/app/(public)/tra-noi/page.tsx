@@ -158,7 +158,7 @@ export default function TraNoiPage() {
         .fact b { display: block; font-size: 20px; color: #fff; font-weight: 600; }
         .fact span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9d92b0; }
         /* ── SECTION ── */
-        section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+        section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.06); scroll-margin-top: 96px; }
         .kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #C8943E; margin-bottom: 14px; }
         h2 {
           font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

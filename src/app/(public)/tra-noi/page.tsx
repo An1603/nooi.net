@@ -122,14 +122,14 @@ export default function TraNoiPage() {
           color: #C8943E; margin-bottom: 18px;
         }
         h1 {
-          font-family: Georgia, 'Times New Roman', serif;
-          font-size: clamp(34px, 7vw, 62px);
-          line-height: 1.1;
-          font-weight: 400;
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          font-size: clamp(34px, 6.6vw, 58px);
+          line-height: 1.14;
+          font-weight: 700;
           margin: 0 0 20px;
           letter-spacing: -0.01em;
         }
-        h1 em { color: #C8943E; font-style: normal; }
+        h1 em { color: #E0A94E; font-style: normal; font-weight: 600; }
         .lead {
           font-size: clamp(16px, 2.2vw, 19px);
           line-height: 1.65;
@@ -161,9 +161,9 @@ export default function TraNoiPage() {
         section { padding: 72px 0; border-top: 1px solid rgba(255,255,255,0.06); }
         .kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #C8943E; margin-bottom: 14px; }
         h2 {
-          font-family: Georgia, 'Times New Roman', serif;
-          font-size: clamp(25px, 4.6vw, 38px);
-          line-height: 1.25; font-weight: 400; margin: 0 0 18px;
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          font-size: clamp(24px, 4.4vw, 36px);
+          line-height: 1.28; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 18px;
         }
         .p { color: #cfc7dd; line-height: 1.75; font-size: 16px; max-width: 640px; }
         .p + .p { margin-top: 14px; }

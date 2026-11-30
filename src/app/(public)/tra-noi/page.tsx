@@ -108,13 +108,13 @@ export default function TraNoiPage() {
           background-image: url('/images/tra-noi/hero.jpg');
           background-size: cover;
           background-position: center 40%;
-          filter: saturate(0.75) brightness(0.55);
+          filter: saturate(0.9) brightness(0.78);
         }
         .hero-veil {
           position: absolute; inset: 0;
           background:
-            radial-gradient(120% 80% at 20% 20%, rgba(200,148,62,0.18), transparent 60%),
-            linear-gradient(180deg, rgba(20,10,36,0.75) 0%, rgba(20,10,36,0.55) 40%, #140a24 100%);
+            radial-gradient(120% 80% at 20% 20%, rgba(200,148,62,0.16), transparent 60%),
+            linear-gradient(180deg, rgba(20,10,36,0.62) 0%, rgba(20,10,36,0.42) 45%, #140a24 100%);
         }
         .hero-inner { position: relative; z-index: 2; width: 100%; }
         .eyebrow {
@@ -129,7 +129,7 @@ export default function TraNoiPage() {
           margin: 0 0 20px;
           letter-spacing: -0.01em;
         }
-        h1 em { color: #C8943E; font-style: italic; }
+        h1 em { color: #C8943E; font-style: normal; }
         .lead {
           font-size: clamp(16px, 2.2vw, 19px);
           line-height: 1.65;

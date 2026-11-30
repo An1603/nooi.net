@@ -48,6 +48,10 @@ const publicRoutes = [
   "/sitemap.xml",
   "/ekid-manifest.json",
   "/opc-manifest.json",
+  // Trang giới thiệu Trà Nối: khách lạ phải xem được, không cần đăng nhập.
+  "/tra-noi",
+  // Nhận đăng ký giữ chỗ từ trang đó (đã tự chặn spam theo IP trong route).
+  "/api/tra-noi/dang-ky",
 ];
 
 /** Cây con được phép công khai; mỗi mục PHẢI kết thúc bằng "/" để không khớp nhầm. */

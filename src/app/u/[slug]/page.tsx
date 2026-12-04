@@ -294,6 +294,11 @@ export default async function PublicProfilePage({ params }: Props) {
             <p className="text-[11px] text-muted-foreground/70 mt-1">
               Thân khỏe · Tâm minh · Hệ sinh thái giáo dục trải nghiệm & healing tourism
             </p>
+            <p className="text-[11px] mt-2">
+              <a href="mailto:hi@nooi.net" className="text-muted-foreground/70 hover:text-foreground transition-colors">
+                hi@nooi.net
+              </a>
+            </p>
           </div>
         </footer>
       </div>

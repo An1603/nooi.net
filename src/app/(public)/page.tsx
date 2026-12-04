@@ -864,6 +864,31 @@ function FooterSection() {
               ))}
             </ul>
           </div>
+
+          {/* Liên hệ — địa chỉ chính thức: hi@nooi.net */}
+          <div>
+            <p className="text-sm font-semibold mb-3">Liên hệ</p>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <a href="mailto:hi@nooi.net" className="text-muted-foreground hover:text-foreground transition-colors">
+                  hi@nooi.net
+                </a>
+                <span className="block text-[11px] text-muted-foreground/70">Liên hệ chung · hợp tác</span>
+              </li>
+              <li>
+                <a href="mailto:hotro@nooi.net" className="text-muted-foreground hover:text-foreground transition-colors">
+                  hotro@nooi.net
+                </a>
+                <span className="block text-[11px] text-muted-foreground/70">Hỗ trợ khách hàng</span>
+              </li>
+              <li>
+                <a href="mailto:support@nooi.net" className="text-muted-foreground hover:text-foreground transition-colors">
+                  support@nooi.net
+                </a>
+                <span className="block text-[11px] text-muted-foreground/70">Hỗ trợ kỹ thuật</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">

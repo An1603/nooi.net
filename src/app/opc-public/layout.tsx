@@ -118,9 +118,11 @@ export default async function OpcPublicLayout({ children }: { children: ReactNod
           </div>
         </div>
         <div className="border-t border-white/5 px-4 py-4 text-center text-[11px] text-[#6F5D80]">
-          <span className="inline-flex items-center gap-1.5">
+          <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
             <Sparkles size={12} />
             OPC Center · NOOI Group · 2026
+            <span className="text-[#4B3D5A]">·</span>
+            <a href="mailto:hi@nooi.net" className="hover:text-[#C9BCD7]">hi@nooi.net</a>
           </span>
         </div>
       </footer>

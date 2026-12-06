@@ -6,35 +6,17 @@ const DICH_VU = [
   {
     href: "/ban-hang-dai-ly",
     ten: "Hệ thống bán hàng & chính sách đại lý",
-    moTa:
-      "Một nơi duy nhất biết ai bán được gì, ai giới thiệu ai, và mỗi người được hưởng bao nhiêu — tính theo chính sách đã ban hành, không tính lại bằng tay.",
-    y: [
-      "Cây đại lý – cộng tác viên – cộng tác viên giới thiệu, nhiều tầng",
-      "Chính sách hoa hồng có phiên bản, đổi chính sách không làm sai lịch sử",
-      "Sổ thu nhập từng người, đối soát chi trả theo kỳ",
-    ],
+    moTaNgan: "Ai bán được gì, ai giới thiệu ai, mỗi người hưởng bao nhiêu — theo chính sách có phiên bản.",
   },
   {
     href: "/don-hang-logistics",
     ten: "Nền tảng lên đơn & nối vận chuyển",
-    moTa:
-      "Đơn vào một chỗ, đẩy sang hãng vận chuyển, theo dõi trạng thái và đối soát tiền thu hộ đến từng cửa hàng.",
-    y: [
-      "Tạo đơn tay, nhập Excel hoặc qua API — không tạo trùng",
-      "Nối GHN, J&T và hãng khác; in vận đơn hàng loạt",
-      "Đối soát COD theo ngày: bảng kê hãng so với hệ thống",
-    ],
+    moTaNgan: "Đơn vào một chỗ, đẩy sang hãng vận chuyển, đối soát tiền thu hộ tới từng cửa hàng.",
   },
   {
     href: "/van-hanh-ai",
     ten: "Vận hành nội bộ – hành chính – pháp lý, có AI",
-    moTa:
-      "Quy trình, hồ sơ và hợp đồng nằm trong hệ thống, có người chịu trách nhiệm và có hạn chót; trợ lý AI trả lời dựa trên chính tài liệu của công ty.",
-    y: [
-      "Đơn từ, phê duyệt, nhật ký thao tác theo vai trò",
-      "Kho hồ sơ pháp lý và hợp đồng, nhắc trước khi hết hạn",
-      "Trợ lý AI tra cứu có trích dẫn, không bịa, không gửi dữ liệu ra ngoài",
-    ],
+    moTaNgan: "Quy trình, hồ sơ, hợp đồng có người chịu trách nhiệm và hạn chót; trợ lý AI trả lời có trích dẫn.",
   },
 ];
 
@@ -202,32 +184,96 @@ export default function TechHome() {
         </Phan>
       </section>
 
-      {/* ── Ba nhóm dịch vụ ── */}
+      {/* ── NOOI Tech là gì ── */}
+      <Phan id="gioi-thieu" className="py-16 sm:py-20">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+          <div>
+            <Nhan>NOOI Tech là gì</Nhan>
+            <TieuDe className="max-w-lg">
+              Trung tâm công nghệ của một hệ sinh thái đang chạy thật, không phải xưởng gia công thuần.
+            </TieuDe>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              NOOI Tech là mảng công nghệ trong hệ sinh thái NOOI — nơi đang vận hành nooi.net, eKid,
+              bản đồ số GIS và trung tâm vận hành OPC. Chúng tôi xây phần mềm cho chính mình trước,
+              rồi mới nhận làm cho đối tác. Vì vậy mỗi hệ thống bàn giao đều là thứ đã phải chạy qua
+              người dùng thật, dữ liệu thật, lỗi thật.
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Ba cách làm cùng nhau: <span className="text-foreground">gia công theo hợp đồng</span>,{" "}
+              <span className="text-foreground">đồng hành đầu tư</span> và{" "}
+              <span className="text-foreground">hợp tác khai thác</span>.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Nut href="/dich-vu">Xem dịch vụ & sản phẩm</Nut>
+              <Nut href="#quy-trinh" kieu="vien">
+                Cách chúng tôi làm việc
+              </Nut>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <The>
+              <p className="text-sm font-semibold text-foreground">Đã vận hành thật</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Bốn hệ thống đang chạy với người dùng thật, không phải bản demo dựng để chào hàng.
+              </p>
+            </The>
+            <The>
+              <p className="text-sm font-semibold text-foreground">Đội xây trực tiếp</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Nói chuyện với người viết mã, không qua khâu bán hàng hay điều phối dự án.
+              </p>
+            </The>
+            <The>
+              <p className="text-sm font-semibold text-foreground">Bàn giao để tự chủ</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Mã nguồn, dữ liệu, tài liệu, máy chủ — bàn giao hết. Không khoá bằng hợp đồng độc quyền.
+              </p>
+            </The>
+            <The>
+              <p className="text-sm font-semibold text-foreground">Cùng một tài khoản</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Các hệ thống trong hệ sinh thái dùng chung một tài khoản NOOI, khác nội dung và đường dẫn.
+              </p>
+            </The>
+          </div>
+        </div>
+      </Phan>
+
+      {/* ── Dịch vụ – Sản phẩm (tóm tắt, chi tiết ở /dich-vu) ── */}
       <Phan id="dich-vu" className="py-16 sm:py-20">
-        <Nhan>Dịch vụ</Nhan>
-        <TieuDe className="max-w-2xl">Ba bài toán, ba hệ thống — làm được riêng lẻ, cũng ghép được thành một.</TieuDe>
+        <Nhan>Dịch vụ – Sản phẩm</Nhan>
+        <TieuDe className="max-w-2xl">
+          Ba dạng phần mềm NOOI Tech chuyên gia công, đầu tư hoặc hợp tác khai thác.
+        </TieuDe>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Phần lớn đơn vị bắt đầu từ một bài toán. Sau đó hệ thống mở rộng dần, và vì cùng một tài
-          khoản, cùng một cơ sở dữ liệu, nên không phải làm lại từ đầu.
+          Mỗi dạng đều có hệ thống chạy được. Chi tiết phạm vi, thời gian và cách hợp tác nằm ở trang
+          Dịch vụ – Sản phẩm.
         </p>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+        <ul className="mt-8 divide-y divide-border rounded-2xl border border-border">
           {DICH_VU.map((d, i) => (
-            <The key={d.href} className="flex flex-col">
-              <span className="text-xs font-mono text-primary">0{i + 1}</span>
-              <h3 className="mt-2 text-lg font-semibold leading-snug text-foreground">{d.ten}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d.moTa}</p>
-              <div className="mt-4">
-                <DanhSach items={d.y} />
-              </div>
+            <li key={d.href}>
               <Link
                 href={d.href}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2.5"
+                className="flex flex-col gap-1 px-5 py-4 transition-colors hover:bg-card/40 sm:flex-row sm:items-center sm:gap-4 sm:px-6"
               >
-                Xem chi tiết <span aria-hidden>→</span>
+                <span className="font-mono text-xs text-primary">0{i + 1}</span>
+                <span className="text-sm font-semibold text-foreground sm:w-72 sm:shrink-0">{d.ten}</span>
+                <span className="text-sm leading-relaxed text-muted-foreground">{d.moTaNgan}</span>
+                <span aria-hidden className="ml-auto hidden text-primary sm:block">
+                  →
+                </span>
               </Link>
-            </The>
+            </li>
           ))}
+        </ul>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Nut href="/dich-vu">Xem tất cả dịch vụ & sản phẩm</Nut>
+          <Nut href="/dich-vu#hinh-thuc" kieu="vien">
+            Ba hình thức hợp tác
+          </Nut>
         </div>
       </Phan>
 
@@ -257,7 +303,7 @@ export default function TechHome() {
       </Phan>
 
       {/* ── Quy trình ── */}
-      <Phan className="py-16 sm:py-20">
+      <Phan id="quy-trinh" className="py-16 sm:py-20">
         <Nhan>Cách làm việc</Nhan>
         <TieuDe className="max-w-2xl">Năm bước, không có bước nào là “chờ đợi”.</TieuDe>
 
@@ -279,7 +325,7 @@ export default function TechHome() {
       </Phan>
 
       {/* ── Đã xây ── */}
-      <Phan className="py-16 sm:py-20">
+      <Phan id="da-xay" className="py-16 sm:py-20">
         <Nhan>Đã và đang xây</Nhan>
         <TieuDe className="max-w-2xl">Sản phẩm thật, chạy thật — xem được ngay, không cần tin lời.</TieuDe>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">

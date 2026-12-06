@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/signup`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     // Mảng công nghệ — host riêng tech.nooi.net, cùng apply của nooi.net.
     { url: "https://tech.nooi.net", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: "https://tech.nooi.net/dich-vu", lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: "https://tech.nooi.net/ban-hang-dai-ly", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: "https://tech.nooi.net/don-hang-logistics", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: "https://tech.nooi.net/van-hanh-ai", lastModified: now, changeFrequency: "monthly", priority: 0.8 },

@@ -4,20 +4,20 @@ import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
   title: {
-    default: "NOOI Tech — Phần mềm vận hành cho doanh nghiệp",
+    default: "NOOI Tech — Trung tâm công nghệ của hệ sinh thái NOOI",
     template: "%s | NOOI Tech",
   },
   description:
-    "NOOI Tech xây phần mềm quản lý bán hàng, hệ thống đại lý – cộng tác viên, nền tảng đơn hàng nối vận chuyển và hệ thống vận hành nội bộ có AI. Bàn giao mã nguồn, bản chạy mỗi tuần.",
+    "NOOI Tech là trung tâm công nghệ của hệ sinh thái NOOI: nhận gia công phần mềm vận hành, đồng hành đầu tư và hợp tác khai thác sản phẩm. Bàn giao mã nguồn, bản chạy mỗi tuần.",
   keywords: [
-    "NOOI Tech", "phần mềm quản lý bán hàng", "quản lý đại lý", "cộng tác viên",
-    "affiliate", "đối soát COD", "phần mềm vận chuyển", "quản lý vận hành nội bộ",
+    "NOOI Tech", "gia công phần mềm", "đầu tư phần mềm", "hợp tác công nghệ",
+    "phần mềm quản lý bán hàng", "quản lý đại lý", "đối soát COD", "quản lý vận hành nội bộ",
     "AI quản trị", "chuyển đổi số doanh nghiệp",
   ],
   openGraph: {
-    title: "NOOI Tech — Phần mềm vận hành cho doanh nghiệp",
+    title: "NOOI Tech — Trung tâm công nghệ của hệ sinh thái NOOI",
     description:
-      "Hệ thống bán hàng – đại lý – vận chuyển – vận hành nội bộ. Bàn giao mã nguồn, đồng hành sau bàn giao.",
+      "Gia công, đầu tư, hợp tác: phần mềm bán hàng – đại lý, đơn hàng – vận chuyển, vận hành nội bộ có AI.",
     locale: "vi_VN",
     type: "website",
     siteName: "NOOI Tech",
@@ -25,10 +25,17 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const DICH_VU = [
-  { href: "/ban-hang-dai-ly", ten: "Bán hàng & đại lý", ngan: "Đại lý" },
-  { href: "/don-hang-logistics", ten: "Đơn hàng & vận chuyển", ngan: "Vận chuyển" },
-  { href: "/van-hanh-ai", ten: "Vận hành nội bộ & AI", ngan: "Vận hành AI" },
+const MENU = [
+  { href: "/dich-vu", ten: "Dịch vụ – Sản phẩm", ngan: "Dịch vụ" },
+  { href: "/#quy-trinh", ten: "Cách làm việc", ngan: "Cách làm" },
+  { href: "/#da-xay", ten: "Đã và đang xây", ngan: "Đã xây" },
+];
+
+const DICH_VU_FOOTER = [
+  { href: "/dich-vu", ten: "Tất cả dịch vụ & sản phẩm" },
+  { href: "/ban-hang-dai-ly", ten: "Bán hàng & chính sách đại lý" },
+  { href: "/don-hang-logistics", ten: "Lên đơn & vận chuyển" },
+  { href: "/van-hanh-ai", ten: "Vận hành nội bộ & AI" },
 ];
 
 export default function TechLayout({ children }: { children: ReactNode }) {
@@ -36,7 +43,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-bold text-primary">
               NT
             </span>
@@ -46,7 +53,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav className="ml-auto hidden items-center gap-6 md:flex">
-            {DICH_VU.map((d) => (
+            {MENU.map((d) => (
               <Link
                 key={d.href}
                 href={d.href}
@@ -66,7 +73,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
         </div>
 
         <nav className="-mb-px flex gap-5 overflow-x-auto border-t border-border px-5 py-2.5 md:hidden">
-          {DICH_VU.map((d) => (
+          {MENU.map((d) => (
             <Link
               key={d.href}
               href={d.href}
@@ -75,6 +82,9 @@ export default function TechLayout({ children }: { children: ReactNode }) {
               {d.ngan}
             </Link>
           ))}
+          <Link href="/#chan-doan" className="whitespace-nowrap text-xs font-medium text-primary">
+            Chẩn đoán
+          </Link>
         </nav>
       </header>
 
@@ -87,17 +97,17 @@ export default function TechLayout({ children }: { children: ReactNode }) {
               NOOI <span className="text-primary">Tech</span>
             </p>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Mảng công nghệ của hệ sinh thái NOOI. Xây phần mềm vận hành cho doanh nghiệp Việt Nam,
-              bàn giao mã nguồn, đồng hành sau bàn giao.
+              Trung tâm công nghệ của hệ sinh thái NOOI. Gia công phần mềm vận hành, đồng hành đầu tư
+              và hợp tác khai thác sản phẩm cùng đối tác.
             </p>
           </div>
 
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-              Dịch vụ
+              Dịch vụ – Sản phẩm
             </p>
             <ul className="mt-3 space-y-2">
-              {DICH_VU.map((d) => (
+              {DICH_VU_FOOTER.map((d) => (
                 <li key={d.href}>
                   <Link href={d.href} className="text-xs text-muted-foreground hover:text-primary">
                     {d.ten}

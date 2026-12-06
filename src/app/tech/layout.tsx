@@ -26,9 +26,9 @@ export const metadata: Metadata = {
 };
 
 const DICH_VU = [
-  { href: "/ban-hang-dai-ly", ten: "Bán hàng & đại lý" },
-  { href: "/don-hang-logistics", ten: "Đơn hàng & vận chuyển" },
-  { href: "/van-hanh-ai", ten: "Vận hành nội bộ & AI" },
+  { href: "/ban-hang-dai-ly", ten: "Bán hàng & đại lý", ngan: "Đại lý" },
+  { href: "/don-hang-logistics", ten: "Đơn hàng & vận chuyển", ngan: "Vận chuyển" },
+  { href: "/van-hanh-ai", ten: "Vận hành nội bộ & AI", ngan: "Vận hành AI" },
 ];
 
 export default function TechLayout({ children }: { children: ReactNode }) {
@@ -72,7 +72,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
               href={d.href}
               className="whitespace-nowrap text-xs text-muted-foreground"
             >
-              {d.ten}
+              {d.ngan}
             </Link>
           ))}
         </nav>

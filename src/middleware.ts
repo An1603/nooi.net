@@ -52,6 +52,8 @@ const publicRoutes = [
   "/tra-noi",
   // Nhận đăng ký giữ chỗ từ trang đó (đã tự chặn spam theo IP trong route).
   "/api/tra-noi/dang-ky",
+  // Trang giới thiệu mảng công nghệ (tech.nooi.net): khách lạ phải xem và gửi form được.
+  "/tech",
 ];
 
 /** Cây con được phép công khai; mỗi mục PHẢI kết thúc bằng "/" để không khớp nhầm. */
@@ -62,6 +64,8 @@ const publicPrefixes = [
   "/kho-tri-thuc/",
   "/api/sso/",
   "/api/track/",
+  "/api/tech/",
+  "/tech/",
   "/api/og/",
   "/auth/callback/",
   "/auth/confirm/",
@@ -80,6 +84,7 @@ function isPublicRoute(pathname: string): boolean {
 const ADMIN_HOST = "admin.nooi.net";
 const EKID_HOST = "ekid.nooi.net";
 const OPC_HOST = "opc.nooi.net";
+const TECH_HOST = "tech.nooi.net";
 
 /** Host riêng cho phân hệ eKid của bé. */
 function isEkidHost(host: string): boolean {
@@ -275,6 +280,19 @@ export async function middleware(request: NextRequest) {
     }
 
     return supabaseResponse;
+  }
+
+  /* ── Tech subdomain: trang giới thiệu mảng công nghệ ──
+     Toàn bộ nội dung công khai (khách lạ phải xem và gửi form được, không cần tài khoản).
+     Vẫn dùng CHUNG một tài khoản NOOI: không có đăng nhập riêng ở đây; khách cần tài khoản
+     thì về nooi.net. URL sạch trên tech.nooi.net được rewrite nội bộ sang /tech/*, giữ
+     nguyên thanh địa chỉ. */
+  if (host === TECH_HOST) {
+    if (pathname === "/robots.txt" || pathname === "/sitemap.xml") return supabaseResponse;
+    if (pathname.startsWith("/api/tech")) return supabaseResponse;
+    if (pathname === "/tech" || pathname.startsWith("/tech/")) return supabaseResponse;
+    const targetTech = "/tech" + (pathname === "/" ? "" : pathname) + request.nextUrl.search;
+    return withCookies(NextResponse.rewrite(new URL(targetTech, request.url)), supabaseResponse);
   }
 
   /* ── OPC Center subdomain guard ── */

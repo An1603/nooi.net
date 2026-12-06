@@ -1,0 +1,165 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export const metadata: Metadata = {
+  title: {
+    default: "NOOI Tech — Phần mềm vận hành cho doanh nghiệp",
+    template: "%s | NOOI Tech",
+  },
+  description:
+    "NOOI Tech xây phần mềm quản lý bán hàng, hệ thống đại lý – cộng tác viên, nền tảng đơn hàng nối vận chuyển và hệ thống vận hành nội bộ có AI. Bàn giao mã nguồn, bản chạy mỗi tuần.",
+  keywords: [
+    "NOOI Tech", "phần mềm quản lý bán hàng", "quản lý đại lý", "cộng tác viên",
+    "affiliate", "đối soát COD", "phần mềm vận chuyển", "quản lý vận hành nội bộ",
+    "AI quản trị", "chuyển đổi số doanh nghiệp",
+  ],
+  openGraph: {
+    title: "NOOI Tech — Phần mềm vận hành cho doanh nghiệp",
+    description:
+      "Hệ thống bán hàng – đại lý – vận chuyển – vận hành nội bộ. Bàn giao mã nguồn, đồng hành sau bàn giao.",
+    locale: "vi_VN",
+    type: "website",
+    siteName: "NOOI Tech",
+  },
+  robots: { index: true, follow: true },
+};
+
+const DICH_VU = [
+  { href: "/ban-hang-dai-ly", ten: "Bán hàng & đại lý" },
+  { href: "/don-hang-logistics", ten: "Đơn hàng & vận chuyển" },
+  { href: "/van-hanh-ai", ten: "Vận hành nội bộ & AI" },
+];
+
+export default function TechLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-5 sm:px-8">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 text-sm font-bold text-primary">
+              NT
+            </span>
+            <span className="text-sm font-semibold tracking-tight sm:text-base">
+              NOOI <span className="text-primary">Tech</span>
+            </span>
+          </Link>
+
+          <nav className="ml-auto hidden items-center gap-6 md:flex">
+            {DICH_VU.map((d) => (
+              <Link
+                key={d.href}
+                href={d.href}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {d.ten}
+              </Link>
+            ))}
+          </nav>
+
+          <Link
+            href="/#chan-doan"
+            className="ml-auto inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 md:ml-0 sm:text-sm"
+          >
+            Nhận chẩn đoán miễn phí
+          </Link>
+        </div>
+
+        <nav className="flex gap-4 overflow-x-auto border-t border-border px-5 py-2 md:hidden">
+          {DICH_VU.map((d) => (
+            <Link
+              key={d.href}
+              href={d.href}
+              className="whitespace-nowrap text-xs text-muted-foreground"
+            >
+              {d.ten}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      <main>{children}</main>
+
+      <footer className="mt-20 border-t border-border bg-card/30">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+          <div>
+            <p className="text-sm font-semibold">
+              NOOI <span className="text-primary">Tech</span>
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Mảng công nghệ của hệ sinh thái NOOI. Xây phần mềm vận hành cho doanh nghiệp Việt Nam,
+              bàn giao mã nguồn, đồng hành sau bàn giao.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+              Dịch vụ
+            </p>
+            <ul className="mt-3 space-y-2">
+              {DICH_VU.map((d) => (
+                <li key={d.href}>
+                  <Link href={d.href} className="text-xs text-muted-foreground hover:text-primary">
+                    {d.ten}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+              Hệ sinh thái
+            </p>
+            <ul className="mt-3 space-y-2">
+              <li>
+                <a href="https://nooi.net" className="text-xs text-muted-foreground hover:text-primary">
+                  nooi.net — giáo dục & chuyển hoá
+                </a>
+              </li>
+              <li>
+                <a href="https://ekid.nooi.net" className="text-xs text-muted-foreground hover:text-primary">
+                  eKid — học tập cho con
+                </a>
+              </li>
+              <li>
+                <a href="https://gis.nooi.net" className="text-xs text-muted-foreground hover:text-primary">
+                  gis.nooi.net — bản đồ số
+                </a>
+              </li>
+              <li>
+                <a href="https://opc.nooi.net" className="text-xs text-muted-foreground hover:text-primary">
+                  opc.nooi.net — vận hành trung tâm
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+              Liên hệ
+            </p>
+            <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
+              <li>
+                <a href="mailto:hi@nooi.net" className="hover:text-primary">
+                  hi@nooi.net
+                </a>
+              </li>
+              <li>Làm việc giờ Việt Nam, thứ 2 – thứ 7</li>
+              <li>Một tài khoản NOOI dùng cho toàn hệ sinh thái</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-border">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>© {new Date().getFullYear()} NOOI. Mã nguồn thuộc về khách hàng sau khi bàn giao.</p>
+            <a href="https://nooi.net" className="hover:text-primary">
+              Về nooi.net →
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

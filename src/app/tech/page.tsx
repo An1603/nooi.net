@@ -1,24 +1,6 @@
 import ChanDoanForm from "@/components/tech/ChanDoanForm";
 import { DanhSach, Nhan, Nut, Phan, The, TieuDe } from "@/components/tech/TechUI";
 
-const DICH_VU = [
-  {
-    href: "/ban-hang-dai-ly",
-    ten: "Hệ thống bán hàng & chính sách đại lý",
-    moTaNgan: "Ai bán được gì, ai giới thiệu ai, mỗi người hưởng bao nhiêu — theo chính sách có phiên bản.",
-  },
-  {
-    href: "/don-hang-logistics",
-    ten: "Nền tảng lên đơn & nối vận chuyển",
-    moTaNgan: "Đơn vào một chỗ, đẩy sang hãng vận chuyển, đối soát tiền thu hộ tới từng cửa hàng.",
-  },
-  {
-    href: "/van-hanh-ai",
-    ten: "Vận hành nội bộ – hành chính – pháp lý, có AI",
-    moTaNgan: "Quy trình, hồ sơ, hợp đồng có người chịu trách nhiệm và hạn chót; trợ lý AI trả lời có trích dẫn.",
-  },
-];
-
 const DAU_HIEU = [
   "Mỗi sáng mất 1–2 tiếng dán đơn từ Zalo sang Excel rồi sang phần mềm vận chuyển",
   "Cuối tháng đối soát COD lệch vài triệu, không biết lệch ở đơn nào",
@@ -237,32 +219,6 @@ export default function TechHome() {
               </p>
             </The>
           </div>
-        </div>
-      </Phan>
-
-      {/* ── Năng lực (tóm tắt, chi tiết ở /dich-vu) ── */}
-      <Phan id="nang-luc" className="py-16 sm:py-20">
-        <Nhan>Năng lực</Nhan>
-        <TieuDe className="max-w-2xl">
-          Ba nhóm bài toán vận hành chúng tôi đã xây và đang chạy.
-        </TieuDe>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Phạm vi từng nhóm, thời gian làm, và ba hình thức gia công – đầu tư – hợp tác nằm ở trang
-          Dịch vụ – Sản phẩm.
-        </p>
-
-        <ul className="mt-8 divide-y divide-border rounded-2xl border border-border">
-          {DICH_VU.map((d, i) => (
-            <li key={d.href} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
-              <span className="font-mono text-xs text-primary">0{i + 1}</span>
-              <span className="text-sm font-semibold text-foreground sm:w-72 sm:shrink-0">{d.ten}</span>
-              <span className="text-sm leading-relaxed text-muted-foreground">{d.moTaNgan}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-5">
-          <Nut href="/dich-vu">Xem dịch vụ & sản phẩm</Nut>
         </div>
       </Phan>
 

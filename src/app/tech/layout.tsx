@@ -59,13 +59,13 @@ export default function TechLayout({ children }: { children: ReactNode }) {
 
           <Link
             href="/#chan-doan"
-            className="ml-auto inline-flex items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 md:ml-0 sm:text-sm"
+            className="ml-auto hidden items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:text-sm md:ml-0 md:inline-flex"
           >
             Nhận chẩn đoán miễn phí
           </Link>
         </div>
 
-        <nav className="flex gap-4 overflow-x-auto border-t border-border px-5 py-2 md:hidden">
+        <nav className="-mb-px flex gap-5 overflow-x-auto border-t border-border px-5 py-2.5 md:hidden">
           {DICH_VU.map((d) => (
             <Link
               key={d.href}

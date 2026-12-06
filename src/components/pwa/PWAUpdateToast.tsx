@@ -23,10 +23,12 @@ export function PWAUpdateToast() {
   const [isEkidHost, setIsEkidHost] = useState<boolean | null>(null);
   const pathname = usePathname();
 
-  // Phân hệ con (ekid.nooi.net) dùng PWA/manifest RIÊNG → KHÔNG hiện toast của NOOI.
+  // Phân hệ con (ekid.nooi.net) và trang giới thiệu công nghệ (tech.nooi.net) không phải
+  // ứng dụng PWA của NOOI → KHÔNG hiện toast cài lại, tránh che nút hành động chính.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setIsEkidHost(window.location.host === "ekid.nooi.net");
+    const host = window.location.host;
+    setIsEkidHost(host === "ekid.nooi.net" || host === "tech.nooi.net");
   }, []);
 
   const checkVersion = useCallback(() => {

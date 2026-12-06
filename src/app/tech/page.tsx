@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ChanDoanForm from "@/components/tech/ChanDoanForm";
 import { DanhSach, Nhan, Nut, Phan, The, TieuDe } from "@/components/tech/TechUI";
 
@@ -156,15 +155,16 @@ export default function TechHome() {
           </TieuDe>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Chúng tôi xây hệ thống bán hàng, đại lý, đơn hàng – vận chuyển và vận hành nội bộ có AI.
-            Trước khi viết dòng mã nào, chúng tôi ngồi với bạn một giờ để tìm ra chỗ đang rò rỉ thời
-            gian và tiền. Sau đó là những tuần có bản chạy thật — không phải báo cáo tiến độ.
+            NOOI Tech là trung tâm công nghệ của hệ sinh thái NOOI: nơi đang vận hành nooi.net, eKid,
+            bản đồ số và trung tâm vận hành của NOOI. Chúng tôi xây cho chính mình trước, rồi nhận
+            gia công, đồng hành đầu tư hoặc hợp tác khai thác cùng đối tác — bàn giao mã nguồn, bản
+            chạy mỗi tuần.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Nut href="#chan-doan">Nhận chẩn đoán miễn phí</Nut>
-            <Nut href="#dich-vu" kieu="vien">
-              Xem ba nhóm dịch vụ
+            <Nut href="/dich-vu" kieu="vien">
+              Xem dịch vụ & sản phẩm
             </Nut>
           </div>
 
@@ -240,40 +240,29 @@ export default function TechHome() {
         </div>
       </Phan>
 
-      {/* ── Dịch vụ – Sản phẩm (tóm tắt, chi tiết ở /dich-vu) ── */}
-      <Phan id="dich-vu" className="py-16 sm:py-20">
-        <Nhan>Dịch vụ – Sản phẩm</Nhan>
+      {/* ── Năng lực (tóm tắt, chi tiết ở /dich-vu) ── */}
+      <Phan id="nang-luc" className="py-16 sm:py-20">
+        <Nhan>Năng lực</Nhan>
         <TieuDe className="max-w-2xl">
-          Ba dạng phần mềm NOOI Tech chuyên gia công, đầu tư hoặc hợp tác khai thác.
+          Ba nhóm bài toán vận hành chúng tôi đã xây và đang chạy.
         </TieuDe>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Mỗi dạng đều có hệ thống chạy được. Chi tiết phạm vi, thời gian và cách hợp tác nằm ở trang
+          Phạm vi từng nhóm, thời gian làm, và ba hình thức gia công – đầu tư – hợp tác nằm ở trang
           Dịch vụ – Sản phẩm.
         </p>
 
         <ul className="mt-8 divide-y divide-border rounded-2xl border border-border">
           {DICH_VU.map((d, i) => (
-            <li key={d.href}>
-              <Link
-                href={d.href}
-                className="flex flex-col gap-1 px-5 py-4 transition-colors hover:bg-card/40 sm:flex-row sm:items-center sm:gap-4 sm:px-6"
-              >
-                <span className="font-mono text-xs text-primary">0{i + 1}</span>
-                <span className="text-sm font-semibold text-foreground sm:w-72 sm:shrink-0">{d.ten}</span>
-                <span className="text-sm leading-relaxed text-muted-foreground">{d.moTaNgan}</span>
-                <span aria-hidden className="ml-auto hidden text-primary sm:block">
-                  →
-                </span>
-              </Link>
+            <li key={d.href} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+              <span className="font-mono text-xs text-primary">0{i + 1}</span>
+              <span className="text-sm font-semibold text-foreground sm:w-72 sm:shrink-0">{d.ten}</span>
+              <span className="text-sm leading-relaxed text-muted-foreground">{d.moTaNgan}</span>
             </li>
           ))}
         </ul>
 
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Nut href="/dich-vu">Xem tất cả dịch vụ & sản phẩm</Nut>
-          <Nut href="/dich-vu#hinh-thuc" kieu="vien">
-            Ba hình thức hợp tác
-          </Nut>
+        <div className="mt-5">
+          <Nut href="/dich-vu">Xem dịch vụ & sản phẩm</Nut>
         </div>
       </Phan>
 

@@ -66,10 +66,10 @@ export default function TechLayout({ children }: { children: ReactNode }) {
           </nav>
 
           <Link
-            href="/#chan-doan"
+            href="/kham"
             className="ml-auto hidden items-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:text-sm md:ml-0 md:inline-flex"
           >
-            Nhận chẩn đoán miễn phí
+            Đặt khám 48 giờ
           </Link>
         </div>
 
@@ -83,8 +83,8 @@ export default function TechLayout({ children }: { children: ReactNode }) {
               {d.ngan}
             </Link>
           ))}
-          <Link href="/#chan-doan" className="whitespace-nowrap text-xs font-medium text-primary">
-            Chẩn đoán
+          <Link href="/kham" className="whitespace-nowrap text-xs font-medium text-primary">
+            Khám 48 giờ
           </Link>
         </nav>
       </header>

@@ -425,3 +425,45 @@
 }
 
 /* ── Larger text for readability ── */
+
+/* ── Trang Khám (/tech/kham): hiện dần khi cuộn + thanh đo ──
+   Chỉ dùng opacity/transform (GPU). Không theo dõi sự kiện scroll.
+   Hai fallback: người bật giảm chuyển động, và trình duyệt tắt JavaScript. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  will-change: opacity, transform;
+}
+.reveal[data-reveal="on"] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kham-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.kham-bar {
+  transform-origin: left center;
+  animation: kham-bar-grow 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kham-bar { animation: none; transform: none; }
+}

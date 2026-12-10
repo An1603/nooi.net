@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ChanDoanForm from "@/components/tech/ChanDoanForm";
+import KhamVisual from "@/components/tech/KhamVisual";
+import Reveal from "@/components/tech/Reveal";
 import { DanhSach, Nhan, Nut, Phan, The, TieuDe } from "@/components/tech/TechUI";
 
 export const metadata: Metadata = {
@@ -39,6 +42,7 @@ const BON_BAC = [
     gia: "6.500.000đ",
     phu: "250 USD · 2 ngày",
     dang: true,
+    icon: "kham",
   },
   {
     so: "02",
@@ -46,6 +50,7 @@ const BON_BAC = [
     mo: "Sửa quy trình đau nhất: nối công cụ đang dùng, chạy thật, có cảnh báo lỗi.",
     gia: "31.500.000đ",
     phu: "1.200 USD · 5–10 ngày",
+    icon: "noi",
   },
   {
     so: "03",
@@ -53,6 +58,7 @@ const BON_BAC = [
     mo: "Giám sát, sửa khi hỏng, báo cáo tháng, nâng cấp nhỏ trong 4 giờ.",
     gia: "10.500.000đ",
     phu: "400 USD/tháng",
+    icon: "giu",
   },
   {
     so: "04",
@@ -60,6 +66,7 @@ const BON_BAC = [
     mo: "Tái cấu trúc hoặc xây mới hệ thống lõi khi cần thay đổi lớn.",
     gia: "từ 158.000.000đ",
     phu: "từ 6.000 USD · 6–12 tuần",
+    icon: "dung",
   },
 ];
 
@@ -138,12 +145,29 @@ const FAQ = [
   },
 ];
 
+const ICON: Record<string, string> = {
+  kham: "M4 12h3l2-5 3 10 2-5h6",
+  noi: "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M6 7h12v3a6 6 0 0 1-12 0V7Zm6 9v4",
+  giu: "M12 3l7 3v5c0 4.4-3 8.4-7 10-4-1.6-7-5.6-7-10V6l7-3Zm-2.5 9 1.8 1.8L15 10",
+  dung: "M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16",
+};
+
 export default function KhamSucKhoeAiPage() {
   return (
-    <main className="pb-20">
+    <main className="relative overflow-hidden pb-20">
+      {/* Nền: hai quầng sáng rất nhẹ + lưới mờ. Không ảnh, không JS. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] overflow-hidden"
+      >
+        <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
+        <div className="absolute -top-10 right-[-140px] h-[420px] w-[420px] rounded-full bg-accent/10 blur-[110px]" />
+        <div className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(60%_50%_at_50%_0%,black,transparent)]" />
+      </div>
+
       {/* Hero */}
-      <Phan className="pt-10 pb-14 sm:pt-16">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+      <Phan className="pt-10 pb-16 sm:pt-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <Nhan>Phòng khám vận hành số · NOOI Tech</Nhan>
             <TieuDe as="h1">
@@ -162,84 +186,81 @@ export default function KhamSucKhoeAiPage() {
               </Nut>
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <The className="p-4">
-                <p className="text-2xl font-semibold text-primary">48 giờ</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Từ lúc nhận đủ dữ liệu đến lúc có báo cáo
-                </p>
-              </The>
-              <The className="p-4">
-                <p className="text-2xl font-semibold text-primary">12 trang</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Mỗi kết luận kèm số đo của chính anh
-                </p>
-              </The>
-              <The className="p-4">
-                <p className="text-2xl font-semibold text-primary">Hoàn 100%</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Nếu không tìm ra tối thiểu 20 giờ tiết kiệm/tháng
-                </p>
-              </The>
+            <div className="mt-9 grid gap-3 sm:grid-cols-3">
+              {[
+                ["48 giờ", "Từ lúc nhận đủ dữ liệu đến lúc có báo cáo"],
+                ["12 trang", "Mỗi kết luận kèm số đo của chính anh"],
+                ["Hoàn 100%", "Nếu không tìm ra tối thiểu 20 giờ/tháng"],
+              ].map(([so, mo], i) => (
+                <Reveal key={so} delay={80 + i * 90}>
+                  <The className="h-full p-4 transition-colors hover:border-primary/40">
+                    <p className="text-2xl font-semibold text-primary">{so}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{mo}</p>
+                  </The>
+                </Reveal>
+              ))}
             </div>
           </div>
 
-          <The nhanManh className="lg:sticky lg:top-24">
-            <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-              Anh nhận được
-            </p>
-            <DanhSach
-              items={[
-                "Bản đồ 5 quy trình đang ngốn thời gian nhất, kèm số phút mỗi lần và số lần mỗi tháng",
-                "Ba điểm nghẽn lớn nhất, quy ra giờ và tiền mỗi năm",
-                "Thứ tự ưu tiên: làm gì trước, làm gì sau, bỏ gì",
-                "Ba chỗ không nên tự động hoá — và lý do",
-                "Ba lựa chọn triển khai với chi phí thật, gồm cả lựa chọn tự làm",
-              ]}
-            />
-            <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-              Không có báo cáo mẫu, không có slide chung. Mọi con số là số của anh, đo trong buổi
-              khám.
-            </p>
-          </The>
+          <Reveal delay={120}>
+            <KhamVisual className="mx-auto max-w-md lg:max-w-none" />
+          </Reveal>
         </div>
       </Phan>
 
       {/* Dấu hiệu */}
-      <Phan className="py-12">
-        <Nhan>Khi nào nên khám</Nhan>
-        <TieuDe>Nếu có ba trong sáu dấu hiệu này, đã đến lúc đo lại</TieuDe>
+      <Phan className="py-14">
+        <Reveal>
+          <Nhan>Khi nào nên khám</Nhan>
+          <TieuDe>Nếu có ba trong sáu dấu hiệu này, đã đến lúc đo lại</TieuDe>
+        </Reveal>
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
-          {DAU_HIEU.map((d) => (
-            <The key={d} className="p-5">
-              <p className="text-sm leading-relaxed text-muted-foreground">{d}</p>
-            </The>
+          {DAU_HIEU.map((d, i) => (
+            <Reveal key={d} delay={(i % 2) * 70}>
+              <The className="group h-full p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40">
+                <div className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-150" />
+                  <p className="text-sm leading-relaxed text-muted-foreground">{d}</p>
+                </div>
+              </The>
+            </Reveal>
           ))}
         </div>
       </Phan>
 
       {/* 48 giờ */}
-      <Phan className="py-12" id="quy-trinh">
-        <Nhan>Cách làm</Nhan>
-        <TieuDe>48 giờ, năm mốc, không có bước nào là “để mai tính”</TieuDe>
-        <div className="mt-8 grid gap-3">
-          {MOC_48H.map((m) => (
-            <div
-              key={m.gio}
-              className="grid gap-2 rounded-2xl border border-border bg-card/60 p-5 sm:grid-cols-[120px_1fr_1fr] sm:items-center sm:gap-6"
-            >
-              <p className="text-sm font-semibold text-primary">{m.gio}</p>
-              <p className="text-sm leading-relaxed text-foreground">{m.viec}</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">{m.ra}</p>
-            </div>
-          ))}
+      <Phan className="py-14" id="quy-trinh">
+        <Reveal>
+          <Nhan>Cách làm</Nhan>
+          <TieuDe>48 giờ, năm mốc, không có bước nào là “để mai tính”</TieuDe>
+        </Reveal>
+        <div className="relative mt-9">
+          <span
+            aria-hidden
+            className="absolute top-2 bottom-2 left-[3px] w-px bg-gradient-to-b from-primary/60 via-primary/25 to-transparent sm:hidden"
+          />
+          <div className="space-y-3">
+            {MOC_48H.map((m, i) => (
+              <Reveal key={m.gio} delay={i * 70}>
+                <div className="relative grid gap-2 rounded-2xl border border-border bg-card/60 p-5 pl-8 transition-colors hover:border-primary/35 sm:grid-cols-[110px_1fr_1fr] sm:items-center sm:gap-6 sm:pl-5">
+                  <span
+                    aria-hidden
+                    className="absolute top-6 left-0 h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_2px_rgba(200,148,62,0.4)] sm:hidden"
+                  />
+                  <p className="text-sm font-semibold text-primary">{m.gio}</p>
+                  <p className="text-sm leading-relaxed text-foreground">{m.viec}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{m.ra}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </Phan>
 
       {/* Báo cáo */}
-      <Phan className="py-12">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div>
+      <Phan className="py-14">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <Reveal>
             <Nhan>Báo cáo</Nhan>
             <TieuDe>Mười hai trang, không có trang nào để trang trí</TieuDe>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -249,49 +270,102 @@ export default function KhamSucKhoeAiPage() {
             <div className="mt-6">
               <DanhSach items={BAO_CAO} />
             </div>
-          </div>
-          <The nhanManh>
-            <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-              Trang 9 — phần bán được niềm tin
-            </p>
-            <TieuDe as="h3" className="mt-2">
-              Bốn việc chúng tôi khuyên đừng tự động hoá
-            </TieuDe>
-            <div className="mt-4">
-              <DanhSach items={KHONG_LAM} />
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              Nếu báo cáo chỉ toàn lời khuyên “nên làm”, nó là bản chào hàng. Chúng tôi viết cả
-              phần từ chối.
-            </p>
-          </The>
+          </Reveal>
+          <Reveal delay={110}>
+            <The nhanManh className="h-full">
+              <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+                Trang 9 — phần bán được niềm tin
+              </p>
+              <TieuDe as="h3" className="mt-2">
+                Bốn việc chúng tôi khuyên đừng tự động hoá
+              </TieuDe>
+              <div className="mt-4">
+                <DanhSach items={KHONG_LAM} />
+              </div>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                Nếu báo cáo chỉ toàn lời khuyên “nên làm”, nó là bản chào hàng. Chúng tôi viết cả
+                phần từ chối.
+              </p>
+            </The>
+          </Reveal>
         </div>
       </Phan>
 
-      {/* Bốn bậc */}
-      <Phan className="py-12" id="bon-bac">
-        <Nhan>Thang dịch vụ</Nhan>
-        <TieuDe>Bốn bậc, đi đúng thứ tự thì không phải trả tiền cho việc đoán</TieuDe>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Khám trước, can thiệp sau. Không ai mổ khi chưa chụp phim — và cũng không ai nên dựng lại
-          hệ thống khi chưa biết chỗ nào đang rò rỉ thời gian.
-        </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BON_BAC.map((b) => (
-            <The key={b.so} nhanManh={b.dang} className="flex flex-col">
-              <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-                Bậc {b.so}
-              </p>
-              <p className="mt-2 text-xl font-semibold text-foreground">{b.ten}</p>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.mo}</p>
-              <p className="mt-4 text-lg font-semibold text-foreground">{b.gia}</p>
-              <p className="text-xs text-muted-foreground">{b.phu}</p>
-              {b.dang ? (
-                <p className="mt-3 rounded-full bg-primary/15 px-3 py-1 text-center text-xs font-medium text-primary">
-                  Bắt đầu ở đây
+      {/* Ảnh + cam kết */}
+      <Phan className="py-14">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-border">
+            <Image
+              src="/images/kham-hero.webp"
+              alt="Bàn làm việc ban đêm, màn hình hiện sơ đồ quy trình, ánh sáng vàng ấm"
+              width={1100}
+              height={1100}
+              sizes="(max-width: 1024px) 100vw, 1100px"
+              quality={70}
+              className="h-[300px] w-full object-cover object-center sm:h-[380px] lg:h-[420px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
+            <div className="absolute inset-0 flex items-center">
+              <div className="max-w-xl p-6 sm:p-10">
+                <Nhan>Cam kết ghi trong hợp đồng</Nhan>
+                <TieuDe as="h3">
+                  Không tìm ra 20 giờ tiết kiệm mỗi tháng, hoàn 100% phí khám
+                </TieuDe>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Chúng tôi dám cam kết vì doanh nghiệp từ 10 người trở lên gần như luôn có trên 20
+                  giờ mỗi tháng bị mất vào việc máy làm được.
                 </p>
-              ) : null}
-            </The>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Phan>
+
+      {/* Bốn bậc */}
+      <Phan className="py-14" id="bon-bac">
+        <Reveal>
+          <Nhan>Thang dịch vụ</Nhan>
+          <TieuDe>Bốn bậc, đi đúng thứ tự thì không phải trả tiền cho việc đoán</TieuDe>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            Khám trước, can thiệp sau. Không ai mổ khi chưa chụp phim — và cũng không ai nên dựng
+            lại hệ thống khi chưa biết chỗ nào đang rò rỉ thời gian.
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {BON_BAC.map((b, i) => (
+            <Reveal key={b.so} delay={i * 80}>
+              <The
+                nhanManh={b.dang}
+                className="group flex h-full flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_50px_-24px_rgba(200,148,62,0.45)]"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+                    Bậc {b.so}
+                  </p>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 text-primary/70 transition-colors group-hover:text-primary"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    <path d={ICON[b.icon]} />
+                  </svg>
+                </div>
+                <p className="mt-3 text-xl font-semibold text-foreground">{b.ten}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{b.mo}</p>
+                <p className="mt-4 text-lg font-semibold text-foreground">{b.gia}</p>
+                <p className="text-xs text-muted-foreground">{b.phu}</p>
+                {b.dang ? (
+                  <p className="mt-3 rounded-full bg-primary/15 px-3 py-1 text-center text-xs font-medium text-primary">
+                    Bắt đầu ở đây
+                  </p>
+                ) : null}
+              </The>
+            </Reveal>
           ))}
         </div>
         <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
@@ -300,48 +374,33 @@ export default function KhamSucKhoeAiPage() {
         </p>
       </Phan>
 
-      {/* Cam kết */}
-      <Phan className="py-12">
-        <The nhanManh className="p-6 sm:p-10">
-          <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div>
-              <Nhan>Cam kết ghi trong hợp đồng</Nhan>
-              <TieuDe>Không tìm ra 20 giờ tiết kiệm mỗi tháng, hoàn 100% phí khám</TieuDe>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Chúng tôi dám cam kết vì doanh nghiệp từ 10 người trở lên gần như luôn có trên 20
-                giờ mỗi tháng bị mất vào việc máy làm được. Nếu công ty anh là ngoại lệ, anh không
-                mất gì ngoài 48 giờ chờ — và biết được mình đang làm tốt.
-              </p>
-            </div>
-            <div className="lg:text-right">
-              <p className="text-3xl font-semibold text-primary sm:text-4xl">100%</p>
-              <p className="mt-1 text-xs text-muted-foreground">hoàn lại nếu không đạt</p>
-            </div>
-          </div>
-        </The>
-      </Phan>
-
       {/* FAQ */}
-      <Phan className="py-12">
-        <Nhan>Câu hỏi thường gặp</Nhan>
-        <TieuDe>Sáu câu khách hay hỏi nhất</TieuDe>
+      <Phan className="py-14">
+        <Reveal>
+          <Nhan>Câu hỏi thường gặp</Nhan>
+          <TieuDe>Sáu câu khách hay hỏi nhất</TieuDe>
+        </Reveal>
         <div className="mt-8 grid gap-3">
-          {FAQ.map((f) => (
-            <details key={f.h} className="group rounded-2xl border border-border bg-card/60 p-5">
-              <summary className="cursor-pointer list-none text-sm font-semibold text-foreground marker:hidden">
-                <span className="mr-2 text-primary">+</span>
-                {f.h}
-              </summary>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.d}</p>
-            </details>
+          {FAQ.map((f, i) => (
+            <Reveal key={f.h} delay={i * 50}>
+              <details className="group rounded-2xl border border-border bg-card/60 p-5 transition-colors hover:border-primary/25 open:border-primary/30">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-foreground marker:hidden">
+                  <span>{f.h}</span>
+                  <span className="text-lg leading-none text-primary transition-transform duration-300 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.d}</p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </Phan>
 
       {/* Form */}
-      <Phan className="py-12" id="gui-yeu-cau">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
+      <Phan className="py-14" id="gui-yeu-cau">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal>
             <Nhan>Đặt khám</Nhan>
             <TieuDe as="h2">Gửi năm dòng về chỗ đang đau nhất</TieuDe>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -368,12 +427,14 @@ export default function KhamSucKhoeAiPage() {
                 Xem tất cả dịch vụ của NOOI Tech →
               </Link>
             </div>
-          </div>
-          <ChanDoanForm
-            dichVu="kham-48h"
-            tieuDe="Đặt khám sức khoẻ AI 48 giờ"
-            moTa="Năm câu, khoảng hai phút. Chúng tôi trả lời trong một ngày làm việc, kèm nhận xét ngắn và bước tiếp theo — không spam, không gọi liên tục."
-          />
+          </Reveal>
+          <Reveal delay={100}>
+            <ChanDoanForm
+              dichVu="kham-48h"
+              tieuDe="Đặt khám sức khoẻ AI 48 giờ"
+              moTa="Năm câu, khoảng hai phút. Chúng tôi trả lời trong một ngày làm việc, kèm nhận xét ngắn và bước tiếp theo — không spam, không gọi liên tục."
+            />
+          </Reveal>
         </div>
       </Phan>
     </main>

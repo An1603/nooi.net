@@ -32,6 +32,7 @@ const MENU = [
 ];
 
 const DICH_VU_FOOTER = [
+  { href: "/kham", ten: "Khám sức khoẻ AI 48 giờ" },
   { href: "/dich-vu", ten: "Tất cả dịch vụ & sản phẩm" },
   { href: "/ban-hang-dai-ly", ten: "Bán hàng & chính sách đại lý" },
   { href: "/don-hang-logistics", ten: "Lên đơn & vận chuyển" },

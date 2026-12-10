@@ -279,9 +279,22 @@ export default function KhamSucKhoeAiPage() {
               <TieuDe as="h3" className="mt-2">
                 Bốn việc chúng tôi khuyên đừng tự động hoá
               </TieuDe>
-              <div className="mt-4">
-                <DanhSach items={KHONG_LAM} />
-              </div>
+              <ul className="mt-5 space-y-2.5">
+                {KHONG_LAM.map((k, i) => (
+                  <li
+                    key={k}
+                    className="flex gap-3 rounded-xl border border-border/70 bg-background/40 p-3"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-destructive/40 text-[10px] font-semibold text-destructive">
+                      ✕
+                    </span>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      <span className="mr-1 text-foreground">{String(i + 1)}.</span>
+                      {k}
+                    </p>
+                  </li>
+                ))}
+              </ul>
               <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
                 Nếu báo cáo chỉ toàn lời khuyên “nên làm”, nó là bản chào hàng. Chúng tôi viết cả
                 phần từ chối.

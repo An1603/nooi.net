@@ -35,10 +35,16 @@ export default function Reveal({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.01 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    // Lưới an toàn: nếu trình duyệt không bắn IntersectionObserver (nhảy neo, chuyển tab),
+    // vẫn hiện nội dung sau 1,5 giây. Không bao giờ để chữ bị kẹt ở trạng thái ẩn.
+    const bao = window.setTimeout(() => setHien(true), 1500);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(bao);
+    };
   }, []);
 
   return (

@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 const DONG = [
   { ten: "Nhập lại dữ liệu giữa các công cụ", gio: 18, rong: "78%" },
   { ten: "Làm báo cáo bằng tay", gio: 14, rong: "61%" },
@@ -75,32 +73,7 @@ export default function KhamVisual({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      {/* thẻ nổi nhỏ */}
-      <FloatingTag className="-left-3 top-1/3 sm:-left-6" delay="0s">
-        Đo thật, không cảm tính
-      </FloatingTag>
-      <FloatingTag className="-right-2 bottom-10 sm:-right-6" delay="1.2s">
-        Báo cáo 12 trang
-      </FloatingTag>
     </div>
   );
 }
 
-function FloatingTag({
-  children,
-  className = "",
-  delay = "0s",
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: string;
-}) {
-  return (
-    <span
-      className={`animate-float absolute hidden rounded-full border border-border bg-background/90 px-3 py-1.5 text-[10px] font-medium text-foreground shadow-lg backdrop-blur sm:inline-block ${className}`}
-      style={{ animationDelay: delay, animationDuration: "7s" }}
-    >
-      {children}
-    </span>
-  );
-}

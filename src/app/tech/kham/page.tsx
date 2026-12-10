@@ -294,27 +294,36 @@ export default function KhamSucKhoeAiPage() {
       {/* Ảnh + cam kết */}
       <Phan className="py-14">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-border">
-            <Image
-              src="/images/kham-hero.webp"
-              alt="Bàn làm việc ban đêm, màn hình hiện sơ đồ quy trình, ánh sáng vàng ấm"
-              width={1100}
-              height={1100}
-              sizes="(max-width: 1024px) 100vw, 1100px"
-              quality={70}
-              className="h-[300px] w-full object-cover object-center sm:h-[380px] lg:h-[420px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
-            <div className="absolute inset-0 flex items-center">
-              <div className="max-w-xl p-6 sm:p-10">
+          <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card/60">
+            <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="flex flex-col justify-center p-6 sm:p-10">
                 <Nhan>Cam kết ghi trong hợp đồng</Nhan>
                 <TieuDe as="h3">
                   Không tìm ra 20 giờ tiết kiệm mỗi tháng, hoàn 100% phí khám
                 </TieuDe>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   Chúng tôi dám cam kết vì doanh nghiệp từ 10 người trở lên gần như luôn có trên 20
-                  giờ mỗi tháng bị mất vào việc máy làm được.
+                  giờ mỗi tháng bị mất vào việc máy làm được. Nếu công ty anh là ngoại lệ, anh
+                  không mất gì ngoài 48 giờ chờ — và biết được mình đang làm tốt.
                 </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-primary/15 px-4 py-2 text-sm font-semibold text-primary">
+                    100% hoàn lại
+                  </span>
+                  <span className="text-xs text-muted-foreground">ghi trong Điều 4 hợp đồng</span>
+                </div>
+              </div>
+
+              <div className="relative min-h-[240px] lg:min-h-[360px]">
+                <Image
+                  src="/images/kham-hero.webp"
+                  alt="Bàn làm việc ban đêm, màn hình hiện sơ đồ quy trình, ánh sáng vàng ấm"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  quality={72}
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent lg:bg-gradient-to-r lg:from-card/90 lg:via-card/10 lg:to-transparent" />
               </div>
             </div>
           </div>

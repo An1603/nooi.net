@@ -364,6 +364,8 @@ export function HopDangNhapNhanh({ initialSession = false }: { initialSession?: 
                   className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                 />
                 <input
+                  id="hop-dang-nhap-email"
+                  name="email"
                   type="email"
                   inputMode="email"
                   autoComplete="email"

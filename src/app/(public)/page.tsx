@@ -172,13 +172,11 @@ function HeroSection({ loggedIn }: { loggedIn: boolean }) {
         </div>
 
         {/* Headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-4 animate-slide-up opacity-0"
-          style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-4 animate-rise">
           Kết nối{' '}
           <span className="text-gradient-aurora inline-block">chuyển mình</span>
         </h1>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6 animate-slide-up opacity-0"
-          style={{ animationDelay: '0.35s', animationFillMode: 'forwards' }}>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6 animate-rise">
           Thân khỏe —{' '}
           <span className="text-gradient-gold inline-block">Tâm minh</span>
         </h2>

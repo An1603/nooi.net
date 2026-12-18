@@ -13,7 +13,7 @@
 export interface GeminiLiveConfig {
   /** Ephemeral token from /api/voice/token */
   token: string;
-  /** Model ID (default: gemini-3.1-flash-live-preview) */
+  /** Model ID (default: gemini-live-1 — GA 16/12/2026, thay cho gemini-3.1-flash-live-preview) */
   model?: string;
   /** Voice: 30+ options (see VoiceOption type) */
   voice?: string;
@@ -83,7 +83,7 @@ export class GeminiLiveClient {
 
   constructor(config: GeminiLiveConfig) {
     this.token = config.token;
-    this.model = `models/${config.model || "gemini-3.1-flash-live-preview"}`;
+    this.model = `models/${config.model || "gemini-live-1"}`;
     this.voice = config.voice || "Puck";
     this.systemInstruction = config.systemInstruction || "";
     this.inputTranscription = config.inputAudioTranscription ?? true;

@@ -10,7 +10,7 @@ for (const line of readFileSync(new URL("../.env.local", import.meta.url), "utf8
 }
 
 const MODE = process.env.MODE || "A";
-const MODEL = process.env.PROBE_MODEL || "gemini-3.1-flash-live-preview";
+const MODEL = process.env.PROBE_MODEL || "gemini-live-1";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const t = await ai.authTokens.create({
   config: { uses: 1, expireTime: new Date(Date.now() + 600000).toISOString(), newSessionExpireTime: new Date(Date.now() + 300000).toISOString() },

@@ -27,6 +27,12 @@ const MEDIA_TOOL_NAMES: readonly string[] = ["find_media", "show_media"];
 export interface EkidToolDeclaration {
   name: string;
   description: string;
+  /**
+   * "BLOCKING" = model chờ toolResponse rồi mới nói (hành vi của 3.1 Flash Live).
+   * Từ gemini-live-1 trở lên, mặc định là NON_BLOCKING nên phải khai báo rõ để
+   * giữ luồng: hiện thẻ → trả toolResponse → model đọc đúng bài vừa hiện.
+   */
+  behavior?: "BLOCKING" | "NON_BLOCKING";
   parameters: {
     type: "object";
     properties: Record<string, unknown>;
@@ -511,7 +517,7 @@ export const EKID_TOOLS: EkidToolDeclaration[] = [
     ? EKID_TOOL_DECLARATIONS
     : EKID_TOOL_DECLARATIONS.filter((t) => !MEDIA_TOOL_NAMES.includes(t.name))),
   ...EKID_M1_TOOL_DECLARATIONS,
-];
+].map((t) => ({ ...t, behavior: "BLOCKING" as const }));
 
 // ─── Prompt mô tả công cụ (chèn vào system instruction) ───────────────────────
 

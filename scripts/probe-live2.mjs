@@ -12,7 +12,7 @@ for (const line of readFileSync(new URL("../.env.local", import.meta.url), "utf8
   if (m) process.env[m[1]] ??= m[2].replace(/^["']|["']$/g, "");
 }
 
-const MODEL = process.env.PROBE_MODEL || "gemini-3.1-flash-live-preview";
+const MODEL = process.env.PROBE_MODEL || "gemini-live-1";
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const t = await ai.authTokens.create({
   config: {

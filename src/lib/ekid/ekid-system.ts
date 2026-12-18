@@ -544,7 +544,16 @@ export function buildSystemInstruction(params: {
         ].join("\n")
       : "",
     exLines ? `Các bài tập sẽ hiện trên màn hình (đọc câu hỏi cho ${addr.student} nghe):\n${exLines}` : "",
-    recentNotes ? `Ghi chú về ${addr.student} từ buổi trước: ${recentNotes}` : "",
+    // Model Live mới (gemini-live-1/4-live/3.8-live) CHỈ thi hành chỉ dẫn TƯỜNG MINH,
+    // không tự suy ra hành vi từ "ghi chú" mô tả (đã đo: cùng system instruction,
+    // 3.1-flash-live-preview nói tiếng Anh theo ghi chú, live-1 thì không). Vì vậy
+    // khối này phải ghi rõ yêu cầu BẮT BUỘC và mối liên hệ với phần quy tắc phía trên.
+    recentNotes
+      ? [
+          `HỒ SƠ VỀ ${addr.student.toUpperCase()} — YÊU CẦU BẮT BUỘC (đọc và áp dụng NGAY từ câu nói đầu tiên; mọi yêu cầu/quy tắc ghi ở đây được ưu tiên hơn quy tắc chung phía trên nếu mâu thuẫn):`,
+          recentNotes,
+        ].join("\n")
+      : "",
     exLines ? `Mỗi khi ra bài, đọc to câu hỏi và các lựa chọn để ${addr.student} chọn hoặc nói đáp án.` : "",
     // ── Công cụ hiển thị lên màn hình (bài tập/ảnh/video) ───────────────────
     toolsPromptSection(),

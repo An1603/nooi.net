@@ -13,7 +13,7 @@
 export interface GeminiLiveConfig {
   /** Ephemeral token from /api/voice/token */
   token: string;
-  /** Model ID (default: gemini-live-1 — GA 16/12/2026, thay cho gemini-3.1-flash-live-preview) */
+  /** Model ID (default: gemini-3.1-flash-live-preview — xem ghi chú quota ở constructor) */
   model?: string;
   /** Voice: 30+ options (see VoiceOption type) */
   voice?: string;
@@ -83,7 +83,10 @@ export class GeminiLiveClient {
 
   constructor(config: GeminiLiveConfig) {
     this.token = config.token;
-    this.model = `models/${config.model || "gemini-live-1"}`;
+    // TẠM dùng lại bản preview (quota free tier của gemini-live-1 chỉ 20 phiên/ngày;
+    // hết quota là bé không mở được phiên — 18/12/2026). Khi dự án lên billing
+    // Tier 1 (5.000 phiên/ngày) thì đổi lại "gemini-live-1".
+    this.model = `models/${config.model || "gemini-3.1-flash-live-preview"}`;
     this.voice = config.voice || "Puck";
     this.systemInstruction = config.systemInstruction || "";
     this.inputTranscription = config.inputAudioTranscription ?? true;

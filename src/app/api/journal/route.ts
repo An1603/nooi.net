@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(req: NextRequest) {
   try {
@@ -31,6 +32,26 @@ export async function POST(req: NextRequest) {
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    // Cộng 10 điểm thưởng qua Ví NOOI (idempotent theo mã nhật ký; lỗi ví không chặn lưu nhật ký)
+    try {
+      const admin = createAdminClient();
+      const { error: walletError } = await admin.rpc("wallet_admin_grant", {
+        p_user: user.id,
+        p_asset: "POINT",
+        p_points: 10,
+        p_rule_code: "JOURNAL_ENTRY",
+        p_ref_type: "document",
+        p_ref_id: data.id,
+        p_idem: `journal:${data.id}`,
+        p_actor: "service:journal",
+      });
+      if (walletError) {
+        console.warn("wallet_admin_grant journal failed:", walletError.message);
+      }
+    } catch (walletErr) {
+      console.warn("wallet_admin_grant journal exception:", walletErr);
     }
 
     return NextResponse.json({ id: data.id, message: "Đã lưu nhật ký" });

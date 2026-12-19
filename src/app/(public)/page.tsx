@@ -7,6 +7,7 @@ import { useBrandUrl } from '@/components/brand/BrandProvider';
 import { createClient } from '@/lib/supabase/client';
 import { TechBackground } from '@/components/effects/TechBackground';
 import { SauCuaVao } from '@/components/public/SauCuaVao';
+import { HeSinhThai } from '@/components/public/HeSinhThai';
 import { DaiTrietLy } from '@/components/public/DaiTrietLy';
 import { DoiNgu } from '@/components/public/DoiNgu';
 import { PHAN_HE } from '@/lib/phan-he';
@@ -920,6 +921,7 @@ function LandingPageInner({ loggedIn }: { loggedIn: boolean }) {
       {/* Sáu phân hệ phải hiện NGAY dưới hero — khách mới thấy năng lực của NOOI trong
           đúng một màn hình, không phải cuộn hết trang giới thiệu. */}
       <SauCuaVao />
+      <HeSinhThai />
       <FeaturesSection />
       <DaiTrietLy />
       <HowSection />

@@ -20,7 +20,13 @@ import { PHAN_HE, MENU_GIOI_THIEU } from '@/lib/phan-he';
  * '#features' thì từ /video hay /gallery trình duyệt hiểu thành /video#features —
  * không có phần tử nào tên đó nên bấm vào không nhảy tới đâu cả.
  */
-const NAV_ITEMS = PHAN_HE.map((p) => ({ label: p.ten, href: p.href }));
+// Menu chính: 6 phân hệ — thay “Chuyên gia” bằng “Hệ sinh thái” (Chuyên gia đã chuyển
+// xuống chân trang, vẫn nằm trong PHAN_HE nên chân trang + khối “Sáu cửa vào” giữ nguyên).
+const NAV_ITEMS = PHAN_HE.flatMap((p) =>
+  p.ma === 'chuyen-gia'
+    ? [{ label: 'Hệ sinh thái', href: '/#he-sinh-thai' }]
+    : [{ label: p.ten, href: p.href }],
+);
 
 export function Header({ initialSession = false }: { initialSession?: boolean }) {
   const [scrolled, setScrolled] = useState(false);

@@ -8,7 +8,7 @@ import { Logo } from '@/components/brand/Logo';
 import {
   LayoutDashboard, FolderOpen, Video, BookOpen, Settings,
   Sparkles, Headphones, User, BookHeart, Users, Layers, Package,
-  TrendingUp, Images, GraduationCap, Wallet,
+  TrendingUp, Images, GraduationCap, Wallet, Briefcase,
 } from 'lucide-react';
 
 const NAV = [
@@ -21,6 +21,8 @@ const NAV = [
   { label: 'Thẻ chuyển hóa', href: '/app/the-chuyen-hoa', icon: Layers },
   { label: 'Kho vật phẩm', href: '/app/kho-vat-pham', icon: Package },
   { label: 'Ví NOOI', href: '/app/vi', icon: Wallet },
+  { label: 'Hồ sơ Năng lực', href: '/app/nang-luc', icon: Briefcase },
+  { label: 'Hồ sơ Định danh', href: '/app/dinh-danh', icon: User },
   { label: 'AI Mentor', href: '/app/voice', icon: Headphones },
   { label: 'Mentor Hub', href: '/app/mentors', icon: Users },
   { label: 'Cộng đồng', href: '/app/cong-dong', icon: Users },

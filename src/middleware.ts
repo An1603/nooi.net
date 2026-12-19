@@ -26,6 +26,7 @@ const publicRoutes = [
   "/tien-ich",
   "/u",
   "/api/sso",
+  "/api/auth/state",
   "/api/ho-so/anh",
   "/api/track",
   // Danh sách MỨC CHẤT LƯỢNG của một video Bunny (cho nút cài đặt trong luồng xem công khai).

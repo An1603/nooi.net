@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { authCookieOptions, OPC_HOST } from "@/lib/supabase/cookies";
+import { safeInternalPath } from "@/lib/auth/safe-redirect";
 
 export const dynamic = 'force-dynamic';
 
@@ -13,11 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: host === OPC_HOST ? "Đăng nhập · OPC Center" : "Đăng nhập · NOOI" };
 }
 
-/** Chỉ chấp nhận đường dẫn nội bộ (bắt đầu bằng "/", không phải "//"). */
+/** Chỉ chấp nhận đường dẫn nội bộ, kể cả đích SSO có tham số đã mã hoá. */
 function safeRedirect(raw: string | undefined): string | null {
   if (!raw) return null;
-  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
-  return raw;
+  return safeInternalPath(raw, "") || null;
 }
 
 export default async function LoginPage(props: { searchParams?: Promise<{ redirect?: string }> }) {

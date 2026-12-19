@@ -13,7 +13,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: host === OPC_HOST ? "Đăng nhập · OPC Center" : "Đăng nhập · NOOI" };
 }
 
-export default async function LoginPage() {
+/** Chỉ chấp nhận đường dẫn nội bộ (bắt đầu bằng "/", không phải "//"). */
+function safeRedirect(raw: string | undefined): string | null {
+  if (!raw) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  return raw;
+}
+
+export default async function LoginPage(props: { searchParams?: Promise<{ redirect?: string }> }) {
+  const searchParams = (await props.searchParams) || {};
+  const redirectDich = safeRedirect(searchParams.redirect);
   // Nếu đã đăng nhập → redirect về dashboard.
   // Lưu ý: KHÔNG bọc redirect() trong try/catch — NEXT_REDIRECT là exception
   // điều khiển luồng, bắt nhầm sẽ nuốt redirect và hiện lại form đăng nhập.
@@ -33,7 +42,7 @@ export default async function LoginPage() {
     const { data: { user } } = await supabase.auth.getUser();
     daDangNhap = !!user;
   } catch {}
-  if (daDangNhap) redirect(host === OPC_HOST ? "/" : "/app");
+  if (daDangNhap) redirect(redirectDich || (host === OPC_HOST ? "/" : "/app"));
 
   return (
     <div className="relative min-h-[100dvh] flex items-center justify-center bg-background p-4 overflow-hidden">
@@ -52,7 +61,7 @@ export default async function LoginPage() {
         </div>
 
         <div className="bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-5 sm:p-6 shadow-xl">
-          <AuthForm defaultTab="signin" />
+          <AuthForm defaultTab="signin" redirectTo={redirectDich || undefined} />
         </div>
 
         {laOpc ? (

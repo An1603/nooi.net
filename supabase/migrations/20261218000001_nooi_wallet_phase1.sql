@@ -459,7 +459,7 @@ begin
   select id into v_wallet from wallet.wallets where user_id = v_uid;
   if v_wallet is null then
     return jsonb_build_object('wallet_id', null, 'balances', '[]'::jsonb, 'transactions', '[]'::jsonb,
-      'level', (select level from public.profiles where user_id = v_uid), 'generated_at', now());
+      'level', (select level from public.profiles where user_id = v_uid), 'point_lifetime', 0, 'generated_at', now());
   end if;
 
   select coalesce(jsonb_agg(jsonb_build_object(
@@ -495,6 +495,11 @@ begin
     'balances', v_balances,
     'transactions', v_txs,
     'level', (select level from public.profiles where user_id = v_uid),
+    'point_lifetime', (
+      select coalesce(sum(e.amount), 0)::bigint from wallet.entries e
+      join wallet.accounts a on a.id = e.account_id
+      where a.wallet_id = v_wallet and a.kind = 'user' and e.asset_code = 'POINT' and e.amount > 0
+    ),
     'generated_at', now()
   );
 end $$;

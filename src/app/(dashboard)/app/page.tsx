@@ -1,10 +1,15 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { BookHeart, Bot, TrendingUp } from "lucide-react";
+import { BookHeart, Bot, TrendingUp, Wallet, ArrowRight } from "lucide-react";
 import StreakBadgeWidget from "@/components/streak/StreakBadgeWidget";
 import QuestWidget from "@/components/quest/QuestWidget";
 import DashboardStats from "@/components/stats/DashboardStats";
+
+type DashboardWallet = {
+  balances?: { asset: string; available: number; total: number }[];
+  point_lifetime?: number;
+};
 
 async function getRecentJournals(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
   const { data } = await supabase
@@ -116,8 +121,14 @@ export default async function DashboardHome() {
     hasJournalToday(supabase, user.id),
   ]);
 
-  const totalN = (journalCount ?? 0) * 10;
-  const levelInfo = getLevelInfo(totalN);
+  const { data: walletData } = await supabase.rpc("wallet_get_summary", { p_limit: 1 });
+  const wallet = (walletData ?? null) as DashboardWallet | null;
+  const pointBalance = wallet?.balances?.find((b) => b.asset === "POINT");
+  const trustBalance = wallet?.balances?.find((b) => b.asset === "TRUST");
+  const pointAvailable = pointBalance?.available ?? 0;
+  const trustAvailable = trustBalance?.available ?? 0;
+  const pointLifetime = wallet?.point_lifetime ?? 0;
+  const levelInfo = getLevelInfo(pointLifetime);
 
   return (
     <div className="page-shell page-shell-wide space-y-8">
@@ -132,26 +143,49 @@ export default async function DashboardHome() {
         </p>
       </div>
 
-      {/* ─── 2. CẤP ĐỘ (Level Card) ─── */}
-      <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
-        <div className="flex items-center justify-between mb-4">
+      {/* ─── 2. VÍ NOOI (tổng quan điểm thưởng · uy tín · cấp) ─── */}
+      <Link
+        href="/app/vi"
+        className="block rounded-xl border border-primary/20 bg-primary/5 p-5 transition-colors hover:border-primary/40 hover:bg-primary/10"
+      >
+        <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-              <span className="text-primary">{levelInfo.levelName.charAt(0)}</span>
+              <Wallet className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <p className="text-sm font-medium">{levelInfo.levelName}</p>
-              <p className="text-xs text-muted-foreground">
-                Level: {totalN} N
-              </p>
+              <p className="text-sm font-medium">Ví NOOI</p>
+              <p className="text-xs text-muted-foreground">Điểm thưởng và uy tín của bạn</p>
             </div>
           </div>
-          <div className="text-right">
-            <p className="text-xs text-muted-foreground">
-              Tiến trình đến cấp {levelInfo.level + 1}
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-primary shrink-0">
+            Xem ví <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-4">
+          <div>
+            <p className="text-xs text-muted-foreground">Điểm thưởng</p>
+            <p className="mt-0.5 text-2xl font-bold text-primary">
+              {pointAvailable.toLocaleString("vi-VN")}
+              <span className="ml-1 text-xs font-normal text-muted-foreground">điểm</span>
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Điểm uy tín</p>
+            <p className="mt-0.5 text-2xl font-bold text-emerald-400">
+              {trustAvailable.toLocaleString("vi-VN")}
+              <span className="ml-1 text-xs font-normal text-muted-foreground">điểm</span>
+            </p>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <p className="text-xs text-muted-foreground">Cấp hiện tại</p>
+            <p className="mt-0.5 text-sm font-semibold">
+              Cấp {levelInfo.level} · {levelInfo.levelName}
             </p>
           </div>
         </div>
+
         <div className="w-full bg-gray-800/20 rounded-full h-2.5 mb-2">
           <div
             className="bg-gradient-to-r from-amber-400 via-lime-400 to-emerald-400 h-2.5 rounded-full"
@@ -166,7 +200,7 @@ export default async function DashboardHome() {
               : `Còn ${levelInfo.remaining} N để lên cấp`}
           </span>
         </div>
-      </div>
+      </Link>
 
       {/* ─── 3. AI MENTOR SUGGESTION ─── */}
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 card-elevated relative overflow-hidden">

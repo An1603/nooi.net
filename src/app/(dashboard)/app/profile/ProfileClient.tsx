@@ -346,6 +346,22 @@ export function ProfileClient({ user, profile }: Props) {
         </form>
       </div>
 
+      {/* Quick links: Hồ sơ hợp nhất */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <Link href="/app/dinh-danh" className="rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-colors">
+          <p className="text-sm font-semibold">Hồ sơ Định danh</p>
+          <p className="text-xs text-muted-foreground mt-1">NOOI ID, liên hệ, riêng tư Tiền định và trang công khai</p>
+        </Link>
+        <Link href="/app/nang-luc" className="rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-colors">
+          <p className="text-sm font-semibold">Hồ sơ Năng lực</p>
+          <p className="text-xs text-muted-foreground mt-1">Học vấn, kinh nghiệm, chứng chỉ, quan hệ — chọn mục công khai</p>
+        </Link>
+        <Link href="/app/vi" className="rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition-colors">
+          <p className="text-sm font-semibold">Ví NOOI</p>
+          <p className="text-xs text-muted-foreground mt-1">Điểm thưởng, điểm uy tín và lịch sử giao dịch</p>
+        </Link>
+      </div>
+
       {/* ─── SECTION 1: Personal Info ─── */}
       <div className="rounded-xl border border-border bg-card overflow-hidden">
         <div className="px-5 py-4 border-b border-border">

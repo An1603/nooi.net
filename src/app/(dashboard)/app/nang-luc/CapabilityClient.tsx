@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Briefcase, CheckCircle2, Clock, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Briefcase, CheckCircle2, Clock, Eye, EyeOff, Plus, Save, Trash2 } from "lucide-react";
 
 type Row = Record<string, unknown> & { id: string; is_verified?: boolean };
 type CapabilityProfile = {
@@ -100,7 +100,7 @@ const LABEL = "block text-xs text-muted-foreground mb-1";
 function emptyForms(): Record<string, Record<string, string>> {
   const out: Record<string, Record<string, string>> = {};
   for (const s of SECTIONS) {
-    out[s.section] = Object.fromEntries(s.fields.map((f) => [f.name, ""]));
+    out[s.section] = { ...Object.fromEntries(s.fields.map((f) => [f.name, ""])), is_public: "true" };
   }
   return out;
 }
@@ -178,7 +178,8 @@ export default function CapabilityClient() {
     setMessage("");
     setError("");
     try {
-      const payload = { ...forms[cfg.section] };
+      const payload: Record<string, unknown> = { ...forms[cfg.section] };
+      payload.is_public = payload.is_public === "true";
       if (payload.is_current === "true") payload.is_current = "true";
       const res = await fetch("/api/ho-so/nang-luc", {
         method: "POST",
@@ -187,8 +188,28 @@ export default function CapabilityClient() {
       });
       const j = await res.json();
       if (!res.ok) throw new Error(j.error || "Thêm thất bại");
-      setForms((prev) => ({ ...prev, [cfg.section]: Object.fromEntries(cfg.fields.map((f) => [f.name, ""])) }));
+      setForms((prev) => ({ ...prev, [cfg.section]: { ...Object.fromEntries(cfg.fields.map((f) => [f.name, ""])), is_public: "true" } }));
       setMessage("Đã thêm mục mới.");
+      await load();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function togglePublic(cfg: SectionCfg, id: string, next: boolean) {
+    setSaving(true);
+    setMessage("");
+    setError("");
+    try {
+      const res = await fetch("/api/ho-so/nang-luc", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "toggle_public", section: cfg.section, id, is_public: next }),
+      });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "Không đổi được trạng thái công khai");
       await load();
     } catch (e) {
       setError((e as Error).message);
@@ -361,20 +382,37 @@ export default function CapabilityClient() {
                         <div className="min-w-0">
                           <p className="text-sm text-foreground break-words">{cfg.titleOf(r)}</p>
                           {cfg.subOf(r) && <p className="text-xs text-muted-foreground mt-0.5">{cfg.subOf(r)}</p>}
-                          <p className="mt-1 inline-flex items-center gap-1 text-[11px]" style={{ color: r.is_verified ? "#7BD8A0" : "#B9A7D6" }}>
-                            {r.is_verified ? <CheckCircle2 className="size-3.5" /> : <Clock className="size-3.5" />}
-                            {r.is_verified ? "Đã xác minh" : "Chờ xác minh"}
-                          </p>
+                          <div className="mt-1 flex flex-wrap items-center gap-3">
+                            <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: r.is_verified ? "#7BD8A0" : "#B9A7D6" }}>
+                              {r.is_verified ? <CheckCircle2 className="size-3.5" /> : <Clock className="size-3.5" />}
+                              {r.is_verified ? "Đã xác minh" : "Chờ xác minh"}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: r.is_public ? "#C9A6F0" : "#8F84A6" }}>
+                              {r.is_public ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
+                              {r.is_public ? "Đang công khai" : "Đang ẩn"}
+                            </span>
+                          </div>
                         </div>
-                        <button
-                          type="button"
-                          aria-label="Xoá mục"
-                          onClick={() => void deleteItem(cfg, r.id)}
-                          disabled={saving}
-                          className="shrink-0 rounded-lg p-2 text-muted-foreground hover:text-red-300 disabled:opacity-50"
-                        >
-                          <Trash2 className="size-4" />
-                        </button>
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => void togglePublic(cfg, r.id, !r.is_public)}
+                            disabled={saving}
+                            className="rounded-lg px-2 py-1.5 text-xs text-muted-foreground hover:text-foreground disabled:opacity-50"
+                            style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+                          >
+                            {r.is_public ? "Ẩn" : "Công khai"}
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Xoá mục"
+                            onClick={() => void deleteItem(cfg, r.id)}
+                            disabled={saving}
+                            className="shrink-0 rounded-lg p-2 text-muted-foreground hover:text-red-300 disabled:opacity-50"
+                          >
+                            <Trash2 className="size-4" />
+                          </button>
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -432,6 +470,19 @@ export default function CapabilityClient() {
                     </div>
                   ))}
                 </div>
+                <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={forms[cfg.section]?.is_public !== "false"}
+                    onChange={(e) =>
+                      setForms({
+                        ...forms,
+                        [cfg.section]: { ...forms[cfg.section], is_public: e.target.checked ? "true" : "false" },
+                      })
+                    }
+                  />
+                  Hiển thị mục này trên trang công khai /u/…
+                </label>
                 <button
                   type="button"
                   onClick={() => void addItem(cfg)}

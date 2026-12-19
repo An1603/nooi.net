@@ -140,6 +140,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  if (body.action === "toggle_public") {
+    const id = String(body.id || "");
+    if (!UUID_RE.test(id)) return NextResponse.json({ error: "id không hợp lệ" }, { status: 400 });
+    const { data, error } = await admin
+      .from(table)
+      .update({ is_public: body.is_public === true })
+      .eq("id", id)
+      .eq("user_id", user.id)
+      .select("id, is_public")
+      .maybeSingle();
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (!data) return NextResponse.json({ error: "Không tìm thấy mục" }, { status: 404 });
+    return NextResponse.json({ ok: true, item: data });
+  }
+
   const { count } = await admin.from(table).select("*", { count: "exact", head: true }).eq("user_id", user.id);
   if ((count ?? 0) >= 30) {
     return NextResponse.json({ error: "Mỗi nhóm tối đa 30 mục" }, { status: 400 });
@@ -157,6 +172,7 @@ export async function POST(req: NextRequest) {
       start_year: intYear(body.start_year),
       end_year: intYear(body.end_year),
       description: str(body.description, 1000),
+      is_public: body.is_public === true,
     };
   } else if (section === "experience") {
     const organization = str(body.organization, 300);
@@ -172,6 +188,7 @@ export async function POST(req: NextRequest) {
       end_year: intYear(body.end_year),
       is_current: Boolean(body.is_current),
       description: str(body.description, 1000),
+      is_public: body.is_public === true,
     };
   } else if (section === "credential") {
     const title = str(body.title, 300);
@@ -187,6 +204,7 @@ export async function POST(req: NextRequest) {
       credential_ref: str(body.credential_ref, 200),
       credential_url: str(body.credential_url, 500),
       note: str(body.note, 1000),
+      is_public: body.is_public === true,
     };
   } else {
     const relatedName = str(body.related_name, 200);
@@ -199,6 +217,7 @@ export async function POST(req: NextRequest) {
       related_name: relatedName,
       relationship,
       note: str(body.note, 500),
+      is_public: body.is_public === true,
     };
   }
 

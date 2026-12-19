@@ -34,6 +34,24 @@ async function getPublicProfile(slug: string) {
     public_is_visible: boolean;
     ref_code: string;
     created_at: string;
+    capability: {
+      headline: string | null;
+      summary: string | null;
+      primary_field: string | null;
+      years_experience: number | null;
+      languages: string[] | null;
+      status: string;
+      verified_at: string | null;
+      educations: { id: string; school: string; degree: string | null; field_of_study: string | null; start_year: number | null; end_year: number | null; description: string | null; is_verified: boolean }[];
+      experiences: { id: string; organization: string; role: string; start_year: number | null; end_year: number | null; is_current: boolean; description: string | null; is_verified: boolean }[];
+      credentials: { id: string; title: string; issuer: string; issued_year: number | null; credential_ref: string | null; credential_url: string | null; is_verified: boolean }[];
+      relations: { id: string; related_name: string; relationship: string; note: string | null; is_verified: boolean }[];
+    } | null;
+    destiny: {
+      than_so: { enabled: boolean; life_path?: string | null; life_path_name?: string | null };
+      tu_vi: { enabled: boolean; ban_menh?: string | null; hanh?: string | null; than_chu?: string | null };
+      chiem_tinh: { enabled: boolean; sun?: string | null; moon?: string | null; rising?: string | null };
+    } | null;
   } | null;
 }
 
@@ -46,8 +64,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${profile.full_name} — Hồ sơ NOOI`;
-  const description = profile.public_headline
-    ? `${profile.full_name} — ${profile.public_headline}`
+  const metaHeadline = profile.capability?.headline?.trim() || profile.public_headline;
+  const description = metaHeadline
+    ? `${profile.full_name} — ${metaHeadline}`
     : `Hồ sơ thành viên NOOI: ${profile.full_name}`;
 
   const ogImageUrl = `https://nooi.net/api/og/profile/${profile.public_slug}`;
@@ -108,6 +127,50 @@ export default async function PublicProfilePage({ params }: Props) {
     .slice(0, 2)
     .join("")
     .toUpperCase();
+
+  // Hợp nhất: ưu tiên Hồ sơ Năng lực, fallback trường công khai cũ
+  const cap = profile.capability;
+  const headline = cap?.headline?.trim() || profile.public_headline;
+  const bio = cap?.summary?.trim() || profile.public_bio;
+  const verifiedCount = cap
+    ? [...cap.educations, ...cap.experiences, ...cap.credentials].filter((x) => x.is_verified).length
+    : 0;
+  const safeUrl = (u: string | null | undefined) =>
+    u && /^https?:\/\//i.test(u) ? u : null;
+
+  const destiny = profile.destiny;
+  const destinyCards = destiny
+    ? [
+        destiny.than_so.enabled
+          ? {
+              title: "Thần số học",
+              value: destiny.than_so.life_path ? `Đường đời số ${destiny.than_so.life_path}` : "Đã chia sẻ",
+              sub: destiny.than_so.life_path_name || "",
+            }
+          : null,
+        destiny.tu_vi.enabled
+          ? {
+              title: "Tử vi",
+              value: [destiny.tu_vi.ban_menh, destiny.tu_vi.hanh ? `hành ${destiny.tu_vi.hanh}` : null]
+                .filter(Boolean)
+                .join(" · ") || "Đã chia sẻ",
+              sub: destiny.tu_vi.than_chu ? `Thân chủ: ${destiny.tu_vi.than_chu}` : "",
+            }
+          : null,
+        destiny.chiem_tinh.enabled
+          ? {
+              title: "Chiêm tinh",
+              value: [
+                destiny.chiem_tinh.sun ? `Mặt trời ${destiny.chiem_tinh.sun}` : null,
+                destiny.chiem_tinh.moon ? `Mặt trăng ${destiny.chiem_tinh.moon}` : null,
+              ]
+                .filter(Boolean)
+                .join(" · ") || "Đã chia sẻ",
+              sub: destiny.chiem_tinh.rising ? `Cung mọc: ${destiny.chiem_tinh.rising}` : "",
+            }
+          : null,
+      ].filter((x): x is { title: string; value: string; sub: string } => x !== null)
+    : [];
 
   // Social links
   const socialLinks = (profile.public_social_links || {}) as Record<string, string>;
@@ -171,25 +234,30 @@ export default async function PublicProfilePage({ params }: Props) {
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-3">
               {profile.full_name}
             </h1>
-            {profile.public_headline && (
+            {headline && (
               <p className="text-lg md:text-xl text-primary font-medium mb-4">
-                {profile.public_headline}
+                {headline}
               </p>
             )}
             <p className="text-sm text-muted-foreground">
               Thành viên NOOI từ {joined}
+              {verifiedCount > 0 && (
+                <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-xs text-emerald-300">
+                  ✓ Đã xác minh {verifiedCount} mục
+                </span>
+              )}
             </p>
           </div>
 
           {/* ─── Bio Section ─── */}
-          {profile.public_bio && (
+          {bio && (
             <div className="max-w-2xl mx-auto mb-12">
               <div className="rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm p-6 md:p-8">
                 <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                   Giới thiệu
                 </h2>
                 <p className="text-base leading-relaxed whitespace-pre-line">
-                  {profile.public_bio}
+                  {bio}
                 </p>
               </div>
             </div>
@@ -211,6 +279,190 @@ export default async function PublicProfilePage({ params }: Props) {
                   </span>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* ─── Hồ sơ Năng lực (hợp nhất, chỉ mục được chọn công khai) ─── */}
+          {cap &&
+            (cap.experiences.length > 0 ||
+              cap.educations.length > 0 ||
+              cap.credentials.length > 0 ||
+              cap.relations.length > 0 ||
+              cap.primary_field ||
+              cap.years_experience) && (
+              <div className="max-w-2xl mx-auto mb-12">
+                <div className="rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm p-6 md:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                      Hồ sơ Năng lực
+                    </h2>
+                    {verifiedCount > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-xs text-emerald-300">
+                        ✓ {verifiedCount} mục đã xác minh
+                      </span>
+                    )}
+                  </div>
+
+                  {(cap.primary_field || cap.years_experience) && (
+                    <p className="text-sm text-muted-foreground mb-5">
+                      {[
+                        cap.primary_field,
+                        cap.years_experience ? `${cap.years_experience} năm kinh nghiệm` : null,
+                        cap.status === "verified" ? "Hồ sơ đã được NOOI xác minh" : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
+
+                  {cap.experiences.length > 0 && (
+                    <div className="mb-6">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Kinh nghiệm &amp; nghề nghiệp
+                      </h3>
+                      <ul className="space-y-3">
+                        {cap.experiences.map((x) => (
+                          <li key={x.id} className="text-sm">
+                            <span className="font-medium">{x.role}</span>
+                            <span className="text-muted-foreground"> · {x.organization}</span>
+                            {(x.is_current || x.start_year || x.end_year) && (
+                              <span className="text-muted-foreground">
+                                {" · "}
+                                {x.is_current
+                                  ? `Từ ${x.start_year ?? "?"} – nay`
+                                  : [x.start_year, x.end_year].filter(Boolean).join(" – ")}
+                              </span>
+                            )}
+                            {x.is_verified && (
+                              <span className="ml-2 text-xs text-emerald-300">✓ Đã xác minh</span>
+                            )}
+                            {x.description && (
+                              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{x.description}</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {cap.educations.length > 0 && (
+                    <div className="mb-6">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Học vấn
+                      </h3>
+                      <ul className="space-y-3">
+                        {cap.educations.map((e) => (
+                          <li key={e.id} className="text-sm">
+                            <span className="font-medium">{e.school}</span>
+                            {[e.degree, e.field_of_study].filter(Boolean).length > 0 && (
+                              <span className="text-muted-foreground">
+                                {" · "}
+                                {[e.degree, e.field_of_study].filter(Boolean).join(" · ")}
+                              </span>
+                            )}
+                            {(e.start_year || e.end_year) && (
+                              <span className="text-muted-foreground">
+                                {" · "}
+                                {[e.start_year, e.end_year].filter(Boolean).join(" – ")}
+                              </span>
+                            )}
+                            {e.is_verified && (
+                              <span className="ml-2 text-xs text-emerald-300">✓ Đã xác minh</span>
+                            )}
+                            {e.description && (
+                              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{e.description}</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {cap.credentials.length > 0 && (
+                    <div className="mb-6">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Bằng cấp &amp; chứng chỉ
+                      </h3>
+                      <ul className="space-y-3">
+                        {cap.credentials.map((c) => (
+                          <li key={c.id} className="text-sm">
+                            <span className="font-medium">{c.title}</span>
+                            <span className="text-muted-foreground"> · {c.issuer}</span>
+                            {c.issued_year && (
+                              <span className="text-muted-foreground"> · {c.issued_year}</span>
+                            )}
+                            {c.is_verified && (
+                              <span className="ml-2 text-xs text-emerald-300">✓ Đã xác minh</span>
+                            )}
+                            <span className="text-muted-foreground">
+                              {safeUrl(c.credential_url) && (
+                                <>
+                                  {" · "}
+                                  <a
+                                    href={safeUrl(c.credential_url)!}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-primary hover:underline"
+                                  >
+                                    Xem chứng chỉ
+                                  </a>
+                                </>
+                              )}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {cap.relations.length > 0 && (
+                    <div>
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                        Quan hệ &amp; mạng lưới
+                      </h3>
+                      <ul className="space-y-2">
+                        {cap.relations.map((r) => (
+                          <li key={r.id} className="text-sm">
+                            <span className="font-medium">{r.related_name}</span>
+                            <span className="text-muted-foreground"> · {r.relationship}</span>
+                            {r.is_verified && (
+                              <span className="ml-2 text-xs text-emerald-300">✓ Đã xác minh</span>
+                            )}
+                            {r.note && (
+                              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{r.note}</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+          {/* ─── Tiền định (chỉ hiện mục người dùng đã bật chia sẻ) ─── */}
+          {destinyCards.length > 0 && (
+            <div className="max-w-2xl mx-auto mb-12">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 text-center">
+                Tiền định
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {destinyCards.map((d) => (
+                  <div
+                    key={d.title}
+                    className="rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm p-4 text-center"
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
+                      {d.title}
+                    </p>
+                    <p className="text-base font-semibold">{d.value}</p>
+                    {d.sub && <p className="text-xs text-muted-foreground mt-1">{d.sub}</p>}
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground text-center mt-3">
+                Thông tin tham khảo/giải trí, không phải khoa học.
+              </p>
             </div>
           )}
 

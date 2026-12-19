@@ -3,8 +3,21 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, Copy, IdCard, Save, Sparkles } from "lucide-react";
+import { PublicProfileSettings } from "@/components/profile/PublicProfileSettings";
 
 type DestinyPrivacy = { than_so: boolean; tu_vi: boolean; chiem_tinh: boolean };
+export type PublicProfileProp = {
+  full_name: string;
+  public_slug: string | null;
+  public_bio: string | null;
+  public_headline: string | null;
+  public_avatar_url: string | null;
+  public_website: string | null;
+  public_social_links: Record<string, string> | null;
+  public_skills: string[] | null;
+  public_is_visible: boolean | null;
+  ref_code: string | null;
+} | null;
 type IdentityData = {
   nooi_id: string | null;
   full_name: string | null;
@@ -25,7 +38,13 @@ const DESTINY_LABELS: { key: keyof DestinyPrivacy; label: string; note: string }
   { key: "chiem_tinh", label: "Chiêm tinh", note: "Báo cáo chiêm tinh theo thời điểm và nơi sinh." },
 ];
 
-export default function IdentityClient() {
+export default function IdentityClient({
+  userId,
+  publicProfile,
+}: {
+  userId: string;
+  publicProfile: PublicProfileProp;
+}) {
   const [data, setData] = useState<IdentityData | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -181,6 +200,8 @@ export default function IdentityClient() {
               </div>
             </div>
           </section>
+
+          <PublicProfileSettings userId={userId} profile={publicProfile} />
 
           <section
             className="rounded-2xl p-5 space-y-4"

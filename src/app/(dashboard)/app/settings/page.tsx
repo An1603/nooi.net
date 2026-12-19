@@ -5,7 +5,6 @@ import { AccountLinkingSection } from "@/components/auth/AccountLinking";
 import { ChangePasswordSection } from "@/components/auth/ChangePasswordSection";
 import { SetPasswordSection } from "@/components/auth/SetPasswordSection";
 import { TelegramConnect } from "@/components/telegram/TelegramConnect";
-import { PublicProfileSettings } from "@/components/profile/PublicProfileSettings";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -55,22 +54,16 @@ export default async function SettingsPage() {
         } : null}
       />
 
-      {/* Public Profile Section */}
-      <PublicProfileSettings
-        userId={user.id}
-        profile={profile ? {
-          full_name: profile.full_name,
-          public_slug: profile.public_slug,
-          public_bio: profile.public_bio,
-          public_headline: profile.public_headline,
-          public_avatar_url: profile.public_avatar_url,
-          public_website: profile.public_website,
-          public_social_links: profile.public_social_links as Record<string, string> | null,
-          public_skills: profile.public_skills,
-          public_is_visible: profile.public_is_visible,
-          ref_code: profile.ref_code,
-        } : null}
-      />
+      {/* Trang công khai đã gộp về Hồ sơ Định danh */}
+      <div className="rounded-xl border border-border bg-card mb-6 px-5 py-4">
+        <h2 className="text-base font-semibold">Trang hồ sơ công khai</h2>
+        <p className="text-xs text-muted-foreground mt-1">
+          Ảnh đại diện, link công khai, mạng xã hội, kỹ năng và quyền hiển thị đã chuyển về{" "}
+          <a href="/app/dinh-danh" className="text-primary hover:underline">Hồ sơ Định danh</a>; nội dung Năng lực
+          và Tiền định công khai nằm tại{" "}
+          <a href="/app/nang-luc" className="text-primary hover:underline">Hồ sơ Năng lực</a>.
+        </p>
+      </div>
 
       {/* Account Linking Section */}
       <div className="rounded-xl border border-border bg-card mb-6">

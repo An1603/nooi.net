@@ -288,37 +288,11 @@ export function PublicProfileSettings({ userId, profile }: Props) {
           </div>
         </div>
 
-        {/* Headline */}
-        <div className="space-y-1.5">
-          <Label htmlFor="pub-headline">Chức danh / Dòng giới thiệu</Label>
-          <div className="relative">
-            <Sparkles className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              id="pub-headline"
-              placeholder="VD: Chuyên gia chuyển hóa thân tâm"
-              value={headline}
-              onChange={(e) => setHeadline(e.target.value)}
-              className="pl-8"
-              maxLength={200}
-            />
-          </div>
-        </div>
-
-        {/* Bio */}
-        <div className="space-y-1.5">
-          <Label htmlFor="pub-bio">Giới thiệu bản thân</Label>
-          <textarea
-            id="pub-bio"
-            placeholder="Viết vài dòng về bản thân, hành trình, chuyên môn..."
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            rows={4}
-            className="flex w-full rounded-lg border border-border bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-y"
-            maxLength={1000}
-          />
-          <p className="text-[11px] text-muted-foreground text-right">
-            {bio.length}/1000
-          </p>
+        {/* Tiêu đề & giới thiệu lấy từ Hồ sơ Năng lực */}
+        <div className="rounded-lg border border-border bg-background/40 px-4 py-3 text-xs text-muted-foreground">
+          <strong className="text-foreground">Tiêu đề &amp; giới thiệu</strong> lấy từ{" "}
+          <a href="/app/nang-luc" className="text-primary hover:underline">Hồ sơ Năng lực</a>{" "}
+          (tự khai chuyên môn, kinh nghiệm, chứng chỉ). Khi chưa khai, trang công khai dùng nội dung cũ đã nhập trước đây.
         </div>
 
         {/* Website */}

@@ -201,8 +201,8 @@ function TheUngDung({
 
 export function HeSinhThai() {
   const n = HE_SINH_THAI.length;
-  // Bán kính vòng tròn tính theo % cạnh khung vuông
-  const R = 41;
+  // Bán kính vòng tròn tính theo % cạnh khung vuông (6 phân hệ → gọn gần trung tâm)
+  const R = 34;
   return (
     <section id="he-sinh-thai" className="relative overflow-hidden px-5 py-16 md:py-24">
       {/* quầng sáng nền */}
@@ -228,14 +228,12 @@ export function HeSinhThai() {
         </div>
 
         {/* ---------- Máy tính: sơ đồ vòng tròn ---------- */}
-        <div className="relative mx-auto hidden aspect-square w-full max-w-[720px] md:block">
-          {/* các vòng quỹ đạo đa sắc */}
-          <VongCauVong day={2} className="inset-[4%] opacity-85" style={{ filter: "drop-shadow(0 0 9px rgba(34,211,238,.45))" }} />
-          <VongCauVong day={1.5} className="inset-[9%] opacity-60" style={{ animationDirection: "reverse", animationDuration: "46s" }} />
-          <VongCauVong day={1.2} className="inset-[15.5%] opacity-35" style={{ animationDuration: "30s" }} />
+        <div className="relative mx-auto hidden aspect-square w-full max-w-[640px] md:block">
+          {/* một vòng quỹ đạo mờ nhẹ, không rối mắt */}
+          <VongCauVong day={1.5} className="inset-[8%] opacity-25" style={{ animationDuration: "60s" }} />
           <div
             aria-hidden
-            className="absolute inset-[17%] rounded-full opacity-80"
+            className="absolute inset-[24%] rounded-full opacity-80"
             style={{
               background:
                 "radial-gradient(circle at 50% 50%, rgba(232,160,15,.12) 0%, rgba(139,92,246,.12) 42%, rgba(34,211,238,.06) 58%, rgba(0,0,0,0) 72%)",

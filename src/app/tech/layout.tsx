@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "NOOI Tech",
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/brand/nooi-tech-icon.png", apple: "/brand/nooi-tech-icon.png" },
+  icons: { icon: "/brand/nooi-tech-icon-ruby.png", apple: "/brand/nooi-tech-icon-ruby.png" },
 };
 
 const MENU = [
@@ -75,7 +75,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center gap-4 px-5 sm:px-8">
             <Link href="/" className="flex shrink-0 items-center" aria-label="NOOI Tech — trang chủ">
               <img
-                src="/brand/nooi-tech-logo-toi.png"
+                src="/brand/nooi-tech-logo-ruby.png"
                 alt="NOOI Tech"
                 className="h-[36px] w-auto sm:h-[38px]"
               />
@@ -124,7 +124,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
             <div>
               <p>
                 <img
-                  src="/brand/nooi-tech-logo-toi.png"
+                  src="/brand/nooi-tech-logo-ruby.png"
                   alt="NOOI Tech"
                   className="h-[30px] w-auto"
                 />

@@ -246,7 +246,7 @@ export default function KhamSucKhoeAiPage() {
                 <div className="relative grid gap-2 rounded-2xl border border-border bg-card/60 p-5 pl-8 transition-colors hover:border-primary/35 sm:grid-cols-[110px_1fr_1fr] sm:items-center sm:gap-6 sm:pl-5">
                   <span
                     aria-hidden
-                    className="absolute top-6 left-0 h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_2px_rgba(96,165,250,0.55)] sm:hidden"
+                    className="absolute top-6 left-0 h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_2px_rgba(255,45,85,0.55)] sm:hidden"
                   />
                   <p className="text-sm font-semibold text-primary">{m.gio}</p>
                   <p className="text-sm leading-relaxed text-foreground">{m.viec}</p>
@@ -359,7 +359,7 @@ export default function KhamSucKhoeAiPage() {
             <Reveal key={b.so} delay={i * 80}>
               <The
                 nhanManh={b.dang}
-                className="group flex h-full flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_50px_-24px_rgba(96,165,250,0.5)]"
+                className="group flex h-full flex-col transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_18px_50px_-24px_rgba(255,45,85,0.5)]"
               >
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">

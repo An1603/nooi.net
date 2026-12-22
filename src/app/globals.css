@@ -489,41 +489,41 @@
 
 /* =======================================================
    NOOI TECH — chuẩn hoá theo tinh thần NOOI AI (ai.nooi.net)
-   Nền tím than #1B1647, aurora đa sắc, serif tiêu đề, mono nhãn
+   Nền tím than #1A0812, aurora đa sắc, serif tiêu đề, mono nhãn
    ======================================================= */
 .tech-world {
-  --color-background: #1B1647;
+  --color-background: #1A0812;
   --color-foreground: #FAF7F2;
-  --color-primary: #60A5FA;
-  --color-primary-foreground: #06222B;
-  --color-secondary: #34D399;
-  --color-secondary-foreground: #062018;
-  --color-muted: #262159;
+  --color-primary: #FF2D55;
+  --color-primary-foreground: #FFF5F5;
+  --color-secondary: #FFB454;
+  --color-secondary-foreground: #1A0812;
+  --color-muted: #3A1524;
   --color-muted-foreground: rgba(250, 247, 242, 0.66);
-  --color-accent: #8B5CF6;
+  --color-accent: #C8102E;
   --color-accent-foreground: #FAF7F2;
   --color-border: rgba(255, 255, 255, 0.12);
   --color-input: rgba(255, 255, 255, 0.1);
-  --color-ring: #60A5FA;
+  --color-ring: #FF2D55;
   --color-card: rgba(255, 255, 255, 0.055);
   --color-card-foreground: #FAF7F2;
-  --background: #1B1647;
+  --background: #1A0812;
   --foreground: #FAF7F2;
-  --primary: #60A5FA;
-  --primary-foreground: #06222B;
+  --primary: #FF2D55;
+  --primary-foreground: #FFF5F5;
   --card: rgba(255, 255, 255, 0.055);
   --card-foreground: #FAF7F2;
-  --muted: #262159;
+  --muted: #3A1524;
   --muted-foreground: rgba(250, 247, 242, 0.66);
-  --accent: #8B5CF6;
+  --accent: #C8102E;
   --accent-foreground: #FAF7F2;
   --border: rgba(255, 255, 255, 0.12);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: #60A5FA;
+  --ring: #FF2D55;
   --radius: 1rem;
   font-family: var(--font-tech-sans), "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: #FAF7F2;
-  background: #1B1647;
+  background: #1A0812;
 }
 .tech-world h1 { font-family: var(--font-tech-serif), Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.08; }
 .tech-world h2 { font-family: var(--font-tech-serif), Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -0.015em; line-height: 1.14; }
@@ -537,13 +537,13 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #1B1647;
+  background: #1A0812;
 }
 .tech-orb { position: absolute; border-radius: 9999px; filter: blur(100px); opacity: 0.55; }
-.tech-orb-1 { width: 680px; height: 560px; top: -180px; left: -140px; background: radial-gradient(circle, #60A5FA 0%, rgba(96,165,250,0) 68%); animation: tech-drift-a 24s ease-in-out infinite alternate; }
-.tech-orb-2 { width: 720px; height: 600px; top: -120px; right: -180px; background: radial-gradient(circle, #8B5CF6 0%, rgba(139,92,246,0) 68%); animation: tech-drift-b 28s ease-in-out infinite alternate; }
-.tech-orb-3 { width: 620px; height: 520px; bottom: -200px; left: 20%; background: radial-gradient(circle, #F472B6 0%, rgba(244,114,182,0) 68%); opacity: 0.36; animation: tech-drift-c 30s ease-in-out infinite alternate; }
-.tech-orb-4 { width: 460px; height: 420px; bottom: 10%; right: 4%; background: radial-gradient(circle, #34D399 0%, rgba(52,211,153,0) 68%); opacity: 0.3; animation: tech-drift-a 34s ease-in-out infinite alternate-reverse; }
+.tech-orb-1 { width: 680px; height: 560px; top: -180px; left: -140px; background: radial-gradient(circle, #FF2D55 0%, rgba(255,45,85,0) 68%); animation: tech-drift-a 24s ease-in-out infinite alternate; }
+.tech-orb-2 { width: 720px; height: 600px; top: -120px; right: -180px; background: radial-gradient(circle, #C8102E 0%, rgba(200,16,46,0) 68%); animation: tech-drift-b 28s ease-in-out infinite alternate; }
+.tech-orb-3 { width: 620px; height: 520px; bottom: -200px; left: 20%; background: radial-gradient(circle, #FF7A59 0%, rgba(255,122,89,0) 68%); opacity: 0.36; animation: tech-drift-c 30s ease-in-out infinite alternate; }
+.tech-orb-4 { width: 460px; height: 420px; bottom: 10%; right: 4%; background: radial-gradient(circle, #FFB454 0%, rgba(255,180,84,0) 68%); opacity: 0.3; animation: tech-drift-a 34s ease-in-out infinite alternate-reverse; }
 .tech-grid-bg {
   position: absolute; inset: 0;
   background-image: linear-gradient(rgba(250,247,242,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(250,247,242,0.045) 1px, transparent 1px);
@@ -560,10 +560,10 @@
 .tech-hero-bg {
   position: absolute; inset: 0; pointer-events: none; overflow: hidden;
   background:
-    radial-gradient(680px 420px at 10% 0%, rgba(96,165,250,0.20), transparent 68%),
-    radial-gradient(720px 460px at 92% 12%, rgba(139,92,246,0.24), transparent 68%),
+    radial-gradient(680px 420px at 10% 0%, rgba(255,45,85,0.20), transparent 68%),
+    radial-gradient(720px 460px at 92% 12%, rgba(200,16,46,0.24), transparent 68%),
     radial-gradient(560px 380px at 55% 110%, rgba(244,114,182,0.14), transparent 68%),
-    linear-gradient(180deg, rgba(27,22,71,0.15), rgba(27,22,71,0.7));
+    linear-gradient(180deg, rgba(26,8,18,0.15), rgba(26,8,18,0.7));
 }
 
 /* Thẻ kính + nhãn mono kiểu NOOI AI */
@@ -579,7 +579,7 @@
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #60A5FA;
+  color: #FF5C7A;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -587,16 +587,16 @@
 .tech-label::before {
   content: "";
   width: 6px; height: 6px; border-radius: 9999px;
-  background: #60A5FA;
-  box-shadow: 0 0 12px 2px rgba(96,165,250,0.65);
+  background: #FF5C7A;
+  box-shadow: 0 0 12px 2px rgba(255,45,85,0.75);
 }
 
 /* Cửa sổ console */
 .tech-console {
   border-radius: 20px;
   border: 1px solid rgba(255,255,255,0.14);
-  background: linear-gradient(165deg, rgba(14,12,40,0.92), rgba(27,22,71,0.86));
-  box-shadow: 0 30px 80px -30px rgba(0,0,0,0.65), 0 0 60px -24px rgba(96,165,250,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+  background: linear-gradient(165deg, rgba(26,6,14,0.92), rgba(26,8,18,0.86));
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,0.65), 0 0 60px -24px rgba(255,45,85,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
   overflow: hidden;
   backdrop-filter: blur(14px);
 }
@@ -613,13 +613,13 @@
   font-size: 12.5px; line-height: 1.95; color: rgba(250,247,242,0.78);
   overflow-x: auto;
 }
-.tech-console-body .c { color: #60A5FA; }
-.tech-console-body .g { color: #34D399; }
-.tech-console-body .v { color: #C4B5FD; }
+.tech-console-body .c { color: #FF2D55; }
+.tech-console-body .g { color: #FFB454; }
+.tech-console-body .v { color: #FFC2CC; }
 .tech-console-body .y { color: #FBBF24; }
 .tech-console-body .m { color: rgba(250,247,242,0.45); }
 .tech-cursor::after {
-  content: "▍"; margin-left: 2px; color: #60A5FA;
+  content: "▍"; margin-left: 2px; color: #FF2D55;
   animation: tech-blink 1.1s steps(1) infinite;
 }
 @keyframes tech-blink { 50% { opacity: 0; } }
@@ -631,15 +631,15 @@
 
 /* Nhấn mạnh chữ gradient */
 .tech-em {
-  background: linear-gradient(92deg, #60A5FA 0%, #A78BFA 45%, #F472B6 78%, #FBBF24 100%);
+  background: linear-gradient(92deg, #FF4D6D 0%, #FF7A59 42%, #FFC857 78%, #FFE4E6 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 /* Nút chính */
 .tech-btn-primary {
-  background: linear-gradient(95deg, #60A5FA 0%, #8B5CF6 100%);
-  color: #08131c;
-  box-shadow: 0 14px 34px -14px rgba(96,165,250,0.65);
+  background: linear-gradient(95deg, #FF2D55 0%, #C8102E 100%);
+  color: #FFF5F5;
+  box-shadow: 0 14px 34px -14px rgba(255,45,85,0.65);
 }
 .tech-btn-primary:hover { filter: brightness(1.08); }
 

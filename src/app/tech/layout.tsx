@@ -71,7 +71,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
       </div>
 
       <div className="relative z-10">
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1B1647]/78 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1A0812]/80 backdrop-blur-xl">
           <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center gap-4 px-5 sm:px-8">
             <Link href="/" className="flex shrink-0 items-center" aria-label="NOOI Tech — trang chủ">
               <img
@@ -119,7 +119,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
 
         <main>{children}</main>
 
-        <footer className="relative mt-20 border-t border-white/10 bg-[#141037]/60">
+        <footer className="relative mt-20 border-t border-white/10 bg-[#14060D]/70">
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
             <div>
               <p>

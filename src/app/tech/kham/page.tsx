@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     siteName: "NOOI Tech",
   },
   robots: { index: true, follow: true },
+  alternates: { canonical: "/kham" },
 };
 
 const DAU_HIEU = [

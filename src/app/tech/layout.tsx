@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tech.nooi.net"),
   title: {
     default: "NOOI Tech — Trung tâm công nghệ của hệ sinh thái NOOI",
     template: "%s | NOOI Tech",

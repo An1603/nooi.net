@@ -7,6 +7,7 @@ import {
   GraduationCap,
   Compass,
   Map as MapIcon,
+  Cpu,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -72,6 +73,16 @@ export const HE_SINH_THAI: UngDung[] = [
     Icon: Sparkles,
     mau: ["#22d3ee", "#7c3aed"],
     quang: "rgba(34,211,238,.45)",
+  },
+  {
+    ma: "tech",
+    ten: "NOOI Tech",
+    moTa: "Phần mềm vận hành & AI",
+    href: "https://tech.nooi.net",
+    external: true,
+    Icon: Cpu,
+    mau: ["#38bdf8", "#f97316"],
+    quang: "rgba(56,189,248,.45)",
   },
   {
     ma: "opc",
@@ -319,7 +330,7 @@ export function HeSinhThai() {
               NOOI ID
             </span>
           </div>
-          <div className="grid grid-cols-3 gap-x-3 gap-y-6">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-6">
             {HE_SINH_THAI.map((app) => (
               <TheUngDung key={app.ma} app={app} size={62} />
             ))}

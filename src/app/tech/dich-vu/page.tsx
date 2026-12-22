@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Dịch vụ & sản phẩm",
   description:
     "Ba dạng phần mềm NOOI Tech chuyên gia công, đầu tư hoặc hợp tác khai thác: hệ thống bán hàng – đại lý, nền tảng đơn hàng – vận chuyển, và vận hành nội bộ có AI.",
+  alternates: { canonical: "/dich-vu" },
 };
 
 const SAN_PHAM = [

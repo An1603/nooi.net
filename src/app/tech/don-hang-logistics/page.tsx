@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Nền tảng lên đơn & kết nối vận chuyển, đối soát COD",
   description:
     "Tạo đơn một chỗ, đẩy sang GHN/J&T, in vận đơn hàng loạt, đồng bộ trạng thái và đối soát tiền thu hộ COD đến từng cửa hàng.",
+  alternates: { canonical: "/don-hang-logistics" },
 };
 
 const DAU_HIEU = [

@@ -153,6 +153,19 @@ export async function middleware(request: NextRequest) {
      (route /api/track tự giới hạn dữ liệu, không đọc gì ngoài body + phiên hiện có) */
   if (pathname === "/api/track") return supabaseResponse;
 
+  /* ── Một địa chỉ duy nhất cho NOOI Tech: tech.nooi.net ──
+     /tech trên host chính (và www) chuyển hẳn 308 sang subdomain, giữ đường dẫn con.
+     Tránh hai URL cùng nội dung gây trùng lặp SEO. */
+  const hostKhongPort = host.split(":")[0].toLowerCase();
+  if (
+    (hostKhongPort === "nooi.net" || hostKhongPort === "www.nooi.net") &&
+    (pathname === "/tech" || pathname.startsWith("/tech/"))
+  ) {
+    const duongCon = pathname.replace(/^\/tech\/?/, "");
+    const dich = new URL(`https://${TECH_HOST}/${duongCon}${request.nextUrl.search}`);
+    return withCookies(NextResponse.redirect(dich, 308), supabaseResponse);
+  }
+
   /* ── eKid subdomain guard (đặt trước admin để host ekid không bị admin/main chặn) ── */
   if (isEkidHost(host)) {
     // Manifest RIÊNG của eKid: host ekid phục vụ /ekid-manifest.json khi trình duyệt

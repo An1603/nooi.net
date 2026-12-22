@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Quản lý vận hành nội bộ – hành chính – pháp lý, có AI",
   description:
     "Hệ thống vận hành nội bộ: đơn từ và phê duyệt, hồ sơ pháp lý có hạn, hợp đồng có mốc, kho tri thức và trợ lý AI trả lời có trích dẫn, có người duyệt.",
+  alternates: { canonical: "/van-hanh-ai" },
 };
 
 const DAU_HIEU = [

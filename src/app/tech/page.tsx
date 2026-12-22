@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import ChanDoanForm from "@/components/tech/ChanDoanForm";
 import { DanhSach, Nhan, Nut, Phan, The, TieuDe } from "@/components/tech/TechUI";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const DAU_HIEU = [
   "Mỗi sáng mất 1–2 tiếng dán đơn từ Zalo sang Excel rồi sang phần mềm vận chuyển",

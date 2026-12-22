@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Hệ thống bán hàng & chính sách đại lý – CTV – affiliate",
   description:
     "Phần mềm quản lý hệ thống bán hàng nhiều tầng: cây đại lý – cộng tác viên, chính sách hoa hồng có phiên bản, sổ thu nhập từng người, đối soát chi trả theo kỳ.",
+  alternates: { canonical: "/ban-hang-dai-ly" },
 };
 
 const DAU_HIEU = [

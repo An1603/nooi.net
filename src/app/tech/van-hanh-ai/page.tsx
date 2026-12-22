@@ -111,14 +111,10 @@ export default function VanHanhAI() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0a2e] via-[#2a1a3e] to-[#1a0a2e]" />
-        <div className="absolute -right-10 top-0 h-72 w-72 rounded-full bg-violet-500/10 blur-[90px]" />
+        <div aria-hidden className="tech-hero-bg" />
 
         <Phan className="relative py-14 sm:py-20">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Vận hành nội bộ · Hành chính · Pháp lý · AI
-          </p>
+          <p className="tech-label mb-4">Vận hành nội bộ · Hành chính · Pháp lý · AI</p>
 
           <TieuDe as="h1" className="max-w-3xl">
             Quy trình, hồ sơ và câu trả lời — nằm trong hệ thống, không nằm trong đầu một người.

@@ -17,16 +17,12 @@ export function Phan({
   );
 }
 
-/** Nhãn nhỏ phía trên tiêu đề mục. */
+/** Nhãn nhỏ phía trên tiêu đề mục — mono cyan kiểu NOOI AI. */
 export function Nhan({ children }: { children: ReactNode }) {
-  return (
-    <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-primary uppercase">
-      {children}
-    </p>
-  );
+  return <p className="tech-label mb-3">{children}</p>;
 }
 
-/** Tiêu đề mục. */
+/** Tiêu đề mục — serif kiểu NOOI AI. */
 export function TieuDe({
   children,
   as: Tag = "h2",
@@ -38,12 +34,12 @@ export function TieuDe({
 }) {
   const size =
     Tag === "h1"
-      ? "text-3xl sm:text-4xl lg:text-5xl"
+      ? "text-[2rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]"
       : Tag === "h2"
-        ? "text-2xl sm:text-3xl"
+        ? "text-[1.65rem] sm:text-[2.1rem]"
         : "text-lg sm:text-xl";
   return (
-    <Tag className={`font-semibold tracking-tight text-foreground ${size} ${className}`}>
+    <Tag className={`font-semibold tracking-[-0.015em] text-foreground ${size} ${className}`}>
       {children}
     </Tag>
   );
@@ -61,10 +57,10 @@ export function The({
 }) {
   return (
     <div
-      className={`rounded-2xl border p-5 sm:p-6 ${
+      className={`tech-card p-5 sm:p-6 ${
         nhanManh
-          ? "border-primary/40 bg-card shadow-[0_0_0_1px_rgba(200,148,62,0.08)]"
-          : "border-border bg-card/60"
+          ? "!border-[#22D3EE]/45 !bg-white/[0.07] shadow-[0_0_60px_-22px_rgba(34,211,238,0.55)]"
+          : ""
       } ${className}`}
     >
       {children}
@@ -78,7 +74,7 @@ export function DanhSach({ items }: { items: string[] }) {
     <ul className="space-y-2.5">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-          <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+          <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE] shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
           <span>{item}</span>
         </li>
       ))}
@@ -99,11 +95,11 @@ export function Nut({
   className?: string;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors";
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200";
   const style =
     kieu === "chinh"
-      ? "bg-primary text-primary-foreground hover:bg-primary/90"
-      : "border border-border text-foreground hover:border-primary/50 hover:text-primary";
+      ? "tech-btn-primary text-[#08131c] hover:-translate-y-0.5"
+      : "border border-white/20 bg-white/[0.03] text-foreground hover:border-[#22D3EE] hover:text-[#22D3EE]";
   return (
     <a href={href} className={`${base} ${style} ${className}`}>
       {children}

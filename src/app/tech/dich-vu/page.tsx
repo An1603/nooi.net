@@ -105,15 +105,10 @@ export default function DichVuSanPham() {
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0a2e] via-[#241640] to-[#1a0a2e]" />
-        <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-amber-500/10 blur-[90px]" />
-        <div className="absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-violet-600/10 blur-[100px]" />
+        <div aria-hidden className="tech-hero-bg" />
 
         <Phan className="relative py-14 sm:py-20">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Dịch vụ – Sản phẩm
-          </p>
+          <p className="tech-label mb-4">Dịch vụ – Sản phẩm</p>
 
           <TieuDe as="h1" className="max-w-3xl">
             Ba dạng phần mềm, ba cách làm cùng nhau.

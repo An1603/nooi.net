@@ -126,48 +126,75 @@ export default function TechHome() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a0a2e] via-[#231440] to-[#1a0a2e]" />
-        <div className="absolute -top-24 -left-16 h-72 w-72 rounded-full bg-amber-500/10 blur-[90px]" />
-        <div className="absolute -right-20 top-10 h-80 w-80 rounded-full bg-violet-600/10 blur-[100px]" />
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div aria-hidden className="tech-hero-bg" />
 
         <Phan className="relative py-16 sm:py-24">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Mảng công nghệ của hệ sinh thái NOOI
-          </p>
+          <div className="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+            <div>
+              <p className="tech-label mb-5">Trung tâm công nghệ của hệ sinh thái NOOI</p>
 
-          <TieuDe as="h1" className="max-w-3xl">
-            Phần mềm vận hành cho doanh nghiệp đang lớn nhanh hơn quy trình của mình.
-          </TieuDe>
+              <TieuDe as="h1" className="max-w-3xl">
+                Phần mềm vận hành cho doanh nghiệp đang{" "}
+                <span className="tech-em italic">lớn nhanh hơn quy trình</span> của mình.
+              </TieuDe>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            NOOI Tech là trung tâm công nghệ của hệ sinh thái NOOI: nơi đang vận hành nooi.net, eKid,
-            bản đồ số và trung tâm vận hành của NOOI. Chúng tôi xây cho chính mình trước, rồi nhận
-            gia công, đồng hành đầu tư hoặc hợp tác khai thác cùng đối tác — bàn giao mã nguồn, bản
-            chạy mỗi tuần.
-          </p>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                NOOI Tech là trung tâm công nghệ của hệ sinh thái NOOI: nơi đang vận hành nooi.net, eKid,
+                bản đồ số và trung tâm vận hành của NOOI. Chúng tôi xây cho chính mình trước, rồi nhận
+                gia công, đồng hành đầu tư hoặc hợp tác khai thác cùng đối tác — bàn giao mã nguồn, bản
+                chạy mỗi tuần.
+              </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Nut href="#chan-doan">Nhận chẩn đoán miễn phí</Nut>
-            <Nut href="/dich-vu" kieu="vien">
-              Xem dịch vụ & sản phẩm
-            </Nut>
-          </div>
-
-          <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              ["Mã nguồn", "Bàn giao, thuộc về bạn"],
-              ["Nhịp độ", "Bản chạy mỗi tuần"],
-              ["Tài khoản", "Một NOOI cho toàn hệ sinh thái"],
-              ["Múi giờ", "Làm việc giờ Việt Nam"],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-border bg-card/40 px-4 py-3">
-                <dt className="text-[11px] tracking-[0.12em] text-muted-foreground uppercase">{k}</dt>
-                <dd className="mt-1 text-sm font-medium text-foreground">{v}</dd>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Nut href="#chan-doan">Nhận chẩn đoán miễn phí →</Nut>
+                <Nut href="/dich-vu" kieu="vien">
+                  Xem dịch vụ &amp; sản phẩm
+                </Nut>
               </div>
-            ))}
-          </dl>
+
+              <dl className="tech-stats">
+                {[
+                  ["100%", "Mã nguồn bàn giao, thuộc về bạn"],
+                  ["7 ngày", "Một bản chạy mới mỗi tuần"],
+                  ["1", "Tài khoản NOOI cho cả hệ sinh thái"],
+                  ["60′", "Chẩn đoán đầu tiên, miễn phí"],
+                ].map(([k, v]) => (
+                  <div key={k} className="tech-stat">
+                    <b>{k}</b>
+                    <span>{v}</span>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="tech-console" aria-label="Nhật ký triển khai NOOI Tech">
+              <div className="tech-console-bar">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#F87171]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#34D399]" />
+                </span>
+                <span className="ml-2">nooi-tech — deploy.log</span>
+              </div>
+              <pre className="tech-console-body">
+{`$ `}<span className="c">nooi</span>{` deploy `}<span className="v">opc.nooi.net</span>{`
+`}<span className="g">✓</span>{` build next.js 15      `}<span className="m">— 42s</span>{`
+`}<span className="g">✓</span>{` kiểm tra kiểu tsc     `}<span className="m">— 0 lỗi</span>{`
+`}<span className="g">✓</span>{` health check          `}<span className="y">HTTP 200</span>{`
+`}<span className="g">✓</span>{` bàn giao mã nguồn    `}<span className="m">→ khách hàng tự chủ</span>{`
+
+`}<span className="m"># hệ sinh thái đang chạy</span>{`
+`}<span className="c">nooi.net</span>{`       `}<span className="y">200</span>{`  `}<span className="m">giáo dục &amp; chuyển hoá</span>{`
+`}<span className="c">ekid.nooi.net</span>{`  `}<span className="y">200</span>{`  `}<span className="m">học tập cho con</span>{`
+`}<span className="c">gis.nooi.net</span>{`   `}<span className="y">200</span>{`  `}<span className="m">bản đồ số</span>{`
+`}<span className="c">ai.nooi.net</span>{`    `}<span className="y">200</span>{`  `}<span className="m">đào tạo AI ứng dụng</span>{`
+`}<span className="c">opc.nooi.net</span>{`   `}<span className="y">200</span>{`  `}<span className="m">vận hành trung tâm</span>{`
+
+`}<span className="m">$</span>{` `}<span className="tech-cursor" />
+              </pre>
+            </div>
+          </div>
         </Phan>
       </section>
 

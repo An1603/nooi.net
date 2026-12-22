@@ -78,11 +78,11 @@ const DA_XAY = [
     link: "https://opc.nooi.net",
   },
   {
-    ten: "Nền tảng vận hành đơn hàng",
+    ten: "GoVietShip",
     moTa:
-      "Cửa hàng đẩy đơn lên, hệ thống đẩy sang hãng vận chuyển, thu hộ COD và đối soát tiền về từng cửa hàng. Web + PWA, sau đó là app hai nền tảng.",
-    trangThai: "Đang chào đối tác",
-    link: null,
+      "Nền tảng logistics & chuyển phát nhanh toàn quốc: tạo đơn hàng loạt từ Excel, theo dõi hành trình 24/7, thu hộ COD và đối soát tiền về từng cửa hàng minh bạch. Web + PWA, sắp ra mắt chính thức.",
+    trangThai: "Đang làm",
+    link: "https://govietship.vn",
   },
 ];
 

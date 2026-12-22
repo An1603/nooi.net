@@ -86,8 +86,8 @@ export const HE_SINH_THAI: UngDung[] = [
   },
   {
     ma: "opc",
-    ten: "OPC Center",
-    moTa: "Vận hành · CRM · dòng tiền",
+    ten: "NOOI OPC",
+    moTa: "One-Person Company · 3 cấp độ",
     href: "https://opc.nooi.net",
     external: true,
     Icon: Compass,

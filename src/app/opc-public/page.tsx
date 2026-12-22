@@ -23,9 +23,9 @@ import { getGoiCongKhai, CAP_DO, goiTheoCap } from "@/lib/opc/public";
 import GoiCard from "@/components/opc-public/GoiCard";
 
 export const metadata: Metadata = {
-  title: { absolute: "OPC Center — Từ ý tưởng đến doanh nghiệp vận hành" },
+  title: { absolute: "NOOI OPC — Từ ý tưởng đến doanh nghiệp vận hành" },
   description:
-    "OPC Center đồng hành cùng người làm kinh doanh một mình: chẩn đoán 10 câu miễn phí, 3 cấp độ sản phẩm, mạng lưới hội doanh nhân, chuyên gia, đối tác và offline tại NOOI Forest.",
+    "NOOI OPC đồng hành cùng người làm kinh doanh một mình: chẩn đoán 10 câu miễn phí, 3 cấp độ sản phẩm, mạng lưới hội doanh nhân, chuyên gia, đối tác và offline tại NOOI Forest.",
 };
 
 const BUOC = [
@@ -105,25 +105,18 @@ export default async function OpcPublicHome() {
     <main>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-[#C8943E]/10 blur-[100px]" />
-          <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-violet-500/10 blur-[120px]" />
-          <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-emerald-500/10 blur-[100px]" />
-        </div>
+        <div aria-hidden className="opc-hero-bg" />
 
         <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-16 pt-14 md:px-6 md:pb-24 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#C8943E]/25 bg-[#C8943E]/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8C07A]">
+            <p className="opc-label">
               <Sparkles size={13} />
               Dành cho người làm kinh doanh một mình
             </p>
             <p className="mt-2 text-xs font-medium tracking-wide text-[#9A88AD]">
               OPC = One-Person Company — bạn không cần có công ty để bắt đầu.
             </p>
-            <h1
-              className="mt-5 max-w-2xl text-[clamp(1.8rem,8vw,2.25rem)] font-bold leading-[1.08] tracking-tight text-[#F5EFE6] md:text-5xl xl:text-[3.5rem]"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
-            >
+            <h1 className="mt-5 max-w-2xl text-[clamp(1.9rem,8vw,2.4rem)] md:text-5xl xl:text-[3.4rem]">
               Từ một ý tưởng,
               <br />
               <span className="md:hidden">
@@ -131,16 +124,16 @@ export default async function OpcPublicHome() {
                 <br />
                 doanh nghiệp
                 <br />
-                <span className="text-[#C8943E]">vận hành.</span>
+                <span className="opc-em">vận hành.</span>
               </span>
               <span className="hidden md:inline">
                 <span className="md:whitespace-nowrap">đến một doanh nghiệp</span>
                 <br />
-                <span className="text-[#C8943E]">vận hành.</span>
+                <span className="opc-em">vận hành.</span>
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#C9BCD7] md:text-lg">
-              OPC Center giúp bạn nhìn rõ mình đang kẹt ở đâu, chọn đúng việc tiếp theo và có người đồng hành
+              NOOI OPC giúp bạn nhìn rõ mình đang kẹt ở đâu, chọn đúng việc tiếp theo và có người đồng hành
               đến khi việc đó chạy. Dù bạn mới có ý tưởng, đang vận hành hay cần một không gian để đi xa hơn —
               bắt đầu từ đúng cấp độ của bạn.
             </p>
@@ -148,14 +141,14 @@ export default async function OpcPublicHome() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/chan-doan"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8943E] px-5 py-3.5 text-sm font-bold text-[#160B22] transition-colors hover:bg-[#E8C07A]"
+                className="opc-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-all"
               >
                 Chẩn đoán miễn phí — 10 câu
                 <ArrowRight size={16} />
               </Link>
               <Link
                 href="/goi"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3.5 text-sm font-semibold text-[#F5EFE6] transition-colors hover:bg-white/5"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-[#F5EFE6] transition-colors hover:border-[#E8C07A] hover:text-[#E8C07A]"
               >
                 Xem 10 sản phẩm
                 <ArrowUpRight size={16} />
@@ -224,7 +217,7 @@ export default async function OpcPublicHome() {
       <section className="border-y border-white/10 bg-white/[0.02]">
         <div className="mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">Ba cấp độ đồng hành</p>
+            <p className="opc-label">Ba cấp độ đồng hành</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5EFE6] md:text-3xl">
               Bạn đang ở cấp độ nào?
             </h2>
@@ -290,7 +283,7 @@ export default async function OpcPublicHome() {
       <section id="san-pham" className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">Ba cấp độ</p>
+            <p className="opc-label">Ba cấp độ</p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5EFE6] md:text-3xl">
               Đi từ đúng chỗ, không nhảy cóc.
             </h2>
@@ -316,7 +309,7 @@ export default async function OpcPublicHome() {
               <div key={cap.id} id={cap.id} className="scroll-mt-28">
                 <div className="flex flex-col gap-2 border-l-2 border-[#C8943E]/40 pl-4 md:flex-row md:items-end md:justify-between">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C8943E]">{cap.nhan}</p>
+                    <p className="opc-label">{cap.nhan}</p>
                     <h3 className="mt-1 text-xl font-bold text-[#F5EFE6] md:text-2xl">{cap.ten}</h3>
                     <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#9A88AD]">{cap.moTa}</p>
                   </div>
@@ -334,11 +327,11 @@ export default async function OpcPublicHome() {
       </section>
 
       {/* ── GIÁ TRỊ KHI THAM GIA OPC ───────────────────────────────────── */}
-      <section id="gia-tri" className="border-y border-white/10 bg-[#0D0616]">
+      <section id="gia-tri" className="border-y border-white/10 bg-[#0D0616]/70">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">Giá trị khi tham gia OPC</p>
+              <p className="opc-label">Giá trị khi tham gia OPC</p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5EFE6] md:text-3xl">
                 Không chỉ là một gói học.
               </h2>
@@ -393,7 +386,7 @@ export default async function OpcPublicHome() {
       {/* ── CÁCH HOẠT ĐỘNG ──────────────────────────────────────────────── */}
       <section id="cach-hoat-dong" className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">Cách hoạt động</p>
+          <p className="opc-label">Cách hoạt động</p>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F5EFE6] md:text-3xl">
             Bốn bước, không vòng vo.
           </h2>
@@ -418,7 +411,7 @@ export default async function OpcPublicHome() {
       </section>
 
       {/* ── ONLINE → FOREST ─────────────────────────────────────────────── */}
-      <section id="forest" className="border-y border-white/10 bg-[#0D0616]">
+      <section id="forest" className="border-y border-white/10 bg-[#0D0616]/70">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-300">Online toàn quốc → Offline tại Forest</p>

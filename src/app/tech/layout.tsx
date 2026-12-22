@@ -77,7 +77,7 @@ export default function TechLayout({ children }: { children: ReactNode }) {
               <img
                 src="/brand/nooi-tech-logo-toi.png"
                 alt="NOOI Tech"
-                className="h-[30px] w-auto sm:h-[34px]"
+                className="h-[36px] w-auto sm:h-[38px]"
               />
             </Link>
 

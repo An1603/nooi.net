@@ -47,7 +47,7 @@ export default async function GoiPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">Sản phẩm &amp; giá</p>
           <h1
             className="mt-3 max-w-3xl text-3xl font-bold leading-tight text-[#F5EFE6] md:text-5xl"
-            style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+            style={{ fontFamily: "var(--font-tech-serif)" }}
           >
             Chọn đúng việc tiếp theo,
             <br />

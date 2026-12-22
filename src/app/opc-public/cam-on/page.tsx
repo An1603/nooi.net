@@ -32,7 +32,7 @@ export default async function CamOnPage({ searchParams }: PageProps) {
         </p>
         <h1
           className="mt-3 text-3xl font-bold leading-tight text-[#F5EFE6] md:text-4xl"
-          style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+          style={{ fontFamily: "var(--font-tech-serif)" }}
         >
           {laDatMua && goi ? `OPC đã nhận yêu cầu ${goi.ten}.` : "Cảm ơn bạn đã bắt đầu."}
         </h1>

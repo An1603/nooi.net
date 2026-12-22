@@ -53,7 +53,7 @@ export default async function DatMuaPage({ params }: PageProps) {
             </p>
             <h1
               className="mt-4 text-3xl font-bold leading-tight text-[#F5EFE6] md:text-4xl"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              style={{ fontFamily: "var(--font-tech-serif)" }}
             >
               {laTuVan ? "Bắt đầu bằng một cuộc trao đổi." : `Bắt đầu ${goi.ten}.`}
             </h1>

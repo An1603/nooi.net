@@ -451,7 +451,7 @@ export default async function OpcPublicHome() {
               </span>
               <h3
                 className="mt-5 text-3xl font-bold leading-tight text-[#F5EFE6]"
-                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                style={{ fontFamily: "var(--font-tech-serif)" }}
               >
                 Một nơi để làm việc
                 <br />
@@ -522,7 +522,7 @@ export default async function OpcPublicHome() {
               </p>
               <h2
                 className="mt-3 text-2xl font-bold leading-tight text-[#F5EFE6] md:text-3xl"
-                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                style={{ fontFamily: "var(--font-tech-serif)" }}
               >
                 Việc tiếp theo của bạn là gì?
               </h2>

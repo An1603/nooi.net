@@ -29,7 +29,7 @@ export default function ChanDoanPage() {
             </p>
             <h1
               className="mt-4 text-3xl font-bold leading-tight text-[#F5EFE6] md:text-4xl"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              style={{ fontFamily: "var(--font-tech-serif)" }}
             >
               Biết mình đang ở đâu
               <br />

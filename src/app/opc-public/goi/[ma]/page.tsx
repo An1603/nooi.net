@@ -67,7 +67,7 @@ function Section({
       <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8943E]">{nhan}</p>
       <h2
         className="mt-2 max-w-3xl text-2xl font-bold leading-tight text-[#F5EFE6] md:text-3xl"
-        style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+        style={{ fontFamily: "var(--font-tech-serif)" }}
       >
         {tieuDe}
       </h2>
@@ -161,7 +161,7 @@ export default async function ChiTietGoiPage({ params }: PageProps) {
 
             <h1
               className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#F5EFE6] md:text-5xl"
-              style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+              style={{ fontFamily: "var(--font-tech-serif)" }}
             >
               {goi.ten}
             </h1>
@@ -461,7 +461,7 @@ export default async function ChiTietGoiPage({ params }: PageProps) {
               </p>
               <h2
                 className="mt-3 text-2xl font-bold leading-tight text-[#F5EFE6] md:text-3xl"
-                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                style={{ fontFamily: "var(--font-tech-serif)" }}
               >
                 {mienPhi ? "Bắt đầu bằng 20 phút chẩn đoán." : `Bắt đầu ${goi.ten} khi bạn đã rõ việc cần làm.`}
               </h2>

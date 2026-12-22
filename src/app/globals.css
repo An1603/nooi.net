@@ -473,3 +473,16 @@
 @media (prefers-reduced-motion: reduce) {
   .kham-bar { animation: none; transform: none; }
 }
+
+/* Vòng tròn đa sắc khu Hệ sinh thái NOOI */
+@keyframes hst-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hst-spin {
+  animation: hst-spin 28s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hst-spin { animation: none; }
+}

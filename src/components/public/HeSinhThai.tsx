@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NextImage from "next/image";
+import type { CSSProperties } from "react";
 import {
   Sprout,
   HeartPulse,
@@ -164,6 +165,34 @@ export const HE_SINH_THAI: UngDung[] = [
   },
 ];
 
+/** Vòng tròn đa sắc (conic gradient) dạng viền mảnh, quay chậm. */
+function VongCauVong({
+  day = 2,
+  quay = true,
+  className = "",
+  style,
+}: {
+  day?: number;
+  quay?: boolean;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const mask = `radial-gradient(farthest-side, transparent calc(100% - ${day}px), #000 calc(100% - ${day}px))`;
+  return (
+    <span
+      aria-hidden
+      className={`pointer-events-none absolute rounded-full ${quay ? "hst-spin" : ""} ${className}`}
+      style={{
+        background:
+          "conic-gradient(from 0deg, #22d3ee, #3b82f6, #8b5cf6, #f472b6, #fb923c, #facc15, #34d399, #22d3ee)",
+        WebkitMask: mask,
+        mask,
+        ...style,
+      }}
+    />
+  );
+}
+
 /** Icon app kiểu iOS: squircle bo ~24%, gradient, viền sáng mảnh, bóng mềm. */
 function AppIcon({ app, size = 64 }: { app: UngDung; size?: number }) {
   const { Icon, mau, quang, ten, moTa } = app;
@@ -270,15 +299,16 @@ export function HeSinhThai() {
 
         {/* ---------- Máy tính: sơ đồ vòng tròn ---------- */}
         <div className="relative mx-auto hidden aspect-square w-full max-w-[720px] md:block">
-          {/* các vòng quỹ đạo */}
-          <div aria-hidden className="absolute inset-[4%] rounded-full border border-white/[0.06]" />
-          <div aria-hidden className="absolute inset-[9%] rounded-full border border-dashed border-white/[0.10]" />
+          {/* các vòng quỹ đạo đa sắc */}
+          <VongCauVong day={2} className="inset-[4%] opacity-85" style={{ filter: "drop-shadow(0 0 9px rgba(34,211,238,.45))" }} />
+          <VongCauVong day={1.5} className="inset-[9%] opacity-60" style={{ animationDirection: "reverse", animationDuration: "46s" }} />
+          <VongCauVong day={1.2} className="inset-[15.5%] opacity-35" style={{ animationDuration: "30s" }} />
           <div
             aria-hidden
-            className="absolute inset-[17%] rounded-full opacity-70"
+            className="absolute inset-[17%] rounded-full opacity-80"
             style={{
               background:
-                "radial-gradient(circle at 50% 50%, rgba(232,160,15,.10) 0%, rgba(139,92,246,.06) 45%, rgba(0,0,0,0) 72%)",
+                "radial-gradient(circle at 50% 50%, rgba(232,160,15,.12) 0%, rgba(139,92,246,.12) 42%, rgba(34,211,238,.06) 58%, rgba(0,0,0,0) 72%)",
             }}
           />
 
@@ -288,23 +318,35 @@ export function HeSinhThai() {
             aria-label="NOOI — trang chủ"
             className="group absolute left-1/2 top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
           >
-            <span
-              className="relative flex h-[150px] w-[150px] items-center justify-center rounded-full border border-white/15 bg-[#1a0a2e]/80 backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.04]"
-              style={{
-                boxShadow:
-                  "0 0 0 10px rgba(255,255,255,.03), 0 24px 60px -18px rgba(232,160,15,.45), inset 0 1px 0 rgba(255,255,255,.25)",
-              }}
-            >
-              <NextImage
-                src="/brand/nooi-icon-v-white.png"
-                alt="NOOI"
-                width={108}
-                height={108}
-                priority
-                className="h-[104px] w-[104px] object-contain"
+            <span className="relative flex h-[150px] w-[150px] items-center justify-center">
+              <VongCauVong
+                day={18}
+                className="-inset-7 opacity-70 blur-[10px]"
+                style={{ animationDuration: "18s" }}
               />
+              <VongCauVong
+                day={3}
+                className="-inset-[5px]"
+                style={{ animationDuration: "12s", filter: "drop-shadow(0 0 12px rgba(34,211,238,.6))" }}
+              />
+              <span
+                className="relative flex h-[150px] w-[150px] items-center justify-center rounded-full border border-white/20 bg-[#1a0a2e]/85 backdrop-blur-md transition-transform duration-300 group-hover:scale-[1.04]"
+                style={{
+                  boxShadow:
+                    "0 0 0 10px rgba(255,255,255,.03), 0 0 44px -8px rgba(34,211,238,.55), 0 24px 66px -16px rgba(244,114,182,.42), inset 0 1px 0 rgba(255,255,255,.25)",
+                }}
+              >
+                <NextImage
+                  src="/brand/nooi-icon-v-white.png"
+                  alt="NOOI"
+                  width={108}
+                  height={108}
+                  priority
+                  className="h-[104px] w-[104px] object-contain"
+                />
+              </span>
             </span>
-            <span className="mt-3 text-[13px] font-semibold tracking-[0.18em] text-white/85">
+            <span className="mt-4 text-[13px] font-semibold tracking-[0.18em] text-white/85">
               NOOI ID
             </span>
           </Link>
@@ -329,19 +371,23 @@ export function HeSinhThai() {
         {/* ---------- Điện thoại: lưới icon kiểu màn hình chính ---------- */}
         <div className="md:hidden">
           <div className="mb-8 flex flex-col items-center">
-            <span
-              className="flex h-24 w-24 items-center justify-center rounded-full border border-white/15 bg-[#1a0a2e]/80"
-              style={{ boxShadow: "0 18px 44px -16px rgba(232,160,15,.5)" }}
-            >
-              <NextImage
-                src="/brand/nooi-icon-v-white.png"
-                alt="NOOI"
-                width={72}
-                height={72}
-                className="h-[68px] w-[68px] object-contain"
-              />
+            <span className="relative flex h-24 w-24 items-center justify-center">
+              <VongCauVong day={14} className="-inset-5 opacity-70 blur-[8px]" style={{ animationDuration: "16s" }} />
+              <VongCauVong day={2.5} className="-inset-1" style={{ animationDuration: "12s", filter: "drop-shadow(0 0 10px rgba(34,211,238,.55))" }} />
+              <span
+                className="relative flex h-24 w-24 items-center justify-center rounded-full border border-white/20 bg-[#1a0a2e]/85"
+                style={{ boxShadow: "0 18px 44px -16px rgba(232,160,15,.5), 0 0 34px -10px rgba(34,211,238,.5)" }}
+              >
+                <NextImage
+                  src="/brand/nooi-icon-v-white.png"
+                  alt="NOOI"
+                  width={72}
+                  height={72}
+                  className="h-[68px] w-[68px] object-contain"
+                />
+              </span>
             </span>
-            <span className="mt-2 text-[12px] font-semibold tracking-[0.18em] text-white/80">
+            <span className="mt-3 text-[12px] font-semibold tracking-[0.18em] text-white/80">
               NOOI ID
             </span>
           </div>

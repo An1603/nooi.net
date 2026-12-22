@@ -7,13 +7,6 @@ import {
   GraduationCap,
   Compass,
   Map as MapIcon,
-  Coffee,
-  BookOpen,
-  Clapperboard,
-  Images,
-  Users,
-  FolderKanban,
-  LayoutGrid,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -99,69 +92,6 @@ export const HE_SINH_THAI: UngDung[] = [
     Icon: MapIcon,
     mau: ["#4ade80", "#15803d"],
     quang: "rgba(74,222,128,.45)",
-  },
-  {
-    ma: "tra-noi",
-    ten: "Trà Nối",
-    moTa: "Một tách trà, một cuộc gặp",
-    href: "/tra-noi",
-    Icon: Coffee,
-    mau: ["#d6a26b", "#7c4a1e"],
-    quang: "rgba(214,162,107,.45)",
-  },
-  {
-    ma: "tien-ich",
-    ten: "Tiện ích",
-    moTa: "Tử vi, thần số học, nhật ký, trợ lý AI",
-    href: "/tien-ich",
-    Icon: LayoutGrid,
-    mau: ["#a78bfa", "#6d28d9"],
-    quang: "rgba(167,139,250,.45)",
-  },
-  {
-    ma: "du-an",
-    ten: "Dự án",
-    moTa: "NOOI Forest, LUMi, OPC…",
-    href: "/du-an",
-    Icon: FolderKanban,
-    mau: ["#38bdf8", "#0369a1"],
-    quang: "rgba(56,189,248,.45)",
-  },
-  {
-    ma: "chuyen-gia",
-    ten: "Chuyên gia",
-    moTa: "Mentor đồng hành 1-1",
-    href: "/chuyen-gia",
-    Icon: Users,
-    mau: ["#818cf8", "#3730a3"],
-    quang: "rgba(129,140,248,.45)",
-  },
-  {
-    ma: "gallery",
-    ten: "Thư viện ảnh",
-    moTa: "Khoảnh khắc thiền, khí công, retreat",
-    href: "/gallery",
-    Icon: Images,
-    mau: ["#f472b6", "#be185d"],
-    quang: "rgba(244,114,182,.45)",
-  },
-  {
-    ma: "video",
-    ten: "Kho video",
-    moTa: "Bài giảng, thiền dẫn, series thực hành",
-    href: "/video",
-    Icon: Clapperboard,
-    mau: ["#fb7185", "#9f1239"],
-    quang: "rgba(251,113,133,.45)",
-  },
-  {
-    ma: "kho-tri-thuc",
-    ten: "Kho tri thức",
-    moTa: "Bài viết, ebook, thuật ngữ thân tâm",
-    href: "/kho-tri-thuc",
-    Icon: BookOpen,
-    mau: ["#c084fc", "#7e22ce"],
-    quang: "rgba(192,132,252,.45)",
   },
 ];
 
@@ -397,6 +327,15 @@ export function HeSinhThai() {
             ))}
           </div>
         </div>
+
+        <p className="mt-10 text-center text-xs leading-relaxed text-muted-foreground">
+          Vòng tròn này chỉ gồm các phân hệ ứng dụng riêng. Kho tri thức, thư viện ảnh, video,
+          chuyên gia, dự án, tiện ích và Trà Nối thuộc NOOI tổng — xem thêm ở{" "}
+          <Link href="#phan-he" className="text-primary underline underline-offset-4 hover:opacity-80">
+            Sáu cửa vào NOOI
+          </Link>{" "}
+          phía trên.
+        </p>
       </div>
     </section>
   );

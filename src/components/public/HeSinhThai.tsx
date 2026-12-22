@@ -81,8 +81,8 @@ export const HE_SINH_THAI: UngDung[] = [
     href: "https://tech.nooi.net",
     external: true,
     Icon: Cpu,
-    mau: ["#38bdf8", "#f97316"],
-    quang: "rgba(56,189,248,.45)",
+    mau: ["#60A5FA", "#818CF8"],
+    quang: "rgba(96,165,250,.45)",
   },
   {
     ma: "opc",

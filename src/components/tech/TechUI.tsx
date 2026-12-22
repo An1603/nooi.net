@@ -59,7 +59,7 @@ export function The({
     <div
       className={`tech-card p-5 sm:p-6 ${
         nhanManh
-          ? "!border-[#22D3EE]/45 !bg-white/[0.07] shadow-[0_0_60px_-22px_rgba(34,211,238,0.55)]"
+          ? "!border-[#60A5FA]/45 !bg-white/[0.07] shadow-[0_0_60px_-22px_rgba(96,165,250,0.55)]"
           : ""
       } ${className}`}
     >
@@ -74,7 +74,7 @@ export function DanhSach({ items }: { items: string[] }) {
     <ul className="space-y-2.5">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
-          <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE] shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
+          <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#60A5FA] shadow-[0_0_10px_rgba(96,165,250,0.8)]" />
           <span>{item}</span>
         </li>
       ))}
@@ -99,7 +99,7 @@ export function Nut({
   const style =
     kieu === "chinh"
       ? "tech-btn-primary text-[#08131c] hover:-translate-y-0.5"
-      : "border border-white/20 bg-white/[0.03] text-foreground hover:border-[#22D3EE] hover:text-[#22D3EE]";
+      : "border border-white/20 bg-white/[0.03] text-foreground hover:border-[#60A5FA] hover:text-[#60A5FA]";
   return (
     <a href={href} className={`${base} ${style} ${className}`}>
       {children}

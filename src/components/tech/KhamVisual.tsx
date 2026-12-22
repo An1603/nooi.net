@@ -12,7 +12,7 @@ export default function KhamVisual({ className = "" }: { className?: string }) {
   return (
     <div className={`relative ${className}`} aria-hidden>
       {/* quầng sáng nền */}
-      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_30%_20%,rgba(34,211,238,0.22),transparent_70%),radial-gradient(50%_50%_at_80%_80%,rgba(167,139,250,0.18),transparent_70%)] blur-2xl" />
+      <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(60%_60%_at_30%_20%,rgba(96,165,250,0.22),transparent_70%),radial-gradient(50%_50%_at_80%_80%,rgba(167,139,250,0.18),transparent_70%)] blur-2xl" />
 
       <div className="animate-float rounded-[1.5rem] border border-primary/25 bg-card/90 p-5 shadow-[0_24px_80px_-32px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:p-6">
         <div className="flex items-start justify-between gap-4 border-b border-border pb-4">

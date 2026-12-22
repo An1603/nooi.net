@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     siteName: "NOOI Tech",
   },
   robots: { index: true, follow: true },
+  icons: { icon: "/brand/nooi-tech-icon.png", apple: "/brand/nooi-tech-icon.png" },
 };
 
 const MENU = [
@@ -72,19 +73,12 @@ export default function TechLayout({ children }: { children: ReactNode }) {
       <div className="relative z-10">
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1B1647]/78 backdrop-blur-xl">
           <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center gap-4 px-5 sm:px-8">
-            <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="NOOI Tech — trang chủ">
-              <span
-                className="flex h-8 w-8 items-center justify-center rounded-[10px] text-[11px] font-extrabold tracking-tight text-[#06222B]"
-                style={{
-                  background: "linear-gradient(140deg, #22D3EE 0%, #8B5CF6 100%)",
-                  boxShadow: "0 0 22px -6px rgba(34,211,238,.65), inset 0 1px 0 rgba(255,255,255,.4)",
-                }}
-              >
-                NT
-              </span>
-              <span className="text-[15px] font-bold tracking-tight text-foreground sm:text-base">
-                NOOI <span className="tech-em">Tech</span>
-              </span>
+            <Link href="/" className="flex shrink-0 items-center" aria-label="NOOI Tech — trang chủ">
+              <img
+                src="/brand/nooi-tech-logo-toi.png"
+                alt="NOOI Tech"
+                className="h-[30px] w-auto sm:h-[34px]"
+              />
             </Link>
 
             <nav className="ml-auto hidden items-center gap-7 md:flex">
@@ -128,14 +122,12 @@ export default function TechLayout({ children }: { children: ReactNode }) {
         <footer className="relative mt-20 border-t border-white/10 bg-[#141037]/60">
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold tracking-tight">
-                <span
-                  className="flex h-7 w-7 items-center justify-center rounded-[8px] text-[10px] font-extrabold text-[#06222B]"
-                  style={{ background: "linear-gradient(140deg, #22D3EE 0%, #8B5CF6 100%)" }}
-                >
-                  NT
-                </span>
-                NOOI <span className="tech-em">Tech</span>
+              <p>
+                <img
+                  src="/brand/nooi-tech-logo-toi.png"
+                  alt="NOOI Tech"
+                  className="h-[30px] w-auto"
+                />
               </p>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
                 Trung tâm công nghệ của hệ sinh thái NOOI. Gia công phần mềm vận hành, đồng hành đầu tư

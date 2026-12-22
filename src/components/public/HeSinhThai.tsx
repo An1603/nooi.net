@@ -13,6 +13,7 @@ import {
   Users,
   FolderKanban,
   LayoutGrid,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -67,6 +68,16 @@ export const HE_SINH_THAI: UngDung[] = [
     Icon: GraduationCap,
     mau: ["#fb923c", "#ea580c"],
     quang: "rgba(251,146,60,.45)",
+  },
+  {
+    ma: "ai",
+    ten: "NOOI AI",
+    moTa: "Đào tạo AI ứng dụng",
+    href: "https://ai.nooi.net",
+    external: true,
+    Icon: Sparkles,
+    mau: ["#22d3ee", "#7c3aed"],
+    quang: "rgba(34,211,238,.45)",
   },
   {
     ma: "opc",

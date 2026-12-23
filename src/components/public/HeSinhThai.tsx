@@ -3,6 +3,7 @@ import NextImage from "next/image";
 import type { CSSProperties } from "react";
 import {
   Sprout,
+  TreePine,
   HeartPulse,
   GraduationCap,
   Compass,
@@ -43,6 +44,15 @@ export const HE_SINH_THAI: UngDung[] = [
     Icon: Sprout,
     mau: ["#34d399", "#047857"],
     quang: "rgba(52,211,153,.45)",
+  },
+  {
+    ma: "forest",
+    ten: "NOOI Forest",
+    moTa: "Măng Đen · kinh tế tái sinh",
+    href: "/du-an",
+    Icon: TreePine,
+    mau: ["#84cc16", "#3f6212"],
+    quang: "rgba(132,204,22,.45)",
   },
   {
     ma: "well",
@@ -212,7 +222,7 @@ function TheUngDung({
 
 export function HeSinhThai() {
   const n = HE_SINH_THAI.length;
-  // Bán kính vòng tròn tính theo % cạnh khung vuông (6 phân hệ → gọn gần trung tâm)
+  // Bán kính vòng tròn tính theo % cạnh khung vuông (8 phân hệ → chia đều 45°)
   const R = 34;
   return (
     <section id="he-sinh-thai" className="relative overflow-hidden px-5 py-16 md:py-24">
@@ -338,8 +348,8 @@ export function HeSinhThai() {
         </div>
 
         <p className="mt-10 text-center text-xs leading-relaxed text-muted-foreground">
-          Vòng tròn này chỉ gồm các phân hệ ứng dụng riêng. Kho tri thức, thư viện ảnh, video,
-          chuyên gia, dự án, tiện ích và Trà Nối thuộc NOOI tổng — xem thêm ở{" "}
+          Vòng tròn này chỉ gồm các phân hệ ứng dụng riêng và dự án trọng điểm NOOI Forest.
+          Kho tri thức, thư viện ảnh, video, chuyên gia, tiện ích và Trà Nối thuộc NOOI tổng — xem thêm ở{" "}
           <Link href="#phan-he" className="text-primary underline underline-offset-4 hover:opacity-80">
             Sáu cửa vào NOOI
           </Link>{" "}

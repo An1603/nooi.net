@@ -48,8 +48,9 @@ export const HE_SINH_THAI: UngDung[] = [
   {
     ma: "forest",
     ten: "NOOI Forest",
-    moTa: "Măng Đen · kinh tế tái sinh",
-    href: "/du-an",
+    moTa: "Săn mây · Dưới tán rừng",
+    href: "https://forest.nooi.net",
+    external: true,
     Icon: TreePine,
     mau: ["#84cc16", "#3f6212"],
     quang: "rgba(132,204,22,.45)",

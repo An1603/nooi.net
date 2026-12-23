@@ -127,7 +127,8 @@ export function VideoFormQuanTri({ banDau = {} }: { banDau?: DuLieuVideo }) {
               className={O_NHAP}
             />
             <p className="mt-1 text-[11px] text-muted-foreground">
-              Số lớn đứng trước (bài ghim = 1000). Đổi nhanh bằng nút ↑↓ ở trang Sắp xếp thứ tự.
+              Số lớn đứng trước. Để <strong>0</strong> khi thêm mới = tự động xếp lên đầu danh mục;
+              muốn xếp lại về sau thì kéo dòng ở danh sách (hoặc nút ↑ ↓).
             </p>
           </div>
         </div>

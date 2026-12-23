@@ -272,7 +272,8 @@ export default function EditVideoPage({
             {...register("thu_tu", { valueAsNumber: true })}
           />
           <p className="text-xs text-muted-foreground">
-            Số lớn hơn đứng trước. Bài ghim để 1000; để 0 thì theo thời gian đăng.
+            Số lớn hơn đứng trước. Khi thêm mới, để 0 = tự động xếp lên đầu danh mục; đặt số lớn
+            (vd 1000) để ghim vị trí cố định.
           </p>
         </div>
 

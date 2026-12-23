@@ -119,9 +119,10 @@ export default async function AdminVideosPage({
       />
 
       <p className="text-[11px] text-muted-foreground">
-        Bảng xếp đúng như lưới xem: số <strong>thu_tu</strong> lớn đứng trước, chưa đặt thì bài mới
-        nhất đứng trước. Chọn một danh mục rồi <strong>kéo dòng</strong> (hoặc bấm ↑ ↓ ngay trên
-        dòng) để đổi thứ tự — lưu ngay, áp dụng cho cả kho công khai và khu thành viên.
+        Bảng xếp đúng như lưới xem: số <strong>thu_tu</strong> lớn đứng trước. Bài <strong>thêm
+        mới</strong> tự động nhận số lớn nhất danh mục + 10 nên luôn đứng đầu — không cần làm gì.
+        Muốn xếp lại thì chọn một danh mục rồi <strong>kéo dòng</strong> (hoặc bấm ↑ ↓ ngay trên
+        dòng) — lưu ngay, áp dụng cho cả kho công khai và khu thành viên.
       </p>
     </div>
   );

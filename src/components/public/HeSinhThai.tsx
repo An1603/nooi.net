@@ -20,6 +20,9 @@ import {
  * Trên máy tính: xếp trên một vòng tròn quanh lõi NOOI. Trên điện thoại: lưới icon 3 cột.
  *
  * Thêm/bớt ứng dụng: chỉ sửa mảng HE_SINH_THAI bên dưới (màu, icon, đường dẫn).
+ * THỨ TỰ TRÊN VÒNG (chốt theo yêu cầu Ngài An): tính từ đỉnh (12 giờ) đi theo chiều
+ * kim đồng hồ — NOOI AI (đỉnh) → NOOI WELL → NOOI Forest → eKID → NOOI Vườn (đáy)
+ * → NOOI GIS → NOOI OPC → NOOI Tech. Mảng phải giữ đúng thứ tự này.
  */
 type UngDung = {
   ma: string;
@@ -36,24 +39,14 @@ type UngDung = {
 
 export const HE_SINH_THAI: UngDung[] = [
   {
-    ma: "vuon",
-    ten: "NOOI Vườn",
-    moTa: "Gieo việc · nhận hạt",
-    href: "https://vuon.nooi.net",
+    ma: "ai",
+    ten: "NOOI AI",
+    moTa: "Đào tạo AI ứng dụng",
+    href: "https://ai.nooi.net",
     external: true,
-    Icon: Sprout,
-    mau: ["#34d399", "#047857"],
-    quang: "rgba(52,211,153,.45)",
-  },
-  {
-    ma: "forest",
-    ten: "NOOI Forest",
-    moTa: "Săn mây · Dưới tán rừng",
-    href: "https://forest.nooi.net",
-    external: true,
-    Icon: TreePine,
-    mau: ["#84cc16", "#3f6212"],
-    quang: "rgba(132,204,22,.45)",
+    Icon: Sparkles,
+    mau: ["#22d3ee", "#7c3aed"],
+    quang: "rgba(34,211,238,.45)",
   },
   {
     ma: "well",
@@ -66,6 +59,16 @@ export const HE_SINH_THAI: UngDung[] = [
     quang: "rgba(45,212,191,.45)",
   },
   {
+    ma: "forest",
+    ten: "NOOI Forest",
+    moTa: "Săn mây · Dưới tán rừng",
+    href: "https://forest.nooi.net",
+    external: true,
+    Icon: TreePine,
+    mau: ["#84cc16", "#3f6212"],
+    quang: "rgba(132,204,22,.45)",
+  },
+  {
     ma: "ekid",
     ten: "eKid",
     moTa: "Bạn học AI của bé",
@@ -76,24 +79,24 @@ export const HE_SINH_THAI: UngDung[] = [
     quang: "rgba(251,146,60,.45)",
   },
   {
-    ma: "ai",
-    ten: "NOOI AI",
-    moTa: "Đào tạo AI ứng dụng",
-    href: "https://ai.nooi.net",
+    ma: "vuon",
+    ten: "NOOI Vườn",
+    moTa: "Gieo việc · nhận hạt",
+    href: "https://vuon.nooi.net",
     external: true,
-    Icon: Sparkles,
-    mau: ["#22d3ee", "#7c3aed"],
-    quang: "rgba(34,211,238,.45)",
+    Icon: Sprout,
+    mau: ["#34d399", "#047857"],
+    quang: "rgba(52,211,153,.45)",
   },
   {
-    ma: "tech",
-    ten: "NOOI Tech",
-    moTa: "Phần mềm vận hành & AI",
-    href: "https://tech.nooi.net",
+    ma: "gis",
+    ten: "NOOI GIS",
+    moTa: "Bản đồ đất · quy hoạch",
+    href: "https://gis.nooi.net",
     external: true,
-    Icon: Cpu,
-    mau: ["#FF2D55", "#C8102E"],
-    quang: "rgba(255,45,85,.45)",
+    Icon: MapIcon,
+    mau: ["#4ade80", "#15803d"],
+    quang: "rgba(74,222,128,.45)",
   },
   {
     ma: "opc",
@@ -106,14 +109,14 @@ export const HE_SINH_THAI: UngDung[] = [
     quang: "rgba(250,204,21,.45)",
   },
   {
-    ma: "gis",
-    ten: "NOOI GIS",
-    moTa: "Bản đồ đất · quy hoạch",
-    href: "https://gis.nooi.net",
+    ma: "tech",
+    ten: "NOOI Tech",
+    moTa: "Phần mềm vận hành & AI",
+    href: "https://tech.nooi.net",
     external: true,
-    Icon: MapIcon,
-    mau: ["#4ade80", "#15803d"],
-    quang: "rgba(74,222,128,.45)",
+    Icon: Cpu,
+    mau: ["#FF2D55", "#C8102E"],
+    quang: "rgba(255,45,85,.45)",
   },
 ];
 
@@ -251,8 +254,12 @@ export function HeSinhThai() {
 
         {/* ---------- Máy tính: sơ đồ vòng tròn ---------- */}
         <div className="relative mx-auto hidden aspect-square w-full max-w-[640px] md:block">
-          {/* một vòng quỹ đạo mờ nhẹ, không rối mắt */}
-          <VongCauVong day={1.5} className="inset-[8%] opacity-25" style={{ animationDuration: "60s" }} />
+          {/* Vòng kết nối đi xuyên TÂM các icon app: bán kính R = 34% ⇒ khung tròn inset = 50% − 34% = 16% */}
+          <VongCauVong
+            day={2.4}
+            className="inset-[16%] opacity-60"
+            style={{ animationDuration: "90s", filter: "drop-shadow(0 0 10px rgba(34,211,238,.35))" }}
+          />
           <div
             aria-hidden
             className="absolute inset-[24%] rounded-full opacity-80"

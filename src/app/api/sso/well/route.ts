@@ -99,6 +99,8 @@ export async function GET(request: NextRequest) {
       u: user.id,
       e: user.email || "",
       n: (meta.full_name as string) || (meta.name as string) || "",
+      av:
+        (meta.avatar_url as string) || (meta.picture as string) || (meta.avatar as string) || "",
       x: Math.floor(Date.now() / 1000) + 180,
     },
     secret,

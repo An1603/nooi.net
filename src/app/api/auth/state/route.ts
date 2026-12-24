@@ -74,11 +74,14 @@ export async function GET(request: NextRequest) {
 
   const meta = (user.user_metadata || {}) as Record<string, unknown>;
   const name = (meta.full_name as string) || (meta.name as string) || "";
+  const avatar =
+    (meta.avatar_url as string) || (meta.picture as string) || (meta.avatar as string) || "";
   const body: Record<string, unknown> = {
     logged_in: true,
     uid: user.id,
     name,
     email: user.email || "",
+    avatar,
   };
 
   // Chỉ cấp token cho đúng phân hệ đang gọi (origin khớp danh sách trắng).
@@ -89,6 +92,7 @@ export async function GET(request: NextRequest) {
         u: user.id,
         e: user.email || "",
         n: name,
+        av: avatar,
         x: Math.floor(Date.now() / 1000) + 180,
       },
       secret,

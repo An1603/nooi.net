@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import { X, Lock, Loader2, Mail, ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
@@ -56,6 +57,7 @@ export function HopDangNhapNhanh({ initialSession = false }: { initialSession?: 
   const [email, setEmail] = useState("");
   const [dangGui, setDangGui] = useState(false);
   const [daGuiLink, setDaGuiLink] = useState(false);
+  const reduce = useReducedMotion();
 
   // Nghe yêu cầu từ mọi nơi trên site (video khoá, bài viết, nút bấm…)
   useEffect(() => {
@@ -267,19 +269,23 @@ export function HopDangNhapNhanh({ initialSession = false }: { initialSession?: 
     [email, yeuCau?.quayLai]
   );
 
-  if (!mo) return null;
-
   const tieuDe = yeuCau?.tieuDe
     ? "Nội dung này cần đăng nhập"
     : "Đăng nhập nhanh vào NOOI";
 
   return (
-    <div
-      role="dialog"
-      aria-modal="false"
-      aria-label="Đăng nhập nhanh NOOI"
-      className="fixed right-3 top-[74px] z-[95] w-[min(340px,calc(100vw-1.5rem))] animate-in fade-in slide-in-from-top-3 duration-300 sm:right-5"
-    >
+    <AnimatePresence>
+      {mo && (
+        <motion.div
+          role="dialog"
+          aria-modal="false"
+          aria-label="Đăng nhập nhanh NOOI"
+          className="fixed right-3 top-[74px] z-[95] w-[min(340px,calc(100vw-1.5rem))] sm:right-5"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+          animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+          transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 30, mass: 0.8 }}
+        >
       <div className="relative overflow-hidden rounded-2xl border border-border bg-card/95 p-4 shadow-[0_18px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl">
         {/* Vệt màu thương hiệu mảnh ở mép trên */}
         <span
@@ -407,6 +413,8 @@ export function HopDangNhapNhanh({ initialSession = false }: { initialSession?: 
           </button>
         </div>
       </div>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Layers, Sparkles } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { createClient } from "@/lib/supabase/client";
 import { getItems, getMyItems, unlockItem, downloadItem, syncBadges } from "@/lib/items";
 import type { Item } from "@/lib/items";
@@ -191,18 +192,20 @@ export default function ItemsPage() {
       </ItemGrid>
 
       {/* Modal */}
-      {selectedItem && (
-        <ItemModal
-          item={selectedItem}
-          owned={myItemIds.includes(selectedItem.id)}
-          userN={userN}
-          userLevel={userLevel}
-          onUnlock={handleUnlock}
-          onDownload={handleDownload}
-          onClose={() => setSelectedItem(null)}
-          unlocking={unlocking === selectedItem.id}
-        />
-      )}
+      <AnimatePresence>
+        {selectedItem && (
+          <ItemModal
+            item={selectedItem}
+            owned={myItemIds.includes(selectedItem.id)}
+            userN={userN}
+            userLevel={userLevel}
+            onUnlock={handleUnlock}
+            onDownload={handleDownload}
+            onClose={() => setSelectedItem(null)}
+            unlocking={unlocking === selectedItem.id}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

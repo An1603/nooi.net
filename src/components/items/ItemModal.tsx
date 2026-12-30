@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { X, Download, Lock, Sparkles, Check, Gift, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { X, Download, Sparkles, Check, Gift, Send } from "lucide-react";
 import type { Item } from "@/lib/items";
 import { giftItem } from "@/lib/items";
+import { springSoft } from "@/lib/motion";
 import { toast } from "sonner";
 
 interface Props {
@@ -29,6 +31,15 @@ export function ItemModal({ item, owned, userN, userLevel, onUnlock, onDownload,
   const [showGift, setShowGift] = useState(false);
   const [recipientCode, setRecipientCode] = useState("");
   const [sending, setSending] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const handleGift = async () => {
     if (!recipientCode.trim()) return;
@@ -45,13 +56,23 @@ export function ItemModal({ item, owned, userN, userLevel, onUnlock, onDownload,
   };
 
   return (
-    <div
+    <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={onClose}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.18 }}
     >
-      <div
-        className="w-full max-w-lg bg-card border border-border rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      <motion.div
+        className="w-full max-w-lg bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
+        animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+        exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+        transition={reduce ? { duration: 0.15 } : springSoft}
       >
         {/* Image */}
         <div className="relative aspect-square bg-gradient-to-br from-muted/50 to-card flex items-center justify-center">
@@ -117,30 +138,38 @@ export function ItemModal({ item, owned, userN, userLevel, onUnlock, onDownload,
               </button>
 
               {/* Gift form */}
-              {showGift && (
-                <div className="rounded-xl bg-muted/20 p-4 space-y-3 animate-in slide-in-from-top-2 duration-200">
-                  <p className="text-xs text-muted-foreground">
-                    Nhập mã giới thiệu của bạn NOOI để tặng vật phẩm này
-                  </p>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={recipientCode}
-                      onChange={(e) => setRecipientCode(e.target.value.toUpperCase())}
-                      placeholder="VD: AN, NINH..."
-                      className="flex-1 px-3 py-2 rounded-lg bg-card border border-border text-sm focus:outline-none focus:border-primary/50 text-uppercase"
-                      maxLength={10}
-                    />
-                    <button
-                      onClick={handleGift}
-                      disabled={sending || !recipientCode.trim()}
-                      className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:brightness-110 transition-all disabled:opacity-50"
-                    >
-                      {sending ? "..." : <Send className="size-4" />}
-                    </button>
-                  </div>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {showGift && (
+                  <motion.div
+                    className="rounded-xl bg-muted/20 p-4 space-y-3"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                    animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <p className="text-xs text-muted-foreground">
+                      Nhập mã giới thiệu của bạn NOOI để tặng vật phẩm này
+                    </p>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={recipientCode}
+                        onChange={(e) => setRecipientCode(e.target.value.toUpperCase())}
+                        placeholder="VD: AN, NINH..."
+                        className="flex-1 px-3 py-2 rounded-lg bg-card border border-border text-sm focus:outline-none focus:border-primary/50 text-uppercase"
+                        maxLength={10}
+                      />
+                      <button
+                        onClick={handleGift}
+                        disabled={sending || !recipientCode.trim()}
+                        className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:brightness-110 transition-all disabled:opacity-50"
+                      >
+                        {sending ? "..." : <Send className="size-4" />}
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ) : !meetsLevel ? (
             <button
@@ -166,7 +195,7 @@ export function ItemModal({ item, owned, userN, userLevel, onUnlock, onDownload,
             </button>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

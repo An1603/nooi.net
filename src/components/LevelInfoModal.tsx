@@ -68,7 +68,7 @@ export function LevelInfoModal({ currentN, currentLevel, currentLevelName, trigg
               aria-modal="true"
               initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
               animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6, transition: { duration: 0.18 } }}
               transition={reduce ? { duration: 0.15 } : springSoft}
             >
             {/* Header */}

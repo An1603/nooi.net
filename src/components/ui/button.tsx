@@ -1,7 +1,7 @@
 import { type ComponentProps, type ComponentType } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
-import { motion } from "motion/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { springSnap } from "@/lib/motion"
@@ -56,10 +56,11 @@ function Button({
   size = "default",
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  const reduce = useReducedMotion()
   return (
     <MotionButton
       data-slot="button"
-      whileTap={{ scale: 0.97 }}
+      whileTap={reduce ? undefined : { scale: 0.97 }}
       transition={springSnap}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}

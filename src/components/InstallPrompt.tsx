@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, Download, Smartphone, Monitor } from "lucide-react";
 
 const LS_KEY = "nooi-install-dismissed";
@@ -11,6 +12,7 @@ export default function InstallPrompt() {
   const [show, setShow] = useState(false);
   const [platform, setPlatform] = useState<"mobile" | "desktop">("desktop");
   const [installed, setInstalled] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     // Check if already installed (standalone mode)
@@ -81,11 +83,17 @@ export default function InstallPrompt() {
     setShow(false);
   };
 
-  if (installed || !show) return null;
-
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-sm animate-in slide-in-from-bottom-5 fade-in duration-300">
-      <div className="rounded-2xl border border-border/50 bg-[#111] shadow-2xl p-5 backdrop-blur-sm">
+    <AnimatePresence>
+      {!installed && show && (
+        <motion.div
+          className="fixed bottom-4 right-4 z-50 max-w-sm"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+          animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98, transition: { duration: 0.16 } }}
+          transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 30, mass: 0.8 }}
+        >
+      <div className="relative rounded-2xl border border-border/50 bg-[#111] shadow-2xl p-5 backdrop-blur-sm">
         {/* Close button */}
         <button onClick={handleDismiss} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors">
           <X className="size-4" />
@@ -136,6 +144,8 @@ export default function InstallPrompt() {
           </button>
         </div>
       </div>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

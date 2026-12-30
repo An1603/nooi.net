@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Video, Calendar, Clock, User, Users, Plus, CheckCircle, Lock, Copy, Bell, Loader2, Send } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -259,12 +260,20 @@ export default function LivePage() {
   return (
     <div className="page-shell page-shell-wide space-y-8">
       {/* Toast notification */}
-      {notification && (
-        <div className={`fixed top-4 right-4 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-in slide-in-from-right
-          ${notification.type === "success" ? "bg-green-900/80 text-green-200 border border-green-700" : "bg-red-900/80 text-red-200 border border-red-700"}`}>
-          {notification.msg}
-        </div>
-      )}
+      <AnimatePresence>
+        {notification && (
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 24, transition: { duration: 0.15 } }}
+            transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.7 }}
+            className={`fixed top-4 right-4 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium
+          ${notification.type === "success" ? "bg-green-900/80 text-green-200 border border-green-700" : "bg-red-900/80 text-red-200 border border-red-700"}`}
+          >
+            {notification.msg}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Header */}
       <div className="flex items-center justify-between">

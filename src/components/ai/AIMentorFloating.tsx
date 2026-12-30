@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { Bot, X, Send, Loader2, Mic, Keyboard, Maximize2, Minimize2, Trash2 } from "lucide-react";
 import { VoiceAssistant } from "@/components/voice/VoiceAssistant";
@@ -45,6 +46,7 @@ export default function AIMentorFloating() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  const reduce = useReducedMotion();
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const journalDataRef = useRef<string>("");
@@ -187,8 +189,14 @@ export default function AIMentorFloating() {
       )}
 
       {/* Panel */}
-      {open && (
-        <div className={`fixed z-50 rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-200 ${
+      <AnimatePresence>
+        {open && (
+        <motion.div
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+          animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98, transition: { duration: 0.16 } }}
+          transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 30, mass: 0.8 }}
+          className={`fixed z-50 rounded-2xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden ${
           fullscreen 
             ? "inset-4 w-auto h-auto max-w-none max-h-none" 
             : "bottom-24 right-5 w-[380px] max-w-[calc(100vw-40px)] h-[560px] max-h-[calc(100vh-180px)]"
@@ -323,8 +331,9 @@ export default function AIMentorFloating() {
               </div>
             </>
           )}
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

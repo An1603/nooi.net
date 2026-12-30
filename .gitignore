@@ -45,3 +45,4 @@ next-env.d.ts
 
 # dữ liệu đăng ký (chứa thông tin cá nhân)
 data/
+.env.dahl

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X, Sparkles, CheckCircle, Lock, TrendingUp, BookOpen, Award } from "lucide-react";
+import { springSoft } from "@/lib/motion";
 
 const LEVELS = [
   { level: 1, name: "Member", role: "Thành viên", nRequired: 0, desc: "Bắt đầu hành trình chuyển hóa", icon: "🌰", color: "text-gray-400", bg: "bg-gray-500/10" },
@@ -30,6 +32,16 @@ interface Props {
 
 export function LevelInfoModal({ currentN, currentLevel, currentLevelName, trigger }: Props) {
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <>
@@ -39,12 +51,26 @@ export function LevelInfoModal({ currentN, currentLevel, currentLevelName, trigg
       </div>
 
       {/* Modal */}
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setOpen(false)}>
-          <div
-            className="w-full max-w-lg bg-[#111] border border-border rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
+            <motion.div
+              className="w-full max-w-lg bg-[#111] border border-border rounded-2xl shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
+              animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
+              transition={reduce ? { duration: 0.15 } : springSoft}
+            >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-border/30">
               <div>
@@ -64,7 +90,6 @@ export function LevelInfoModal({ currentN, currentLevel, currentLevelName, trigg
                 {[...LEVELS].reverse().map((lvl, i) => {
                   const unlocked = currentN >= lvl.nRequired;
                   const isCurrent = currentLevel === lvl.level;
-                  const nRequired = lvl.nRequired;
 
                   return (
                     <div
@@ -165,9 +190,10 @@ export function LevelInfoModal({ currentN, currentLevel, currentLevelName, trigg
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

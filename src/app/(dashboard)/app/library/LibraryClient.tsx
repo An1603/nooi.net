@@ -2,8 +2,10 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Plus, Search, X } from "lucide-react";
 import { DocumentCard, DocumentCardData } from "@/components/content/DocumentCard";
+import { cardIn } from "@/lib/motion";
 
 interface Props {
   documents: DocumentCardData[];
@@ -23,6 +25,7 @@ export function LibraryClient({ documents, categories }: Props) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [type, setType] = useState("");
+  const reduce = useReducedMotion();
 
   const filtered = useMemo(() => {
     return documents.filter((doc) => {
@@ -133,11 +136,23 @@ export function LibraryClient({ documents, categories }: Props) {
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((doc) => (
-            <DocumentCard key={doc.id} document={doc} />
-          ))}
-        </div>
+        <motion.div layout={!reduce} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((doc) => (
+              <motion.div
+                key={doc.id}
+                layout={!reduce}
+                variants={cardIn}
+                initial={reduce ? false : "hidden"}
+                animate="show"
+                exit="exit"
+                className="grid h-full"
+              >
+                <DocumentCard document={doc} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       )}
     </div>
   );

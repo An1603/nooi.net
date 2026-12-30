@@ -4,16 +4,16 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 
 const CHAM = [
-  { ma: 'AI', ten: 'AI và việc làm', mo: 'Một việc lặp lại — giao đúng cho máy, lấy lại mười lăm phút.' },
-  { ma: 'Sức khỏe', ten: 'Sức khỏe', mo: 'Khí, huyết, lưu thông. Một việc cho thân, làm trong sáu mươi giây.' },
-  { ma: 'Con', ten: 'Con', mo: 'Khen đúng chỗ, nhìn đúng tiềm năng. Người thật dạy, máy chỉ chấm.' },
-  { ma: 'Kinh tế', ten: 'Kinh tế', mo: 'Ba cách làm ra tiền: cơ bắp, trí não, mượn sức. Một việc mỗi ngày.' },
-  { ma: 'Đời - Đạo', ten: 'Đời – Đạo', mo: 'Một câu hỏi đủ tốt, để yên mà nghe. Không bán hạnh phúc.' },
+  { ma: 'AI & Cuộc sống', ten: 'AI & Cuộc sống', mo: 'Một việc lặp lại — giao đúng cho máy, lấy lại mười lăm phút.' },
+  { ma: 'Khỏe từng hơi thở', ten: 'Khỏe từng hơi thở', mo: 'Khí, huyết, lưu thông. Một việc cho thân, làm trong sáu mươi giây.' },
+  { ma: 'Vì thế hệ kế thừa', ten: 'Vì thế hệ kế thừa', mo: 'Khen đúng chỗ, nhìn đúng tiềm năng. Người thật dạy, máy chỉ chấm.' },
+  { ma: 'Kinh tế là nhịp đập', ten: 'Kinh tế là nhịp đập', mo: 'Ba cách làm ra tiền: cơ bắp, trí não, mượn sức. Một việc mỗi ngày.' },
+  { ma: 'Trọn đời – thấu đạo', ten: 'Trọn đời – thấu đạo', mo: 'Một câu hỏi đủ tốt, để yên mà nghe. Không bán hạnh phúc.' },
   { ma: 'Chưa rõ', ten: 'Chưa rõ — cứ gửi', mo: 'Cứ nhận trước, rồi chọn sau.' },
 ];
 
 export default function MoiNgayPage() {
-  const [form, setForm] = useState({ ten: '', lienHe: '', cham: 'AI' });
+  const [form, setForm] = useState({ ten: '', lienHe: '', cham: 'AI & Cuộc sống' });
   const [traNoi, setTraNoi] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [msg, setMsg] = useState('');
@@ -161,7 +161,7 @@ export default function MoiNgayPage() {
             <div className="fact"><b>3 dòng</b><span>Mỗi sáng</span></div>
             <div className="fact"><b>60 giây</b><span>Một việc làm được</span></div>
             <div className="fact"><b>0đ</b><span>Không phí</span></div>
-            <div className="fact"><b>5 chạm</b><span>AI · Thân · Con · Kinh tế · Đạo</span></div>
+            <div className="fact"><b>5 chạm</b><span>AI & Cuộc sống · Khỏe từng hơi thở · Vì thế hệ kế thừa · Kinh tế là nhịp đập · Trọn đời – thấu đạo</span></div>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@ export default function MoiNgayPage() {
           <div className="kicker">Một tin mẫu</div>
           <h2>Đây là toàn bộ bản tin</h2>
           <div className="mai">
-            <div className="hd">NGÀY 01 · CHẠM: AI</div>
+            <div className="hd">NGÀY 01 · CHẠM: AI & CUỘC SỐNG</div>
             <p>Nguy cơ lớn nhất không phải là AI thay anh. Mà là một người bình thường, biết giao việc cho AI, làm xong việc của anh trong mười lăm phút.</p>
             <p>Thứ lấy đi của anh mỗi ngày không phải công việc khó — mà là mười việc lặp lại.</p>
             <p>Một việc lặp lại được giao đúng cho AI thì mỗi ngày anh có lại mười lăm phút.</p>

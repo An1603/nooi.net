@@ -35,6 +35,7 @@ export async function POST(req: Request) {
     const ten = clean(body.ten, 60);
     const lienHe = clean(body.lienHe, 30);
     const cham = clean(body.cham, 30) || "Chưa rõ";
+    const traNoi = Boolean(body.traNoi);
 
     if (!ten || !lienHe) {
       return NextResponse.json({ error: "Cần tên và số Zalo để gửi bản tin." }, { status: 400 });
@@ -48,6 +49,7 @@ export async function POST(req: Request) {
       ten,
       lienHe,
       cham,
+      traNoi,
       nguon: "nooi.net/moi-ngay",
       luc: new Date().toISOString(),
       ip,

@@ -49,6 +49,9 @@ const publicRoutes = [
   "/sitemap.xml",
   "/ekid-manifest.json",
   "/opc-manifest.json",
+  // Cửa vào phễu NOOI Chạm: "Mỗi ngày một điều" — khách lạ phải xem và để lại số được.
+  "/moi-ngay",
+  "/api/moi-ngay/dang-ky",
   // Trang giới thiệu Trà Nối: khách lạ phải xem được, không cần đăng nhập.
   "/tra-noi",
   // Nhận đăng ký giữ chỗ từ trang đó (đã tự chặn spam theo IP trong route).

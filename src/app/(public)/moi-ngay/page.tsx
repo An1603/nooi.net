@@ -14,6 +14,7 @@ const CHAM = [
 
 export default function MoiNgayPage() {
   const [form, setForm] = useState({ ten: '', lienHe: '', cham: 'AI' });
+  const [traNoi, setTraNoi] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [msg, setMsg] = useState('');
 
@@ -29,7 +30,7 @@ export default function MoiNgayPage() {
       const r = await fetch('/api/moi-ngay/dang-ky', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, traNoi }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d?.error || 'Không gửi được');
@@ -124,6 +125,12 @@ export default function MoiNgayPage() {
           color: #f5f0f8; font-size: 15px; font-family: inherit;
         }
         .field input:focus, .field select:focus { outline: none; border-color: #C8943E; }
+        .check {
+          display: flex; align-items: flex-start; gap: 10px;
+          font-size: 14.5px; color: #d9d2e4; line-height: 1.6;
+          margin: 4px 0 18px; cursor: pointer;
+        }
+        .check input { margin-top: 3px; width: 16px; height: 16px; accent-color: #C8943E; }
         .note { font-size: 13px; color: #9d92b0; line-height: 1.7; margin-top: 14px; }
         .ok { color: #7ddca0; font-size: 14.5px; margin-top: 14px; line-height: 1.6; }
         .err { color: #ff9a9a; font-size: 14.5px; margin-top: 14px; }
@@ -204,6 +211,20 @@ export default function MoiNgayPage() {
         </div>
       </section>
 
+      <section>
+        <div className="wrap">
+          <div className="kicker">Cửa thoát</div>
+          <h2>Trà Nối trực tuyến — thứ Năm, 20:00</h2>
+          <p className="p">
+            Bàn trà của NOOI, họp trực tuyến 90 phút: mở · chạm · lọc · hợp · ly · hẹn.
+            Miễn phí, tối đa 15 chỗ, không bán gì trong buổi. Chúng tôi gửi link buổi trước một ngày qua Zalo.
+          </p>
+          <p className="p">
+            Buổi đầu: <b>thứ Năm 07/01/2027</b>. Muốn giữ chỗ, đánh dấu ô dưới đây khi để lại số.
+          </p>
+        </div>
+      </section>
+
       <section id="dang-ky">
         <div className="wrap">
           <div className="kicker">Nhận bản tin</div>
@@ -247,6 +268,14 @@ export default function MoiNgayPage() {
                     ))}
                   </select>
                 </div>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={traNoi}
+                    onChange={(e) => setTraNoi(e.target.checked)}
+                  />
+                  <span>Giữ một chỗ Trà Nối trực tuyến (thứ Năm 20:00, 15 chỗ)</span>
+                </label>
                 <button className="btn" type="submit" disabled={state === 'sending'}>
                   {state === 'sending' ? 'Đang gửi…' : 'Nhận bản tin mỗi sáng'}
                 </button>

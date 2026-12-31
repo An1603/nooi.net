@@ -36,6 +36,11 @@ export const DANH_MUC: DanhMuc[] = [
     ten: "AI Cảnh Báo",
     moTa: "Cảnh báo của giới nghiên cứu về trí tuệ nhân tạo: nguy cơ mất việc, an toàn AI, hệ quả xã hội — tư liệu để NOOI tham chiếu và phản biện.",
   },
+  {
+    slug: "cloud-view",
+    ten: "Cloud View",
+    moTa: "Tư liệu cảnh ngắm mây (cloud view) cho dự án NOOI Forest: sân gỗ, café và điểm ngắm biển mây Măng Đen.",
+  },
 ];
 
 export function laDanhMuc(slug: string): DanhMuc | undefined {

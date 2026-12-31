@@ -33,15 +33,17 @@ export interface VideoCongKhai {
   khung_hinh?: string | null;
   danh_muc?: string | null;
   /**
-   * Thời điểm tạo — dùng để sắp xếp trên lưới công khai (mới nhất / cũ nhất).
+   * Thời điểm thêm vào kho. Là mốc lùi khi video chưa có `ngay_xuat_ban`.
    */
   created_at?: string | null;
-  cong_khai?: boolean | null;
   /**
-   * Thứ tự đặt tay trong danh mục — số LỚN hơn đứng TRƯỚC (bài ghim = 1000), mặc định 0.
-   * Quản trị đặt ở admin.nooi.net/admin/videos/sap-xep; lưới xem tôn trọng giá trị này TRƯỚC
-   * ngày tạo, nên đổi thứ tự ở admin là đổi ngay thứ tự mặc định ngoài trang xem.
+   * NGÀY VIDEO ĐƯỢC XUẤT BẢN (mốc chính để sắp xếp mọi danh mục — Ngài An chốt 31/12/2026):
+   * video YouTube = ngày đăng trên YouTube, video tự tải lên = ngày thêm vào kho.
+   * Lưới và luồng xem đều xếp theo mốc này, mới nhất trước.
    */
+  ngay_xuat_ban?: string | null;
+  cong_khai?: boolean | null;
+  /** Thứ tự đặt tay (cũ) — KHÔNG còn dùng để sắp xếp, giữ cột cho dữ liệu cũ. */
   thu_tu?: number | null;
 }
 

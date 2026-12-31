@@ -87,6 +87,14 @@ function soSanhThoiLuong(a: VideoCongKhai, b: VideoCongKhai, tangDan: boolean): 
   return tangDan ? x - y : y - x;
 }
 
+/**
+ * Mốc sắp xếp của một video: NGÀY XUẤT BẢN, thiếu thì lùi về ngày thêm vào kho.
+ * Trả chuỗi ISO để so sánh bằng `localeCompare` (dạng cố định của Supabase).
+ */
+function ngayXuatBan(v: VideoCongKhai): string {
+  return v.ngay_xuat_ban || v.created_at || "";
+}
+
 const NUT = "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors";
 const NUT_CHON = "border-primary bg-primary text-primary-foreground";
 const NUT_THUONG = "border-border text-muted-foreground hover:border-primary/40 hover:text-foreground";
@@ -231,10 +239,11 @@ export function LuoiVideoCongKhai({ videos, nguoi, tienToBai = "/video" }: Props
           return soSanhThoiLuong(a, b, true);
         case "moi-nhat":
         default:
-          // THỨ TỰ ĐẶT TAY TRƯỚC (admin.nooi.net/admin/videos/sap-xep), rồi mới tới ngày tạo.
-          // Chưa ai đặt thứ tự thì mọi bài = 0 nên kết quả y hệt “mới nhất” như trước.
+          // TỰ ĐỘNG THEO NGÀY XUẤT BẢN (Ngài An chốt 31/12/2026): mọi danh mục xếp mới nhất
+          // trước theo `ngay_xuat_ban` — video YouTube lấy ngày đăng trên YouTube. Thiếu mốc
+          // thì lùi về `created_at`; `thu_tu` đặt tay không còn tham gia sắp xếp.
           return (
-            (b.thu_tu ?? 0) - (a.thu_tu ?? 0) ||
+            ngayXuatBan(b).localeCompare(ngayXuatBan(a)) ||
             (b.created_at || "").localeCompare(a.created_at || "")
           );
       }
@@ -548,7 +557,12 @@ export function LuoiVideoCongKhai({ videos, nguoi, tienToBai = "/video" }: Props
               <div key={v.id} className="o-masonry relative mb-3.5">
                 <div className="overflow-hidden rounded-2xl border border-white/15 bg-card shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] transition-colors hover:border-primary/60">
                   {kq.mo ? (
-                    <Link href={`${tienToBai}/${v.id}`} className={lopNgoai}>
+                    // Mang theo danh mục đang xem (`?dm=`) để trang xem video mở luồng ĐÚNG thứ tự
+                    // của danh mục đó — bấm xem từ lưới danh mục nào thì vuốt tiếp cũng trong danh mục ấy.
+                    <Link
+                      href={`${tienToBai}/${v.id}${loc !== TAT_CA ? `?dm=${encodeURIComponent(loc)}` : ""}`}
+                      className={lopNgoai}
+                    >
                       {trong}
                     </Link>
                   ) : (

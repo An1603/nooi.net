@@ -54,6 +54,12 @@ interface Props {
   quayLaiDangNhap?: string;
   /** Mở luồng ngay tại video này — dùng cho trang công khai `/video/<mã>`. */
   batDauId?: string;
+  /**
+   * Tham số giữ ngữ cảnh danh mục khi mở một bài khác (vd `?dm=ai-canh-bao`): lưới danh mục
+   * truyền sang trang xem, nên các lối "Mở bài" / "Mở trang video" trong luồng cũng phải mang
+   * theo — nếu không, bấm một cái là mất danh mục đang xem.
+   */
+  thamSoBai?: string;
 }
 
 /** 95 → "1:35", 3857 → "1:04:17" — hiện trên thanh tiến trình và trong thẻ video. */
@@ -92,6 +98,7 @@ export function VideoFeedDoc({
   nguoiCongKhai = null,
   quayLaiDangNhap = "/app",
   batDauId,
+  thamSoBai = "",
 }: Props) {
   const router = useRouter();
   const nguon = useMemo(() => videos.map((v) => nguonPhatDoc(v)), [videos]);
@@ -1313,7 +1320,7 @@ const AN_CHROME_SAU = 1000;
                     (cạnh nút đóng). Video tư liệu không có nút này cho đỡ rối mắt. */}
                 {!khoa && thuocBaiHoc(v.danh_muc) && (
                   <Link
-                    href={`${tienToBai}/${v.id}`}
+                    href={`${tienToBai}/${v.id}${thamSoBai}`}
                     className="absolute right-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-2 text-[11px] font-medium backdrop-blur hover:bg-black/70"
                   >
                     <BookOpen size={13} />
@@ -1563,7 +1570,7 @@ const AN_CHROME_SAU = 1000;
                             Đăng nhập để xem
                           </button>
                         ) : (
-                          <Link href={`${tienToBai}/${v.id}`} className="text-[11px] text-white/80 underline">
+                          <Link href={`${tienToBai}/${v.id}${thamSoBai}`} className="text-[11px] text-white/80 underline">
                             Mở trang video
                           </Link>
                         )}

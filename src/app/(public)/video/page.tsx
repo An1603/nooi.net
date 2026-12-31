@@ -21,6 +21,9 @@ const layKhoVideo = unstable_cache(
       .from("videos")
       .select(COT_LUOI_CONG_KHAI)
       .eq("status", "published")
+      // Thứ tự đọc = ngày xuất bản mới nhất trước (giống lưới xem) — lưới còn sắp lại ở trình
+      // duyệt theo bộ lọc/sắp xếp người xem chọn, đây chỉ là thứ tự nền của máy chủ.
+      .order("ngay_xuat_ban", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
       .limit(300);
     return (data ?? []) as unknown as VideoCongKhai[];

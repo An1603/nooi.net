@@ -11,8 +11,8 @@ export const dynamic = "force-dynamic";
  * bảng `videos` khoá theo chủ sở hữu) rồi truyền xuống `BangVideoQuanTri`; mọi thao tác ghi nằm
  * trong `actions.ts` và tự kiểm quyền quản trị trước khi chạm dữ liệu.
  *
- * Thứ tự ở bảng này CỐ Ý khớp lưới xem (`thu_tu` giảm dần, rồi mới nhất trước) để người quản trị
- * nhìn thấy đúng thứ tự khán giả sẽ thấy.
+ * Thứ tự ở bảng này khớp lưới xem: NGÀY XUẤT BẢN mới nhất trước (31/12/2026), rồi mới tới
+ * ngày thêm vào kho — nhìn bảng là biết ngay thứ tự khán giả sẽ thấy.
  */
 export default async function AdminVideosPage({
   searchParams,
@@ -32,7 +32,9 @@ export default async function AdminVideosPage({
     else if (dm) truyVan = truyVan.eq("danh_muc", dm);
   }
   if (q.trim()) truyVan = truyVan.ilike("title", `%${q.trim()}%`);
-  truyVan = truyVan.order("thu_tu", { ascending: false }).order("created_at", { ascending: false });
+  truyVan = truyVan
+    .order("ngay_xuat_ban", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
 
   const { data: videos, error } = await truyVan;
   const ds = (videos ?? []) as Record<string, unknown>[];
@@ -119,10 +121,9 @@ export default async function AdminVideosPage({
       />
 
       <p className="text-[11px] text-muted-foreground">
-        Bảng xếp đúng như lưới xem: số <strong>thu_tu</strong> lớn đứng trước. Bài <strong>thêm
-        mới</strong> tự động nhận số lớn nhất danh mục + 10 nên luôn đứng đầu — không cần làm gì.
-        Muốn xếp lại thì chọn một danh mục rồi <strong>kéo dòng</strong> (hoặc bấm ↑ ↓ ngay trên
-        dòng) — lưu ngay, áp dụng cho cả kho công khai và khu thành viên.
+        Bảng xếp đúng như lưới xem: <strong>ngày xuất bản</strong> mới nhất đứng trước (mọi danh
+        mục tự sắp xếp như vậy, không cần đặt tay). Cột <strong>thu_tu</strong> chỉ còn là số thứ
+        tự nội bộ, không ảnh hưởng thứ tự hiển thị.
       </p>
     </div>
   );

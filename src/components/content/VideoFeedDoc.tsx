@@ -884,6 +884,73 @@ export function VideoFeedDoc({
     [videos.length, cuon, phatLai]
   );
 
+/** Bao lâu không chạm/di chuột thì ẩn hết thành phần, chỉ còn khung video (ms). */
+const AN_CHROME_SAU = 1000;
+
+  /**
+   * Hiện điều khiển rồi hẹn giờ tự ẩn; gọi lại mỗi khi người xem động vào màn hình.
+   * Đặt TRƯỚC `bamVao` vì `bamVao` cần gọi nó (khai báo sau là dính lỗi dùng-trước-khai-báo).
+   */
+  const henAnChrome = useCallback(() => {
+    if (henChrome.current) window.clearTimeout(henChrome.current);
+    setHienChrome(true);
+    // Đang tạm dừng, đang mở thông tin / bảng cài đặt / hộp đăng nhập → GIỮ thanh điều khiển
+    if (moThongTin || moCaiDat || videoXinQuyen || !dangPhat) return;
+    // Ngài An chốt 27/11/2026: không chạm vào màn hình, không di chuột → 1 GIÂY là ẩn hết, chỉ còn video.
+    // Máy cảm ứng: 3 giây (chạm ra điều khiển rồi còn kịp bấm nút).
+    henChrome.current = window.setTimeout(
+      () => setHienChrome(false),
+      coCham ? 3000 : AN_CHROME_SAU
+    );
+  }, [moThongTin, moCaiDat, videoXinQuyen, dangPhat, coCham]);
+
+  /**
+   * Điện thoại đang dựng DỌC mà video khung NGANG: chạm màn hình 1 lần là vào TOÀN MÀN HÌNH và
+   * khoá màn hình nằm ngang (Android Chrome). Máy không khoá được hướng (iPhone Safari) thì vẫn
+   * vào toàn màn hình; riêng thẻ <video> còn đường toàn màn hình gốc của iPhone (máy tự xoay ngang).
+   * Ngài An chốt 01/01/2027.
+   */
+  const vaoToanManHinhNgang = useCallback(async () => {
+    const so = (screen as unknown as { orientation?: { lock?: (o: string) => Promise<void> } })
+      .orientation;
+    // Android / máy tính: vào toàn màn hình rồi khoá hướng ngang.
+    if (typeof so?.lock === "function") {
+      try {
+        if (!document.fullscreenElement) {
+          await (vo.current ?? document.documentElement).requestFullscreen?.({
+            navigationUI: "hide",
+          });
+        }
+        await so.lock("landscape");
+        return;
+      } catch {
+        /* máy từ chối -> rơi xuống các đường dưới */
+      }
+    }
+    // iPhone Safari: không khoá được hướng bằng mã — thẻ <video> có chế độ toàn màn hình gốc,
+    // máy tự xoay ngang theo cảm biến.
+    const el = videoRef.current[iRef.current] as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null;
+    if (el?.webkitEnterFullscreen && !document.fullscreenElement) {
+      try {
+        el.webkitEnterFullscreen();
+        return;
+      } catch {
+        /* bỏ qua */
+      }
+    }
+    try {
+      if (!document.fullscreenElement) {
+        await (vo.current ?? document.documentElement).requestFullscreen?.({
+          navigationUI: "hide",
+        });
+      }
+    } catch {
+      /* trình duyệt từ chối — đành ở lại khung dọc */
+    }
+  }, []);
+
   /** Chạm vào khung: tạm dừng / tiếp tục (chỉ với nguồn điều khiển được). */
   const bamVao = useCallback(
     (i: number) => {
@@ -900,6 +967,17 @@ export function VideoFeedDoc({
       if (!nguon[i]?.dieuKhien && !ytRef.current[i]) return;
       // Người dùng đã chủ động bấm: khoá luôn vòng thử tự phát, đừng để nó bật lại video
       soLanThu.current = 5;
+      // MÁY CẢM ỨNG (Ngài An chốt 01/01/2027): màn hình đang SẠCH (không chữ, không nút) thì chạm
+      // đầu tiên chỉ MỞ điều khiển — không tạm dừng. Nếu là video NGANG trên máy dựng DỌC thì vào
+      // toàn màn hình + xoay ngang luôn. Đang hiện điều khiển thì chạm = tạm dừng / tiếp tục.
+      if (coCham && !hienChrome) {
+        henAnChrome();
+        const v = videos[i];
+        if (v && v.khung_hinh !== "doc" && window.matchMedia("(orientation: portrait)").matches) {
+          void vaoToanManHinhNgang();
+        }
+        return;
+      }
       if (dangPhat) {
         dung(i);
         setDangPhat(false);
@@ -908,7 +986,7 @@ export function VideoFeedDoc({
         setDangPhat(true);
       }
     },
-    [nguon, dangPhat, dung, phat, cuon, biKhoa, kqQuyen, videos]
+    [nguon, dangPhat, dung, phat, cuon, biKhoa, kqQuyen, videos, coCham, hienChrome, henAnChrome, vaoToanManHinhNgang]
   );
 
   /* ───────── Thanh tiến trình: bấm và kéo để tua ───────── */
@@ -1288,37 +1366,46 @@ export function VideoFeedDoc({
     return laFb ? { ...kieu, marginTop: "56px" } : kieu;
   };
 
-/** Bao lâu không chạm/di chuột thì ẩn hết thành phần, chỉ còn khung video (ms). */
-const AN_CHROME_SAU = 1000;
-
-  /** Hẹn giờ tự ẩn thanh điều khiển; gọi lại mỗi khi người xem động vào màn hình. */
-  const henAnChrome = useCallback(() => {
-    if (henChrome.current) window.clearTimeout(henChrome.current);
-    setHienChrome(true);
-    // Đang tạm dừng, đang mở thông tin / bảng cài đặt / hộp đăng nhập → GIỮ thanh điều khiển
-    if (moThongTin || moCaiDat || videoXinQuyen || !dangPhat) return;
-    // Ngài An chốt 27/11/2026: không chạm vào màn hình, không di chuột → 1 GIÂY là ẩn hết, chỉ còn video.
-    henChrome.current = window.setTimeout(() => setHienChrome(false), AN_CHROME_SAU);
-  }, [moThongTin, moCaiDat, videoXinQuyen, dangPhat]);
-
   useEffect(() => {
+    // MÁY CẢM ỨNG: màn hình bắt đầu SẠCH — chỉ video, không chữ, không nút; chạm mới hiện (xem
+    // `bamVao`). KHÔNG nghe `touchstart` toàn cục như chuột: vừa chạm là điều khiển hiện thì chẳng
+    // bao giờ được màn hình sạch.
+    if (coCham) return;
     henAnChrome();
     const thuc = () => henAnChrome();
     window.addEventListener("mousemove", thuc);
-    window.addEventListener("touchstart", thuc, { passive: true });
     window.addEventListener("keydown", thuc);
     return () => {
       window.removeEventListener("mousemove", thuc);
-      window.removeEventListener("touchstart", thuc);
       window.removeEventListener("keydown", thuc);
       if (henChrome.current) window.clearTimeout(henChrome.current);
     };
-  }, [henAnChrome]);
+  }, [coCham, henAnChrome]);
+
+  /** Lần đầu nhận ra máy cảm ứng -> tắt sạch điều khiển, chỉ còn video. */
+  const daTatChromeCham = useRef(false);
+  useEffect(() => {
+    if (!coCham || daTatChromeCham.current) return;
+    daTatChromeCham.current = true;
+    if (henChrome.current) window.clearTimeout(henChrome.current);
+    setHienChrome(false);
+  }, [coCham]);
 
   /** Nút toàn màn hình chỉ hiện khi trình duyệt THẬT SỰ làm được — không dựng nút vô tác dụng. */
   useEffect(() => {
     setCoToanManHinh(typeof document.documentElement.requestFullscreen === "function");
-    const doi = () => setDangToanManHinh(!!document.fullscreenElement);
+    const doi = () => {
+      setDangToanManHinh(!!document.fullscreenElement);
+      // Thoát toàn màn hình -> nhả khoá hướng màn hình (không thì máy kẹt ở ngang)
+      if (!document.fullscreenElement) {
+        const so = (screen as unknown as { orientation?: { unlock?: () => void } }).orientation;
+        try {
+          so?.unlock?.();
+        } catch {
+          /* bỏ qua */
+        }
+      }
+    };
     document.addEventListener("fullscreenchange", doi);
     return () => document.removeEventListener("fullscreenchange", doi);
   }, []);
@@ -1404,6 +1491,24 @@ const AN_CHROME_SAU = 1000;
                 mucRef.current[i] = el;
               }}
               className="relative flex h-[100dvh] w-full snap-start snap-always items-center justify-center"
+              onClick={(e) => {
+                // Máy cảm ứng: chạm vào nền đen (ngoài khung video) cũng như chạm vào khung —
+                // đang sạch thì hiện điều khiển (video ngang + máy dựng dọc: xoay ngang toàn màn
+                // hình), đang hiện thì ẩn đi.
+                if (!coCham || i !== iDangXem || e.target !== e.currentTarget) return;
+                if (hienChrome) {
+                  setHienChrome(false);
+                  return;
+                }
+                henAnChrome();
+                if (
+                  !khoa &&
+                  v.khung_hinh !== "doc" &&
+                  window.matchMedia("(orientation: portrait)").matches
+                ) {
+                  void vaoToanManHinhNgang();
+                }
+              }}
             >
               {/* Khung hình tự khớp: dọc theo chiều cao, ngang theo chiều rộng */}
               <div className="relative overflow-hidden bg-black" style={kieuKhung(v)}>
@@ -1557,7 +1662,7 @@ const AN_CHROME_SAU = 1000;
                 </div>
 
                 {/* TRỰC TIẾP (restream HLS): nhãn LIVE ở góc — bấm để nhảy về mép phát */}
-                {n.hlsLive && i === iDangXem && !khoa && (
+                {n.hlsLive && i === iDangXem && !khoa && (hienChrome || luonHienChrome) && (
                   <button
                     type="button"
                     onClick={(e) => {
@@ -1587,7 +1692,10 @@ const AN_CHROME_SAU = 1000;
                 {!khoa && thuocBaiHoc(v.danh_muc) && (
                   <Link
                     href={`${tienToBai}/${v.id}${thamSoBai}`}
-                    className="absolute right-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-2 text-[11px] font-medium backdrop-blur hover:bg-black/70"
+                    className={cn(
+                      "absolute right-3 top-3 z-30 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-2 text-[11px] font-medium backdrop-blur transition-opacity duration-300 hover:bg-black/70",
+                      hienChrome || luonHienChrome ? "opacity-100" : "pointer-events-none opacity-0"
+                    )}
                   >
                     <BookOpen size={13} />
                     Mở bài
@@ -1596,7 +1704,7 @@ const AN_CHROME_SAU = 1000;
 
                 {/* Chưa phát thì hiện nút ▶ TO ở giữa — LUÔN bấm được (kể cả khi nền tảng không
                     cho điều khiển từ mã, hoặc trình phát chưa sẵn sàng). */}
-                {i === iDangXem && !dangPhat && loiPhat !== i && !khoa && (n.kieu === "video" || !!n.youtubeId) && !(n.youtubeId && ytDayDu[i]) && (
+                {i === iDangXem && !dangPhat && loiPhat !== i && !khoa && hienChrome && (n.kieu === "video" || !!n.youtubeId) && !(n.youtubeId && ytDayDu[i]) && (
                   <button
                     type="button"
                     onClick={(e) => {

@@ -1337,6 +1337,11 @@ const AN_CHROME_SAU = 1000;
 
   /** Khung hình tự khớp tỉ lệ với màn hình — xem giải thích ở đầu tệp. */
   const kieuKhung = (v: VideoDoc): React.CSSProperties => {
+    // Đang TOÀN MÀN HÌNH với video NGANG: phủ kín màn hình, cắt bớt rìa (xem `object-cover` ở
+    // thẻ video/iframe) — máy dựng dọc xoay ngang thành 19.5:9, giữ 16:9 thì hở hai bên.
+    if (dangToanManHinh && v.khung_hinh !== "doc" && v.kenh_phat !== "facebook") {
+      return { width: "100vw", height: "100dvh" };
+    }
     // Video Facebook: chừa một dải 56px phía TRÊN cho thanh tiêu đề + nút Chia sẻ của NOOI, để
     // khung iframe vẫn đủ 16:9 và không đè lên nhãn LIVE + thanh điều khiển của Facebook.
     const laFb = v.kenh_phat === "facebook";
@@ -1528,6 +1533,19 @@ const AN_CHROME_SAU = 1000;
                     }
                     title={v.title}
                     className="absolute inset-0 h-full w-full border-0"
+                    style={
+                      dangToanManHinh && v.khung_hinh !== "doc"
+                        ? {
+                            // Toàn màn hình + video ngang: phóng cho kín màn hình (cắt rìa)
+                            inset: "auto",
+                            left: "50%",
+                            top: "50%",
+                            width: "max(100vw, calc(100dvh * 16 / 9))",
+                            height: "max(100dvh, calc(100vw * 9 / 16))",
+                            transform: "translate(-50%, -50%)",
+                          }
+                        : undefined
+                    }
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
@@ -1551,7 +1569,10 @@ const AN_CHROME_SAU = 1000;
                         : n.srcDuPhong && n.srcDuPhong.length > 1
                           ? {}
                           : { src: n.src })}
-                    className="absolute inset-0 h-full w-full object-contain"
+                    className={cn(
+                      "absolute inset-0 h-full w-full",
+                      dangToanManHinh && v.khung_hinh !== "doc" ? "object-cover" : "object-contain"
+                    )}
                     poster={anhBia(v.thumbnail_url, { rong: 720 }) || undefined}
                     playsInline
                     loop={cheDoHet === "lap"}

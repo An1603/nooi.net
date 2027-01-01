@@ -460,6 +460,17 @@ export function VideoFeedDoc({
     return () => mq.removeEventListener?.("change", doi);
   }, []);
 
+  // 5a. Màn hình đang nằm ngang hay dựng dọc (đổi khi xoay máy / khoá hướng toàn màn hình).
+  // Cần biết để CHỈ phủ kín (cắt rìa) khi màn hình nằm ngang — dựng dọc mà phủ kín thì mất 3/4 hình.
+  const [manHinhNgang, setManHinhNgang] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(orientation: landscape)");
+    const doi = () => setManHinhNgang(mq.matches);
+    doi();
+    mq.addEventListener?.("change", doi);
+    return () => mq.removeEventListener?.("change", doi);
+  }, []);
+
   // 5b. Nhớ tốc độ phát người xem đã chọn lần trước (mặc định 1×)
   useEffect(() => {
     try {
@@ -1335,11 +1346,18 @@ const AN_CHROME_SAU = 1000;
     return () => window.removeEventListener("keydown", nghe);
   }, [cuon, bamVao, doiTieng, videoXinQuyen, tua, moCaiDat, quayVe]);
 
+  /**
+   * Phủ kín màn hình (cắt rìa thay vì chừa viền đen) hay không: chỉ khi ĐANG toàn màn hình, màn
+   * hình NẰM NGANG và video khung NGANG. Máy dựng dọc mà phủ kín thì mất 3/4 hình.
+   */
+  const phuKinNgang = (v: VideoDoc): boolean =>
+    dangToanManHinh && manHinhNgang && v.khung_hinh !== "doc" && v.kenh_phat !== "facebook";
+
   /** Khung hình tự khớp tỉ lệ với màn hình — xem giải thích ở đầu tệp. */
   const kieuKhung = (v: VideoDoc): React.CSSProperties => {
-    // Đang TOÀN MÀN HÌNH với video NGANG: phủ kín màn hình, cắt bớt rìa (xem `object-cover` ở
-    // thẻ video/iframe) — máy dựng dọc xoay ngang thành 19.5:9, giữ 16:9 thì hở hai bên.
-    if (dangToanManHinh && v.khung_hinh !== "doc" && v.kenh_phat !== "facebook") {
+    // Đang TOÀN MÀN HÌNH + màn hình NẰM NGANG + video NGANG: phủ kín màn hình, cắt bớt rìa (xem
+    // `object-cover` ở thẻ video/iframe) — máy xoay ngang thành 19.5:9, giữ 16:9 thì hở hai bên.
+    if (phuKinNgang(v)) {
       return { width: "100vw", height: "100dvh" };
     }
     // Video Facebook: chừa một dải 56px phía TRÊN cho thanh tiêu đề + nút Chia sẻ của NOOI, để
@@ -1534,7 +1552,7 @@ const AN_CHROME_SAU = 1000;
                     title={v.title}
                     className="absolute inset-0 h-full w-full border-0"
                     style={
-                      dangToanManHinh && v.khung_hinh !== "doc"
+                      phuKinNgang(v)
                         ? {
                             // Toàn màn hình + video ngang: phóng cho kín màn hình (cắt rìa)
                             inset: "auto",
@@ -1571,7 +1589,7 @@ const AN_CHROME_SAU = 1000;
                           : { src: n.src })}
                     className={cn(
                       "absolute inset-0 h-full w-full",
-                      dangToanManHinh && v.khung_hinh !== "doc" ? "object-cover" : "object-contain"
+                      phuKinNgang(v) ? "object-cover" : "object-contain"
                     )}
                     poster={anhBia(v.thumbnail_url, { rong: 720 }) || undefined}
                     playsInline

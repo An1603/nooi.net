@@ -231,6 +231,17 @@ export function VideoFeedDoc({
      xem động vào (rê chuột / chạm / bấm phím). Tạm dừng hay đang mở bảng thì GIỮ nguyên — lúc đó
      người xem đang cần nút. Thanh tiến trình thì luôn hiện vì nó chỉ cao 3 px. */
   const [hienChrome, setHienChrome] = useState(true);
+
+  /**
+   * Video phát bằng iframe của nền tảng khác mà NOOI KHÔNG điều khiển được (Facebook live):
+   * chạm / di chuột vào khung là nội dung iframe nuốt mất sự kiện nên thanh nút đã ẩn thì KHÔNG
+   * hiện lại được (Ngài An báo 01/01/2027 — mất cả nút chia sẻ). Với loại này giữ thanh nút luôn
+   * hiện.
+   */
+  const luonHienChrome = (() => {
+    const n = nguon[iDangXem];
+    return !!n && n.kieu === "iframe" && !n.youtubeId;
+  })();
   const henChrome = useRef<number | null>(null);
   /** Trình duyệt có cho mở toàn màn hình thật không (iPhone Safari không cho với thẻ <div>) */
   const [coToanManHinh, setCoToanManHinh] = useState(false);
@@ -1055,12 +1066,31 @@ export function VideoFeedDoc({
   }, [cuon, bamVao, doiTieng, videoXinQuyen, tua, moCaiDat, quayVe]);
 
   /** Khung hình tự khớp tỉ lệ với màn hình — xem giải thích ở đầu tệp. */
-  const kieuKhung = (v: VideoDoc): React.CSSProperties =>
-    v.khung_hinh === "doc"
+  const kieuKhung = (v: VideoDoc): React.CSSProperties => {
+    // Video Facebook: chừa một dải 56px phía dưới cho thanh tiêu đề + nút Chia sẻ của NOOI, để
+    // khung iframe vẫn đủ 16:9 và không đè lên thanh điều khiển của Facebook.
+    const cao = v.kenh_phat === "facebook" ? "calc(100dvh - 56px)" : "100dvh";
+    return v.khung_hinh === "doc"
       ? // Video dọc: cao hết màn hình, bề ngang suy ra từ tỉ lệ
-        { aspectRatio: "9 / 16", height: "100dvh", width: "auto", maxWidth: "100vw" }
-      : // Video ngang: rộng hết màn hình, chiều cao suy ra — màn hình thấp thì tự thu lại
-        { aspectRatio: "16 / 9", width: "100vw", height: "auto", maxHeight: "100dvh" };
+        // (đổi 01/01/2027: chặn thêm cạnh kia để khung LUÔN đúng 9:16, không bị bóp khi màn hình lệch)
+        {
+          aspectRatio: "9 / 16",
+          height: cao,
+          maxHeight: "calc(100vw * 16 / 9)",
+          width: "auto",
+          maxWidth: "100vw",
+        }
+      : // Video ngang: rộng hết màn hình, chiều cao suy ra — màn hình thấp thì thu bề NGANG lại
+        // cho khung vẫn đúng 16:9. Trước đây chỉ đặt maxHeight nên khung bị kéo thành 1.98:1:
+        // video <video> thì object-contain che được, còn iframe (YouTube, Facebook live) bị phóng
+        // to cắt mất phần dưới (Ngài An báo 01/01/2027).
+        {
+          aspectRatio: "16 / 9",
+          width: "100vw",
+          maxWidth: `calc(${cao} * 16 / 9)`,
+          height: "auto",
+        };
+  };
 
 /** Bao lâu không chạm/di chuột thì ẩn hết thành phần, chỉ còn khung video (ms). */
 const AN_CHROME_SAU = 1000;
@@ -1124,14 +1154,14 @@ const AN_CHROME_SAU = 1000;
       <div
         className={cn(
           "pointer-events-none absolute left-3 top-3 z-30 flex max-w-[70%] items-center gap-2 transition-opacity duration-300",
-          hienChrome ? "opacity-100" : "opacity-0"
+          hienChrome || luonHienChrome ? "opacity-100" : "opacity-0"
         )}
       >
         <Link
           href={duongDanDong}
           className={cn(
             "flex size-9 shrink-0 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70",
-            hienChrome ? "pointer-events-auto" : "pointer-events-none"
+            hienChrome || luonHienChrome ? "pointer-events-auto" : "pointer-events-none"
           )}
           aria-label="Quay về kho video"
           title="Quay về kho video"
@@ -1310,7 +1340,7 @@ const AN_CHROME_SAU = 1000;
                 <div
                   className={cn(
                     "pointer-events-none transition-opacity duration-200",
-                    hienChrome ? "opacity-100" : "opacity-0"
+                    hienChrome || luonHienChrome ? "opacity-100" : "opacity-0"
                   )}
                 >
                   {!khoa && <DauChimNooi />}
@@ -1350,7 +1380,7 @@ const AN_CHROME_SAU = 1000;
                 <div
                   className={cn(
                     "absolute right-2.5 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-2 transition-opacity duration-300",
-                    hienChrome ? "opacity-100" : "pointer-events-none opacity-0"
+                    hienChrome || luonHienChrome ? "opacity-100" : "pointer-events-none opacity-0"
                   )}
                 >
                   {!khoa && (n.kieu === "video" || !!n.youtubeId) && (
@@ -1386,14 +1416,17 @@ const AN_CHROME_SAU = 1000;
                     </button>
                   )}
                   {/* Chia sẻ — luôn có, kể cả bài đang khoá: chia sẻ liên kết là việc hợp lệ, và
-                      người nhận mở ra sẽ gặp đúng cổng gác như người gửi. */}
-                  <NutChiaSe
-                    tieuDe={v.title}
-                    duong={`/video/${v.id}`}
-                    nhan={`Chia sẻ: ${v.title}`}
-                    co={16}
-                    className="size-9 rounded-full border border-white/20 bg-black/40 backdrop-blur hover:bg-black/60"
-                  />
+                      người nhận mở ra sẽ gặp đúng cổng gác như người gửi. Video Facebook đã có
+                      nút Chia sẻ chữ ở thanh dưới khung nên khỏi lặp ở đây. */}
+                  {!luonHienChrome && (
+                    <NutChiaSe
+                      tieuDe={v.title}
+                      duong={`/video/${v.id}`}
+                      nhan={`Chia sẻ: ${v.title}`}
+                      co={16}
+                      className="size-9 rounded-full border border-white/20 bg-black/40 backdrop-blur hover:bg-black/60"
+                    />
+                  )}
                   {!khoa && (n.kieu === "video" || !!n.youtubeId) && !(n.youtubeId && ytDayDu[i]) && (
                     <button
                       type="button"
@@ -1445,11 +1478,14 @@ const AN_CHROME_SAU = 1000;
                 {/* Khối đáy: THANH TIẾN TRÌNH nằm TRÊN chữ và các nút, chữ ở dưới.
                     Vì sao đổi thứ tự (Ngài An báo 27/11/2026): thanh tua có vùng nhận thao tác cao
                     40 px sát đáy nên nuốt mất cú chạm vào tiêu đề / “chạm để xem chi tiết”. Tách ra
-                    hai lớp xếp dọc: thanh tua luôn hiện ở trên, khối chữ mờ đi khi đang phát. */}
+                    hai lớp xếp dọc: thanh tua luôn hiện ở trên, khối chữ mờ đi khi đang phát.
+                    Video Facebook live KHÔNG dùng khối này (nó đè thanh điều khiển của Facebook):
+                    chuyển xuống thanh riêng dưới khung. */}
+                {!luonHienChrome && (
                 <div
                   className={cn(
                     "absolute inset-x-0 bottom-0 z-30 flex flex-col transition-opacity duration-200",
-                    hienChrome ? "opacity-100" : "pointer-events-none opacity-0"
+                    hienChrome || luonHienChrome ? "opacity-100" : "pointer-events-none opacity-0"
                   )}
                 >
                   {/* Thanh tiến trình: BẤM hoặc KÉO để tua đúng chỗ.
@@ -1587,8 +1623,33 @@ const AN_CHROME_SAU = 1000;
 
                 </div>
                 </div>
+                )}
 
               </div>
+
+              {/* Video Facebook live: thanh riêng của NOOI nằm DƯỚI khung (khung đã chừa 56px),
+                  luôn hiện — có nút Chia sẻ rõ chữ, không che thanh điều khiển của Facebook. */}
+              {luonHienChrome && !khoa && (
+                <div className="absolute inset-x-0 bottom-0 z-30 flex h-14 items-center gap-2 border-t border-white/10 bg-black/80 px-3 backdrop-blur sm:px-4">
+                  <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    Trực tiếp
+                  </span>
+                  <span
+                    className="min-w-0 flex-1 truncate text-xs font-semibold text-white/95"
+                    title={v.description || v.title}
+                  >
+                    {v.title}
+                  </span>
+                  <NutChiaSe
+                    tieuDe={v.title}
+                    duong={`/video/${v.id}`}
+                    nhan={`Chia sẻ: ${v.title}`}
+                    coChu
+                    co={14}
+                    className="h-9 shrink-0 rounded-full border border-white/25 bg-white/10 px-3 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                  />
+                </div>
+              )}
             </section>
           );
         })}

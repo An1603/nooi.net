@@ -269,6 +269,11 @@ export interface NguonDoc {
   bunnyId?: string;
   /** Nguồn dự phòng, thử lần lượt khi nguồn chính không tải được (mức chất lượng thấp hơn). */
   srcDuPhong?: string[];
+  /**
+   * HLS TRỰC TIẾP (restream từ Facebook, xem `api/video/fb-live`): `src` là playlist gốc
+   * (master.m3u8) nhiều mức chất lượng. Phát bằng hls.js, có cửa sổ tua lại ~20 phút.
+   */
+  hlsLive?: boolean;
   /** Có điều khiển được phát/dừng bằng mã của mình không? YouTube qua iframe: KHÔNG. */
   dieuKhien: boolean;
   canhBao?: string;

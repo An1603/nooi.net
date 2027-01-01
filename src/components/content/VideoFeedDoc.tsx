@@ -15,6 +15,7 @@ import {
   laKhungHinh,
   layBunnyMp4,
   nguonPhatDoc,
+  type NguonDoc,
   type VideoDoc,
 } from "@/lib/video/kenh-phat";
 import { docTimeUpdate, taoPlayer, type PlayerGiaoDien } from "@/lib/video/playerjs";
@@ -101,7 +102,24 @@ export function VideoFeedDoc({
   thamSoBai = "",
 }: Props) {
   const router = useRouter();
-  const nguon = useMemo(() => videos.map((v) => nguonPhatDoc(v)), [videos]);
+  /**
+   * Trực tiếp Facebook đã restream được thành HLS chưa? `videoId -> playlist gốc (master.m3u8)`.
+   * Có thì bài đó phát bằng thẻ <video> của NOOI (có tiếng, chọn chất lượng, thanh tua 20 phút);
+   * chưa có / lỗi thì vẫn nhúng iframe Facebook như cũ.
+   */
+  const [fbLive, setFbLive] = useState<Record<string, string>>({});
+  const nguon = useMemo(
+    () =>
+      videos.map((v) => {
+        const n = nguonPhatDoc(v);
+        const m = fbLive[v.id];
+        if (m) {
+          return { kieu: "video", src: m, hlsLive: true, dieuKhien: true } as NguonDoc;
+        }
+        return n;
+      }),
+    [videos, fbLive]
+  );
 
   /** Cổng gác quyền từng video — chỉ tính khi trang công khai có truyền người đang xem */
   const kqQuyen = useMemo(
@@ -181,6 +199,35 @@ export function VideoFeedDoc({
   const [coCham, setCoCham] = useState(false);
   /** Video đang xem nhưng tải tệp thất bại (mạng chặn miền CDN) — để báo rõ và cho đường lui */
   const [loiPhat, setLoiPhat] = useState<number | null>(null);
+  /**
+   * Phiên bản hls.js của từng khung TRỰC TIẾP (đổi chất lượng bằng `currentLevel`, dọn khi gỡ
+   * khung) và danh sách mức chất lượng thật đọc từ playlist gốc ("1080p", "720p", "360p").
+   */
+  const hlsRef = useRef<
+    Record<number, { destroy: () => void; currentLevel: number; levels: { height?: number }[] } | null>
+  >({});
+  const [mucLive, setMucLive] = useState<Record<number, string[]>>({});
+
+  /**
+   * Khung đang xem là video Facebook -> hỏi máy chủ restream (live.nooi.net) xem luồng còn sống
+   * không. Có thì chuyển sang phát HLS bằng thẻ <video> (có tiếng, đủ chất lượng, tua lại được);
+   * không có thì giữ iframe Facebook như cũ.
+   */
+  useEffect(() => {
+    const v = videos[iDangXem];
+    if (!v || fbLive[v.id]) return;
+    if (v.kenh_phat !== "facebook" || !v.url) return;
+    const ac = new AbortController();
+    fetch(`/api/video/fb-live?v=${encodeURIComponent(v.id)}`, { signal: ac.signal })
+      .then((r) => r.json())
+      .then((d: { live?: boolean; manifest?: string }) => {
+        if (d?.live && d.manifest) setFbLive((x) => ({ ...x, [v.id]: d.manifest as string }));
+      })
+      .catch(() => {
+        /* mất kết nối / máy chủ restream tắt -> ở lại iframe Facebook */
+      });
+    return () => ac.abort();
+  }, [iDangXem, videos, fbLive]);
 
   /** Mở bảng cài đặt (chất lượng · tốc độ) */
   /**
@@ -624,7 +671,11 @@ export function VideoFeedDoc({
   const ganVideo = useCallback(
     (i: number) => (el: HTMLVideoElement | null) => {
       videoRef.current[i] = el;
-      if (!el) return;
+      if (!el) {
+        hlsRef.current[i]?.destroy();
+        hlsRef.current[i] = null;
+        return;
+      }
       el.muted = tiengRef.current;
       // Tốc độ phát người xem đã chọn (nhớ từ lần trước) áp luôn cho thẻ mới
       el.playbackRate = tocDoRef.current;
@@ -633,8 +684,18 @@ export function VideoFeedDoc({
         setThoiGian({ giay: el.currentTime || 0, tong: el.duration || 0 });
       });
       el.addEventListener("timeupdate", () => {
-        if (i !== iRef.current || !el.duration) return;
-        if (keoRef.current) return; // đang kéo thanh tiến trình thì để người xem quyết định
+        if (i !== iRef.current) return;
+        // TRỰC TIẾP (HLS): không có thời lượng — thanh tua tính theo cửa sổ tua lại `seekable`.
+        if (nguonRef.current[i]?.hlsLive) {
+          const s = el.seekable;
+          if (!s.length || keoRef.current) return;
+          const dau = s.start(0);
+          const tong = Math.max(0, s.end(0) - dau);
+          setTienTrinh(tong > 0 ? Math.min(100, ((el.currentTime - dau) / tong) * 100) : 100);
+          setThoiGian({ giay: Math.max(0, el.currentTime - dau), tong });
+          return;
+        }
+        if (!el.duration || keoRef.current) return;
         setTienTrinh(Math.min(100, (el.currentTime / el.duration) * 100));
         setThoiGian({ giay: el.currentTime, tong: el.duration });
       });
@@ -655,6 +716,61 @@ export function VideoFeedDoc({
         tiengRef.current = tat;
         setTatTieng(tat);
       });
+      // TRỰC TIẾP (restream Facebook): Chrome/Firefox không tự phát .m3u8 -> gắn hls.js.
+      const nHien = nguonRef.current[i];
+      if (nHien?.hlsLive && nHien.src) {
+        void (async () => {
+          const mod = await import("hls.js");
+          const Hls = mod.default;
+          hlsRef.current[i]?.destroy();
+          if (Hls.isSupported()) {
+            const h = new Hls({ liveSyncDurationCount: 3, backBufferLength: 120 });
+            h.loadSource(nHien.src as string);
+            h.attachMedia(el);
+            hlsRef.current[i] = h as unknown as (typeof hlsRef.current)[number];
+            h.on(Hls.Events.MANIFEST_PARSED, () => {
+              const cao = Array.from(
+                new Set(
+                  (h.levels || [])
+                    .map((l: { height?: number }) => l.height)
+                    .filter((x): x is number => !!x)
+                )
+              ).sort((a, b) => b - a);
+              setMucLive((x) => ({ ...x, [i]: cao.map((c) => `${c}p`) }));
+              if (i === iRef.current && !daTuPhat.current.has(i)) {
+                daTuPhat.current.add(i);
+                void thuPhat(el);
+              }
+            });
+            h.on(Hls.Events.ERROR, (_e: unknown, d: { fatal?: boolean }) => {
+              if (!d?.fatal) return;
+              // Luồng đứt hẳn / máy chủ restream tắt -> quay về nhúng iframe Facebook cho khỏi trắng hình
+              h.destroy();
+              hlsRef.current[i] = null;
+              setMucLive((x) => {
+                const y = { ...x };
+                delete y[i];
+                return y;
+              });
+              const v = videosRef.current[i];
+              if (v) {
+                setFbLive((x) => {
+                  const y = { ...x };
+                  delete y[v.id];
+                  return y;
+                });
+              }
+            });
+          } else if (el.canPlayType("application/vnd.apple.mpegurl")) {
+            el.src = nHien.src as string;
+            if (i === iRef.current && !daTuPhat.current.has(i)) {
+              daTuPhat.current.add(i);
+              void thuPhat(el);
+            }
+          }
+        })();
+        return;
+      }
       // Tự phát ĐÚNG MỘT LẦN cho mỗi khung. Không có chốt này thì mỗi lần React gỡ–gắn lại thẻ,
       // video tự phát lại và đè lên thao tác tạm dừng của người xem.
       if (i === iRef.current && !daTuPhat.current.has(i)) {
@@ -819,6 +935,15 @@ export function VideoFeedDoc({
       setTienTrinh(tiLe * 100);
       setThoiGian((x) => ({ ...x, giay: tiLe * x.tong }));
       const el = videoRef.current[iRef.current];
+      // TRỰC TIẾP (HLS): tua trong cửa sổ tua lại `seekable` (không có thời lượng)
+      if (el && nguonRef.current[iRef.current]?.hlsLive) {
+        const s = el.seekable;
+        if (s.length) {
+          const dau = s.start(0);
+          el.currentTime = dau + tiLe * Math.max(0, s.end(0) - dau);
+        }
+        return;
+      }
       if (el && el.duration && Number.isFinite(el.duration)) {
         try {
           el.currentTime = tiLe * el.duration;
@@ -843,6 +968,18 @@ export function VideoFeedDoc({
       setTienTrinh(tiLe * 100);
       setThoiGian((x) => ({ ...x, giay: tiLe * x.tong }));
       const el = videoRef.current[iRef.current];
+      if (el && nguonRef.current[iRef.current]?.hlsLive) {
+        const s = el.seekable;
+        if (s.length) {
+          const dau = s.start(0);
+          try {
+            el.currentTime = dau + tiLe * Math.max(0, s.end(0) - dau);
+          } catch {
+            /* đoạn chưa tải đủ */
+          }
+        }
+        return;
+      }
       if (el && el.duration && Number.isFinite(el.duration)) {
         try {
           el.currentTime = tiLe * el.duration;
@@ -873,6 +1010,18 @@ export function VideoFeedDoc({
   /** Tua tới/lui một số giây (phím ← →). Không vượt quá đầu/cuối video. */
   const tua = useCallback((giay: number) => {
     const el = videoRef.current[iRef.current];
+    // TRỰC TIẾP (HLS): chỉ tua được trong cửa sổ tua lại đang giữ
+    if (el && nguonRef.current[iRef.current]?.hlsLive) {
+      const s = el.seekable;
+      if (s.length) {
+        const dau = s.start(0);
+        const cuoi = s.end(0);
+        const moi = Math.min(cuoi - 0.5, Math.max(dau, el.currentTime + giay));
+        el.currentTime = moi;
+        setTienTrinh(cuoi > dau ? ((moi - dau) / (cuoi - dau)) * 100 : 100);
+      }
+      return;
+    }
     if (el && el.duration && Number.isFinite(el.duration)) {
       const moi = Math.min(el.duration - 0.3, Math.max(0, el.currentTime + giay));
       el.currentTime = moi;
@@ -885,6 +1034,20 @@ export function VideoFeedDoc({
     ytRef.current[iRef.current]?.tua(giay);
   }, []);
 
+  /** TRỰC TIẾP: nhảy về mép phát (bỏ đoạn đang xem chậm hơn luồng). */
+  const veTrucTiep = useCallback(() => {
+    const el = videoRef.current[iRef.current];
+    if (!el) return;
+    const s = el.seekable;
+    if (!s.length) return;
+    try {
+      el.currentTime = Math.max(s.start(0), s.end(0) - 0.5);
+    } catch {
+      /* bỏ qua */
+    }
+    if (el.paused) void el.play().catch(() => {});
+  }, []);
+
   /* ───────── Cài đặt: chất lượng & tốc độ ───────── */
 
   /** Hỏi máy chủ danh sách mức chất lượng có THẬT của bài đang xem (mỗi bài một thang khác nhau). */
@@ -892,6 +1055,12 @@ export function VideoFeedDoc({
     async (i: number) => {
       const v = videos[i];
       if (!v) return;
+      // TRỰC TIẾP (HLS nhiều bản): danh sách mức đã đọc từ playlist gốc lúc gắn hls.js
+      if (nguonRef.current[i]?.hlsLive) {
+        setDsChatLuong(mucLive[i] ?? []);
+        setDsCuaBai(v.id);
+        return;
+      }
       // YouTube: không hỏi máy chủ làm gì — API của Google đã bỏ chọn chất lượng từ 2019, danh sách
       // mức chất lượng không tồn tại. Menu chỉ hiện lời giải thích + đường mở YouTube.
       if (nguonRef.current[i]?.youtubeId) {
@@ -911,7 +1080,7 @@ export function VideoFeedDoc({
         setDsCuaBai(v.id);
       }
     },
-    [videos, dsCuaBai, dsChatLuong]
+    [videos, dsCuaBai, dsChatLuong, mucLive]
   );
 
   /**
@@ -922,6 +1091,16 @@ export function VideoFeedDoc({
     const i = iRef.current;
     const el = videoRef.current[i];
     setMoCaiDat(false);
+    // TRỰC TIẾP (HLS): đổi thẳng mức của hls.js — không tải lại, không đứt hình
+    if (nguonRef.current[i]?.hlsLive) {
+      setMucChatLuong((x) => ({ ...x, [i]: muc }));
+      const h = hlsRef.current[i];
+      if (h) {
+        h.currentLevel =
+          muc === "tu-dong" ? -1 : h.levels.findIndex((l) => `${l.height}p` === muc);
+      }
+      return;
+    }
     if (!el) return;
     const viTri = el.currentTime;
     const dangChay = !el.paused;
@@ -1262,9 +1441,11 @@ const AN_CHROME_SAU = 1000;
                     ref={refVideo(i)}
                     {...(nguonChon
                       ? { src: nguonChon }
-                      : n.srcDuPhong && n.srcDuPhong.length > 1
+                      : n.hlsLive
                         ? {}
-                        : { src: n.src })}
+                        : n.srcDuPhong && n.srcDuPhong.length > 1
+                          ? {}
+                          : { src: n.src })}
                     className="absolute inset-0 h-full w-full object-contain"
                     poster={anhBia(v.thumbnail_url, { rong: 720 }) || undefined}
                     playsInline
@@ -1281,7 +1462,7 @@ const AN_CHROME_SAU = 1000;
                       if (i === iRef.current) setDangPhat(false);
                     }}
                     onTimeUpdate={(e) => {
-                      if (i !== iRef.current) return;
+                      if (i !== iRef.current || n.hlsLive) return;
                       const el = e.currentTarget;
                       if (el.duration > 0) setTienTrinh((el.currentTime / el.duration) * 100);
                     }}
@@ -1374,6 +1555,32 @@ const AN_CHROME_SAU = 1000;
                 >
                   {!khoa && <DauChimNooi />}
                 </div>
+
+                {/* TRỰC TIẾP (restream HLS): nhãn LIVE ở góc — bấm để nhảy về mép phát */}
+                {n.hlsLive && i === iDangXem && !khoa && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      veTrucTiep();
+                    }}
+                    title={tienTrinh > 97 ? "Đang phát trực tiếp" : "Bấm để về trực tiếp"}
+                    className={cn(
+                      "absolute left-3 top-3 z-30 flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-semibold backdrop-blur",
+                      tienTrinh > 97
+                        ? "bg-red-600/90 text-white"
+                        : "bg-black/60 text-white/85 hover:bg-black/80"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "size-1.5 rounded-full",
+                        tienTrinh > 97 ? "animate-pulse bg-white" : "bg-white/60"
+                      )}
+                    />
+                    {tienTrinh > 97 ? "TRỰC TIẾP" : "Về trực tiếp"}
+                  </button>
+                )}
 
                 {/* Nút “Mở bài” — CHỈ hiện khi video thuộc một bài học, và đặt ở góc phải-trên
                     (cạnh nút đóng). Video tư liệu không có nút này cho đỡ rối mắt. */}

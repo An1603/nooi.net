@@ -33,6 +33,9 @@ const publicRoutes = [
   // Mở công khai an toàn vì route chỉ trả TÊN mức (1080p, 720p…) của bài đã xuất bản — không trả
   // địa chỉ tệp, không trả khoá. Khách xem video công khai cũng cần nút này.
   "/api/video/chat-luong",
+  // Trực tiếp Facebook: hỏi máy chủ restream xem luồng còn phát không (trả {live, manifest}).
+  // Mở công khai vì khách xem trang /video công khai cũng cần.
+  "/api/video/fb-live",
   "/api/og",
   "/api/ref-code/check",
   "/auth/callback",

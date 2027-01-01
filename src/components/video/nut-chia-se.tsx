@@ -95,7 +95,7 @@ export function NutChiaSe({ tieuDe, duong, nhan = "Chia sẻ", coChu = false, cl
         className={cn("inline-flex items-center justify-center gap-1.5", className)}
       >
         <Share2 size={co} />
-        {coChu && <span className="text-xs font-medium">Chia sẻ</span>}
+        {coChu && <span className="hidden text-xs font-medium sm:inline">Chia sẻ</span>}
       </button>
       {tin &&
         daGan &&

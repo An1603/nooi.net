@@ -1252,8 +1252,8 @@ const AN_CHROME_SAU = 1000;
                     được) — chỉ hiện 15 giây đầu, không chặn thao tác. */}
                 {luonHienChrome && !khoa && goiYTieng && (
                   <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center">
-                    <span className="rounded-full bg-black/75 px-3 py-1.5 text-[11px] font-medium text-white shadow-lg">
-                      🔊 Bấm ▶ trong khung để xem kèm tiếng
+                    <span className="max-w-[92%] rounded-full bg-black/75 px-3 py-1.5 text-center text-[11px] font-medium text-white shadow-lg">
+                      🔊 Bấm ▶ trong khung để xem kèm tiếng (nếu vẫn câm: bấm biểu tượng loa)
                     </span>
                   </div>
                 )}

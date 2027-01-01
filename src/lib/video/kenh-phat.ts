@@ -12,16 +12,17 @@
  *   khung_hinh = video có DẠNG gì   (ngang 16:9 | doc 9:16 — dọc thì vào luồng vuốt)
  */
 
-export type KenhPhat = "youtube" | "bunny" | "truc-tiep";
+export type KenhPhat = "youtube" | "bunny" | "truc-tiep" | "facebook";
 
 export const KENH_PHAT_LABELS: Record<KenhPhat, string> = {
   youtube: "YouTube",
   bunny: "Bunny Stream",
   "truc-tiep": "Tệp trực tiếp",
+  facebook: "Facebook trực tiếp",
 };
 
 export function laKenhPhat(v: unknown): v is KenhPhat {
-  return v === "youtube" || v === "bunny" || v === "truc-tiep";
+  return v === "youtube" || v === "bunny" || v === "truc-tiep" || v === "facebook";
 }
 
 export type KhungHinh = "ngang" | "doc";
@@ -181,9 +182,32 @@ export function layBunnyMp4DuPhong(videoId: string): string[] {
   return BUNNY_MP4_MUC.map((m) => layBunnyMp4(videoId, m));
 }
 
+/**
+ * Link nhúng iframe của một video / livestream Facebook CÔNG KHAI.
+ *
+ * Vì sao cần: luồng livestream của các trang xã/phường chỉ có trên Facebook. Tải về thì không
+ * còn là trực tiếp, còn iframe nhúng `plugins/video.php` phát thẳng ngay lúc đang live — hết live
+ * thì chính khung đó tự thành bản ghi. Chỉ nhận link thuộc miền Facebook để không bị nhét
+ * miền lạ vào iframe.
+ */
+export function layFacebookEmbed(url?: string | null): string | null {
+  const goc = (url ?? "").trim();
+  if (!goc) return null;
+  let u: URL;
+  try {
+    u = new URL(goc);
+  } catch {
+    return null;
+  }
+  const host = u.hostname.toLowerCase().replace(/^(www|web|m)\./, "");
+  if (host !== "facebook.com" && host !== "fb.com" && host !== "fb.watch") return null;
+  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(goc)}&show_text=false&autoplay=true`;
+}
+
 export type NguonPhat =
   | { kieu: "youtube"; src: string }
   | { kieu: "bunny"; src: string }
+  | { kieu: "facebook"; src: string }
   | { kieu: "truc-tiep"; src: string; loai: "mp4" | "hls" }
   | { kieu: "khong"; lyDo: string };
 
@@ -202,6 +226,10 @@ export function nguonPhat(video: VideoDePhat): NguonPhat {
       // Phát TỆP CDN chứ không nhúng trình phát: mạng hay chặn player.mediadelivery.net
       return b ? { kieu: "truc-tiep", src: layBunnyMp4(b.videoId), loai: "mp4" } : null;
     }
+    if (kenh === "facebook") {
+      const src = layFacebookEmbed(url);
+      return src ? { kieu: "facebook", src } : null;
+    }
     const t = layVideoTrucTiep(url);
     return t ? { kieu: "truc-tiep", src: t.src, loai: t.loai } : null;
   };
@@ -211,12 +239,12 @@ export function nguonPhat(video: VideoDePhat): NguonPhat {
     const dungKenh = thu(video.kenh_phat);
     if (dungKenh) return dungKenh;
   }
-  const doan = thu("youtube") ?? thu("bunny") ?? thu("truc-tiep");
+  const doan = thu("youtube") ?? thu("bunny") ?? thu("facebook") ?? thu("truc-tiep");
   if (doan) return doan;
 
   return {
     kieu: "khong",
-    lyDo: "Link không khớp YouTube, Bunny Stream hay tệp video trực tiếp",
+    lyDo: "Link không khớp YouTube, Bunny Stream, Facebook hay tệp video trực tiếp",
   };
 }
 
@@ -286,6 +314,11 @@ export function nguonPhatDoc(video: VideoDoc): NguonDoc {
     }
   }
 
+  if (kenh === "facebook") {
+    const src = layFacebookEmbed(video.url);
+    if (src) return { kieu: "iframe", src, dieuKhien: false };
+  }
+
   const t = layVideoTrucTiep(video.url);
   if (t) {
     return {
@@ -301,7 +334,7 @@ export function nguonPhatDoc(video: VideoDoc): NguonDoc {
 
   // Kênh khai báo sai chỗ (ví dụ chọn Bunny nhưng dán link YouTube) -> thử đoán lại
   const doan = nguonPhat({ ...video, kenh_phat: undefined });
-  if (doan.kieu === "youtube") return { kieu: "iframe", src: doan.src, dieuKhien: false };
+  if (doan.kieu === "youtube" || doan.kieu === "facebook") return { kieu: "iframe", src: doan.src, dieuKhien: false };
   if (doan.kieu === "bunny") {
     const b = layBunnyId(video.url);
     if (b) return { kieu: "video", src: layBunnyMp4(b.videoId), srcDuPhong: layBunnyMp4DuPhong(b.videoId), bunnyId: b.videoId, dieuKhien: true };

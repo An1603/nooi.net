@@ -48,7 +48,8 @@ function docForm(formData: FormData) {
     description: lay("description") || null,
     danh_muc: lay("danh_muc") || null,
     url,
-    kenh_phat: kenh === "bunny" || kenh === "truc-tiep" ? kenh : "youtube",
+    kenh_phat:
+      kenh === "bunny" || kenh === "truc-tiep" || kenh === "facebook" ? kenh : "youtube",
     status: ["processing", "ready", "failed", "published"].includes(lay("status"))
       ? lay("status")
       : "processing",

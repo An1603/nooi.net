@@ -12,7 +12,7 @@ const videoSchema = z.object({
   danh_muc: z.string().max(60, "Mã danh mục quá dài").optional().nullable(),
   url: z.string().url("URL không hợp lệ").optional().or(z.literal("")),
   status: z.enum(["processing", "ready", "failed", "published"]),
-  kenh_phat: z.enum(["youtube", "bunny", "truc-tiep"]).default("youtube"),
+  kenh_phat: z.enum(["youtube", "bunny", "truc-tiep", "facebook"]).default("youtube"),
   cong_khai: z.boolean().default(false),
   khung_hinh: z.enum(["ngang", "doc"]).default("ngang"),
   thu_tu: z.coerce.number().int().min(0).max(9999).default(0),

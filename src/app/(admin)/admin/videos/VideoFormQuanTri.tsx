@@ -155,6 +155,7 @@ export function VideoFormQuanTri({ banDau = {} }: { banDau?: DuLieuVideo }) {
               <option value="youtube">YouTube</option>
               <option value="bunny">Bunny Stream</option>
               <option value="truc-tiep">Tệp trực tiếp (.mp4 · .m3u8)</option>
+              <option value="facebook">Facebook trực tiếp (link video / livestream)</option>
             </select>
           </div>
 

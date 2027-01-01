@@ -17,6 +17,11 @@ export interface DanhMuc {
 
 export const DANH_MUC: DanhMuc[] = [
   {
+    slug: "truc-tiep",
+    ten: "Trực tiếp",
+    moTa: "Livestream đang phát theo thời gian thực — các buổi truyền trực tiếp từ trang thông tin địa phương và sự kiện của NOOI.",
+  },
+  {
     slug: "mang-den",
     ten: "Măng Đen",
     moTa: "Tư liệu quy hoạch, hạ tầng và dự án Khu du lịch Măng Đen: các phân khu, cao tốc Quảng Ngãi–Kon Tum, sân bay, khu đô thị Sun Group.",
@@ -90,7 +95,7 @@ export function thuocBaiHoc(danhMuc?: string | null): boolean {
  * Cổng gác duy nhất `xetQuyenXem` đọc danh sách này, nên lưới công khai, trang xem và luồng xem
  * đều theo cùng một luật.
  */
-export const DANH_MUC_CONG_KHAI = ["mang-den", "quy-hoach", "ai-canh-bao"];
+export const DANH_MUC_CONG_KHAI = ["truc-tiep", "mang-den", "quy-hoach", "ai-canh-bao"];
 
 /** Danh mục này có mở công khai (không cần đăng nhập) không? */
 export function danhMucCongKhai(slug?: string | null): boolean {

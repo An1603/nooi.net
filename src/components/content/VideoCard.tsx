@@ -49,10 +49,17 @@ export function VideoCard({ video }: VideoCardProps) {
   const { id, title, description, status, duration, created_at, thumbnail_url, kenh_phat, cong_khai, khung_hinh, danh_muc } = video;
 
   const laBunny = kenh_phat === "bunny";
+  const laFacebook = kenh_phat === "facebook";
   const laDoc = khung_hinh === "doc";
-  const nhanKenh = laBunny ? "Bunny Stream" : kenh_phat === "truc-tiep" ? "Tệp trực tiếp" : "YouTube";
+  const nhanKenh = laBunny
+    ? "Bunny Stream"
+    : kenh_phat === "truc-tiep"
+      ? "Tệp trực tiếp"
+      : laFacebook
+        ? "Facebook trực tiếp"
+        : "YouTube";
   // Ảnh thu nhỏ của YouTube chỉ dùng được khi video thật sự phát từ YouTube
-  const maYoutube = laBunny || kenh_phat === "truc-tiep" ? null : layYoutubeId(video.url);
+  const maYoutube = laBunny || kenh_phat === "truc-tiep" || laFacebook ? null : layYoutubeId(video.url);
   const anhThumb =
     thumbnail_url || (maYoutube ? `https://i.ytimg.com/vi/${maYoutube}/mqdefault.jpg` : null);
 

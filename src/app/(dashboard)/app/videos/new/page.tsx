@@ -23,7 +23,7 @@ const formSchema = z.object({
   danh_muc: z.string().max(60, "Mã danh mục quá dài").optional(),
   url: z.string().url("URL không hợp lệ").optional().or(z.literal("")),
   status: z.enum(["processing", "ready", "failed", "published"]),
-  kenh_phat: z.enum(["youtube", "bunny", "truc-tiep"]),
+  kenh_phat: z.enum(["youtube", "bunny", "truc-tiep", "facebook"]),
   cong_khai: z.boolean(),
   khung_hinh: z.enum(["ngang", "doc"]),
   thu_tu: z.number().int().min(0).max(9999),
@@ -175,6 +175,7 @@ export default function NewVideoPage() {
             <option value="youtube">YouTube — video cần người lạ tìm thấy</option>
             <option value="bunny">Bunny Stream — video phục vụ người trong hệ sinh thái</option>
             <option value="truc-tiep">Tệp trực tiếp (.mp4) — dùng để thử nhanh</option>
+            <option value="facebook">Facebook trực tiếp (link video / livestream)</option>
           </Select>
           <p className="text-xs text-muted-foreground">
             Quy ước: cần thu hút người mới → YouTube; cần khoá quyền, tặng theo cấp độ → Bunny.

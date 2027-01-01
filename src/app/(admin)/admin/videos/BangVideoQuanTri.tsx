@@ -57,6 +57,7 @@ const KENH: Record<string, string> = {
   youtube: "YouTube",
   bunny: "Bunny",
   "truc-tiep": "Tệp trực tiếp",
+  facebook: "Facebook trực tiếp",
 };
 
 function thoiLuong(giay?: number | null) {

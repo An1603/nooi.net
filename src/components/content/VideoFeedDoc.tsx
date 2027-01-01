@@ -1067,29 +1067,33 @@ export function VideoFeedDoc({
 
   /** Khung hình tự khớp tỉ lệ với màn hình — xem giải thích ở đầu tệp. */
   const kieuKhung = (v: VideoDoc): React.CSSProperties => {
-    // Video Facebook: chừa một dải 56px phía dưới cho thanh tiêu đề + nút Chia sẻ của NOOI, để
-    // khung iframe vẫn đủ 16:9 và không đè lên thanh điều khiển của Facebook.
-    const cao = v.kenh_phat === "facebook" ? "calc(100dvh - 56px)" : "100dvh";
-    return v.khung_hinh === "doc"
-      ? // Video dọc: cao hết màn hình, bề ngang suy ra từ tỉ lệ
-        // (đổi 01/01/2027: chặn thêm cạnh kia để khung LUÔN đúng 9:16, không bị bóp khi màn hình lệch)
-        {
-          aspectRatio: "9 / 16",
-          height: cao,
-          maxHeight: "calc(100vw * 16 / 9)",
-          width: "auto",
-          maxWidth: "100vw",
-        }
-      : // Video ngang: rộng hết màn hình, chiều cao suy ra — màn hình thấp thì thu bề NGANG lại
-        // cho khung vẫn đúng 16:9. Trước đây chỉ đặt maxHeight nên khung bị kéo thành 1.98:1:
-        // video <video> thì object-contain che được, còn iframe (YouTube, Facebook live) bị phóng
-        // to cắt mất phần dưới (Ngài An báo 01/01/2027).
-        {
-          aspectRatio: "16 / 9",
-          width: "100vw",
-          maxWidth: `calc(${cao} * 16 / 9)`,
-          height: "auto",
-        };
+    // Video Facebook: chừa một dải 56px phía TRÊN cho thanh tiêu đề + nút Chia sẻ của NOOI, để
+    // khung iframe vẫn đủ 16:9 và không đè lên nhãn LIVE + thanh điều khiển của Facebook.
+    const laFb = v.kenh_phat === "facebook";
+    const cao = laFb ? "calc(100dvh - 56px)" : "100dvh";
+    const kieu: React.CSSProperties =
+      v.khung_hinh === "doc"
+        ? // Video dọc: cao hết màn hình, bề ngang suy ra từ tỉ lệ
+          // (đổi 01/01/2027: chặn thêm cạnh kia để khung LUÔN đúng 9:16, không bị bóp khi màn hình lệch)
+          {
+            aspectRatio: "9 / 16",
+            height: cao,
+            maxHeight: "calc(100vw * 16 / 9)",
+            width: "auto",
+            maxWidth: "100vw",
+          }
+        : // Video ngang: rộng hết màn hình, chiều cao suy ra — màn hình thấp thì thu bề NGANG lại
+          // cho khung vẫn đúng 16:9. Trước đây chỉ đặt maxHeight nên khung bị kéo thành 1.98:1:
+          // video <video> thì object-contain che được, còn iframe (YouTube, Facebook live) bị phóng
+          // to cắt mất phần dưới (Ngài An báo 01/01/2027).
+          {
+            aspectRatio: "16 / 9",
+            width: "100vw",
+            maxWidth: `calc(${cao} * 16 / 9)`,
+            height: "auto",
+          };
+    // Đẩy khung xuống dưới dải 56px (section canh giữa theo chiều dọc: margin-top đẩy đúng 56px)
+    return laFb ? { ...kieu, marginTop: "56px" } : kieu;
   };
 
 /** Bao lâu không chạm/di chuột thì ẩn hết thành phần, chỉ còn khung video (ms). */
@@ -1150,18 +1154,20 @@ const AN_CHROME_SAU = 1000;
   return (
     <div ref={vo} className="fixed inset-0 z-[80] bg-black text-white" data-feed-doc>
       {/* Đầu luồng: nút QUAY VỀ (góc trái-trên) + tên luồng / số lượng.
-          Tự mờ đi khi video đang phát để màn hình dành trọn cho video. */}
+          Tự mờ đi khi video đang phát để màn hình dành trọn cho video.
+          Video Facebook live dùng thanh riêng ở trên khung (có nút Chia sẻ) nên ẩn thanh này. */}
+      {!luonHienChrome && (
       <div
         className={cn(
           "pointer-events-none absolute left-3 top-3 z-30 flex max-w-[70%] items-center gap-2 transition-opacity duration-300",
-          hienChrome || luonHienChrome ? "opacity-100" : "opacity-0"
+          hienChrome ? "opacity-100" : "opacity-0"
         )}
       >
         <Link
           href={duongDanDong}
           className={cn(
             "flex size-9 shrink-0 items-center justify-center rounded-full bg-black/50 backdrop-blur hover:bg-black/70",
-            hienChrome || luonHienChrome ? "pointer-events-auto" : "pointer-events-none"
+            hienChrome ? "pointer-events-auto" : "pointer-events-none"
           )}
           aria-label="Quay về kho video"
           title="Quay về kho video"
@@ -1174,6 +1180,7 @@ const AN_CHROME_SAU = 1000;
           </span>
         )}
       </div>
+      )}
 
       {/* Nút X (đóng luồng) đã bỏ theo yêu cầu 27/11/2026: nút ← ở góc trái-trên là đủ để quay về,
           và trên video YouTube nút X nằm sát nút "Mở trên YouTube" của iframe nên dễ bấm nhầm. */}
@@ -1627,10 +1634,19 @@ const AN_CHROME_SAU = 1000;
 
               </div>
 
-              {/* Video Facebook live: thanh riêng của NOOI nằm DƯỚI khung (khung đã chừa 56px),
-                  luôn hiện — có nút Chia sẻ rõ chữ, không che thanh điều khiển của Facebook. */}
+              {/* Video Facebook live: thanh riêng của NOOI nằm TRÊN khung (khung đã chừa 56px),
+                  luôn hiện — có nút Chia sẻ rõ chữ, không che nhãn LIVE và thanh điều khiển của
+                  Facebook. */}
               {luonHienChrome && !khoa && (
-                <div className="absolute inset-x-0 bottom-0 z-30 flex h-14 items-center gap-2 border-t border-white/10 bg-black/80 px-3 backdrop-blur sm:px-4">
+                <div className="absolute inset-x-0 top-0 z-30 flex h-14 items-center gap-2 border-b border-white/10 bg-black/80 px-3 backdrop-blur sm:px-4">
+                  <Link
+                    href={duongDanDong}
+                    className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
+                    aria-label="Quay về kho video"
+                    title="Quay về kho video"
+                  >
+                    <ArrowLeft size={18} />
+                  </Link>
                   <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
                     Trực tiếp
                   </span>

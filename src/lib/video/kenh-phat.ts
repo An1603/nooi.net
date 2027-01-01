@@ -201,7 +201,12 @@ export function layFacebookEmbed(url?: string | null): string | null {
   }
   const host = u.hostname.toLowerCase().replace(/^(www|web|m)\./, "");
   if (host !== "facebook.com" && host !== "fb.com" && host !== "fb.watch") return null;
-  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(goc)}&show_text=false&autoplay=true`;
+  // `autoplay` LUÔN KÈM CÂM (tài liệu Meta: “The video will be played without sound (muted)”,
+  // 01/01/2027 Ngài An báo xem trực tiếp không có tiếng). Vì vậy KHÔNG tự phát: để người xem tự
+  // bấm ▶ NGAY TRONG khung Facebook — cú bấm đó là thao tác thật bên trong iframe nên Facebook
+  // phát CÓ TIẾNG; còn tự phát thì luôn câm và không có cách nào bật tiếng từ trang của mình
+  // (iframe khác miền).
+  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(goc)}&show_text=false&autoplay=false`;
 }
 
 export type NguonPhat =

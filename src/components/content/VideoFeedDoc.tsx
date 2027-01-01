@@ -242,6 +242,19 @@ export function VideoFeedDoc({
     const n = nguon[iDangXem];
     return !!n && n.kieu === "iframe" && !n.youtubeId;
   })();
+
+  /**
+   * Gợi ý “bấm ▶ để có tiếng” cho video Facebook — tự tắt sau 15 giây.
+   * Facebook luôn tự phát CÂM; trang mình không bật tiếng hộ được (iframe khác miền), nên nhắc
+   * người xem bấm đúng nút ▶ trong khung (xem ghi chú ở `layFacebookEmbed`).
+   */
+  const [goiYTieng, setGoiYTieng] = useState(true);
+  useEffect(() => {
+    if (!luonHienChrome) return;
+    setGoiYTieng(true);
+    const t = setTimeout(() => setGoiYTieng(false), 15000);
+    return () => clearTimeout(t);
+  }, [luonHienChrome, iDangXem]);
   const henChrome = useRef<number | null>(null);
   /** Trình duyệt có cho mở toàn màn hình thật không (iPhone Safari không cho với thẻ <div>) */
   const [coToanManHinh, setCoToanManHinh] = useState(false);
@@ -1234,6 +1247,15 @@ const AN_CHROME_SAU = 1000;
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
+                )}
+                {/* Nhắc bật tiếng cho video Facebook (iframe luôn tự phát câm, mình không bật hộ
+                    được) — chỉ hiện 15 giây đầu, không chặn thao tác. */}
+                {luonHienChrome && !khoa && goiYTieng && (
+                  <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center">
+                    <span className="rounded-full bg-black/75 px-3 py-1.5 text-[11px] font-medium text-white shadow-lg">
+                      🔊 Bấm ▶ trong khung để xem kèm tiếng
+                    </span>
+                  </div>
                 )}
                 {!khoa && gan && n.kieu === "video" && (
                   <video
